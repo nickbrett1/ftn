@@ -61,8 +61,20 @@ if command -v goose >/dev/null 2>&1; then
     # (offline, rate-limited, unparseable, no curl) leaves `latest` empty and
     # falls back to updating, which is the old behaviour.
     installed="$(goose --version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n1)"
-    latest="$(curl -fsSL --max-time 10 https://api.github.com/repos/block/goose/releases/latest 2>/dev/null \
+    latest="$(curl -fsSL --max-time 10 https://api.github.com/repos/aaif-goose/goose/releases/latest 2>/dev/null \
         | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"v\{0,1\}\([^"]*\)".*/\1/p' | head -n1)"
+    # The newest release can be published before (or without) its CLI binaries -
+    # e.g. v1.62.0 shipped only goose-acp-* assets. Updating to such a tag would
+    # fail on every container start, so only update when the Linux CLI tarball
+    # for this architecture actually exists.
+    if [ -n "$latest" ] && [ -n "$installed" ] && [ "$installed" != "$latest" ]; then
+        goose_arch="$(uname -m | sed 's/arm64/aarch64/')"
+        if ! curl -fsIL --max-time 15 -o /dev/null \
+            "https://github.com/aaif-goose/goose/releases/download/v${latest}/goose-${goose_arch}-unknown-linux-gnu.tar.bz2"; then
+            echo "WARN: release v${latest} has no ${goose_arch} Linux CLI binary yet - keeping goose ${installed}."
+            latest="$installed"
+        fi
+    fi
     if [ -n "$installed" ] && [ "$installed" = "$latest" ]; then
         echo "INFO: goose $installed is already the latest stable release - skipping update."
     else

@@ -91,11 +91,13 @@ RUN curl -fsSL https://antigravity.google/cli/install.sh | bash
 # transient 403/429/5xx/connection errors.
 RUN mkdir -p "$HOME/.local/bin" \
     && GOOSE_ARCH="$(uname -m | sed 's/arm64/aarch64/')" \
-    && GOOSE_TAG="$(curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 https://api.github.com/repos/aaif-goose/goose/releases/latest | sed -n 's/.*"tag_name": "\([^"]*\)".*/\1/p')" \
-    && if [ -z "$GOOSE_TAG" ]; then echo "WARN: could not resolve latest goose tag; falling back to 'stable' release"; GOOSE_TAG=stable; fi \
-    && GOOSE_URL="https://github.com/aaif-goose/goose/releases/download/${GOOSE_TAG}/goose-${GOOSE_ARCH}-unknown-linux-gnu.tar.bz2" \
-    && echo "Downloading goose ${GOOSE_TAG} (${GOOSE_ARCH})..." \
-    && curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 -o /tmp/goose.tar.bz2 "$GOOSE_URL" \
+    && GOOSE_ASSET="goose-${GOOSE_ARCH}-unknown-linux-gnu.tar.bz2" \
+    && GOOSE_TAG="$(curl -fsSL --retry 3 --retry-all-errors --retry-delay 3 https://api.github.com/repos/aaif-goose/goose/releases/latest | sed -n 's/.*"tag_name": "\([^"]*\)".*/\1/p' || true)" \
+    && if [ -z "$GOOSE_TAG" ]; then echo "WARN: could not resolve latest goose tag; using 'stable'"; fi \
+    && rm -f /tmp/goose.tar.bz2 \
+    && for TAG in ${GOOSE_TAG:-} stable; do echo "Trying goose ${TAG} (${GOOSE_ARCH})..."; if curl -fsSL --retry 2 --retry-all-errors --retry-delay 2 -o /tmp/goose.tar.bz2 "https://github.com/aaif-goose/goose/releases/download/${TAG}/${GOOSE_ASSET}"; then GOOSE_TAG="$TAG"; break; fi; echo "WARN: ${TAG} has no ${GOOSE_ASSET}; trying the next tag"; done \
+    && [ -s /tmp/goose.tar.bz2 ] || { echo "ERROR: no goose release provides ${GOOSE_ASSET}"; exit 1; } \
+    && echo "Installing goose ${GOOSE_TAG} (${GOOSE_ARCH})..." \
     && mkdir -p /tmp/goose-extract \
     && tar -xjf /tmp/goose.tar.bz2 -C /tmp/goose-extract \
     && install -m 0755 /tmp/goose-extract/goose "$HOME/.local/bin/goose" \
