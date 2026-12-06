@@ -13,7 +13,7 @@ steps:
   - label: ":rocket: Deploy preview"
     key: deploy_preview
     agents:
-      queue: ryzen-linux
+      queue: linux-ci
     depends_on:
       - code_test
     plugins:

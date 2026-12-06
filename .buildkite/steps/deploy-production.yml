@@ -21,7 +21,7 @@ steps:
   - label: ":rocket: Deploy (production)"
     key: deploy
     agents:
-      queue: ryzen-linux
+      queue: linux-ci
     depends_on:
       - code_test
     plugins:

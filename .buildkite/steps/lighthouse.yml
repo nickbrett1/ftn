@@ -7,7 +7,7 @@ steps:
   - label: ":chrome: Browser test (Lighthouse)"
     key: browser_test
     agents: &agent-queue
-      queue: ryzen-linux
+      queue: linux-ci
     depends_on:
       - build
     if: build.branch == "main"
