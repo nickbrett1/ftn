@@ -13,7 +13,7 @@ steps:
   - label: ":rocket: Deploy preview"
     key: deploy_preview
     agents:
-      queue: mac-studio-linux
+      queue: ryzen-linux
     depends_on:
       - code_test
     plugins:

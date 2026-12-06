@@ -7,7 +7,7 @@ steps:
   - label: ":chrome: Browser test (Lighthouse)"
     key: browser_test
     agents: &agent-queue
-      queue: mac-studio-linux
+      queue: ryzen-linux
     depends_on:
       - build
     if: build.branch == "main"
@@ -54,7 +54,7 @@ steps:
       # Stable and nothing browser-shaped on PATH (CircleCI's orb installed
       # Chrome). Point Lighthouse at the Playwright-baked Chromium instead of
       # porting `install-chrome`. `.lighthouserc.cjs` already passes --no-sandbox.
-      CHROME_PATH: /ms-playwright/chromium-1243/chrome-linux-arm64/chrome
+      CHROME_PATH: /ms-playwright/chromium-1243/chrome-linux64/chrome
       SENTRY_ORG: nick-brett
       SENTRY_PROJECT: bem-backend
       SENTRY_ENVIRONMENT: staging

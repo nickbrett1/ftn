@@ -26,7 +26,7 @@ steps:
   - label: ":shield: ggshield secret scan"
     key: ggshield
     agents: &agent-queue
-      queue: mac-studio-linux
+      queue: ryzen-linux
     env:
       SCAN_BASE: "__BASE_REVISION__"
     command: bash .buildkite/scripts/ggshield-scan.sh
