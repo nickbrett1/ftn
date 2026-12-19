@@ -16,24 +16,27 @@ What is measured
 ----------------
 goose's LLM calls are attributed to a project through the A2A dispatch span:
 
-    1. a `POST /a2a/{agent_id}` span marks a dispatch, its URL carrying the
-       agent_id;
+    1. a `POST /a2a/{agent_id}` span marks a dispatch; the agent_id is the
+       last path segment of its URL;
     2. every goose `chat ...` LLM span whose start_time falls inside that
        dispatch's [start_time, end_time] is attributed to that agent;
     3. agent_id -> project comes from LiteLLM's agent registry
-       (`GET /v1/agents`), where devcontainer agents are named
-       `<project>-dev` and described "goose in the devcontainer for <project>";
+       (`GET /v1/agents`), where devcontainer agents are named `<project>-dev`
+       and described "goose in the devcontainer for <project>";
     4. host agents (ryzen-goose, mac-studio-goose, tiny-goose, nas-goose) are
-       not project work, so they are reported separately as `host`.
+       not project work, so they are reported separately under `host`;
     5. private repos are excluded.
 
-Each agent holds exactly one project — `<project>-dev` — which is the
-devcontainer project. In this build.
+Each agent holds exactly one project — `<project>-dev` — in this build.
 
 Note on the numbers: each LLM call emits THREE spans (`route ...`,
 `chat ...`, `POST /v1/chat/completions`). Only `chat ...` carries token
-counts, so the query filters `name LIKE 'chat %'`; anything else
-triple-counts calls.
+counts, so the query filters on that name; anything else triple-counts.
+
+Phoenix's HTTP API has no SQL endpoint (verified against its openapi.json), so
+this walks `GET /v1/projects/{project}/spans` page by page and joins in
+Python. A 30-day window is ~25k `chat ...` spans and ~700 dispatch spans, i.e.
+tens of pages at 1000 rows.
 
 Configuration (environment):
     PHOENIX_BASE_URL    default http://127.0.0.1:6006
@@ -59,6 +62,7 @@ import json
 import os
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 
 # Private repos: their project agents are dropped from the snapshot entirely.
@@ -73,47 +77,9 @@ HOST_AGENTS = {"ryzen-goose", "mac-studio-goose", "tiny-goose", "nas-goose"}
 OBJECT_KEY = "agent-usage/snapshot.json"
 SOURCE = "phoenix"
 
-# Phoenix is a SQLite/DuckDB analytics store queried over HTTP with a SQL
-# dialect that rejects `json_tree`, `pragma_table_info` and `input_value`
-# columns. `json_extract` and `json_each` work. Timestamps are stored as text
-# in naive-UTC form and TIME_PARSE() emits non-UTF8 bytes into result columns —
-# format with strftime()/date() instead.
-ATTRIBUTION_SQL = """
-WITH dispatch AS (
-  SELECT substr(json_extract(attributes, '$."http"."target"'), 6) AS agent_id,
-         start_time AS s,
-         end_time   AS e
-  FROM spans
-  WHERE name = 'POST /a2a/{agent_id}'
-    AND start_time >= :since
-),
-calls AS (
-  SELECT id,
-         start_time                    AS t,
-         llm_token_count_prompt      AS prompt_tokens,
-         llm_token_count_completion  AS completion_tokens
-  FROM spans
-  WHERE span_kind = 'LLM'
-    AND name LIKE 'chat %'
-    AND start_time >= :since
-    AND json_extract(attributes, '$."litellm"."metadata"."user_api_key_alias"') = 'goose'
-)
-SELECT substr(dispatch.agent_id, 1, 8) AS agent_short,
-       date(calls.t)                   AS day,
-       COUNT(DISTINCT calls.id)        AS calls,
-       SUM(calls.prompt_tokens)        AS prompt_tokens,
-       SUM(calls.completion_tokens)    AS completion_tokens
-FROM calls
-JOIN dispatch ON calls.t >= dispatch.s AND calls.t <= dispatch.e
-GROUP BY agent_short, day
-ORDER BY agent_short, day
-"""
-
-COVERAGE_SQL = """
-SELECT (SELECT COUNT(*) FROM spans
-        WHERE span_kind = 'LLM' AND name LIKE 'chat %' AND start_time >= :since
-          AND json_extract(attributes, '$."litellm"."metadata"."user_api_key_alias"') = 'goose') AS total_goose_calls
-"""
+PAGE_SIZE = 1000  # Phoenix's maximum; larger is rejected with 422.
+GOOSE_ALIAS = "goose"
+DISPATCH_SPAN_NAME = "POST /a2a/{agent_id}"
 
 
 def _env(name: str, default: str | None = None) -> str | None:
@@ -129,47 +95,96 @@ def _require(name: str) -> str:
 
 
 def _http_json(url: str, headers: dict[str, str], timeout: int = 120):
-    req = urllib.request.Request(url, headers=headers)
+    request = urllib.request.Request(url, headers=headers)
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as response:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
             return json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as error:  # pragma: no cover - network path
         body = error.read().decode("utf-8", "replace")[:500]
         raise SystemExit(f"HTTP {error.code} from {url}: {body}") from error
 
 
-def query_phoenix(sql: str, since: str) -> list[list]:
+def _attr(span: dict, path: str):
+    """Read an attribute by dotted path, tolerating flat or nested storage."""
+    attributes = span.get("attributes") or {}
+    if path in attributes:
+        return attributes[path]
+    node = attributes
+    for part in path.split("."):
+        if not isinstance(node, dict) or part not in node:
+            return None
+        node = node[part]
+    return node
+
+
+def _to_iso(value) -> str | None:
+    """Normalise a span timestamp (ISO string or epoch number) to UTC ISO."""
+    if value is None:
+        return None
+    if isinstance(value, (int, float)):
+        seconds = float(value)
+        if seconds > 1e11:  # milliseconds
+            seconds /= 1000.0
+        return dt.datetime.fromtimestamp(seconds, tz=dt.timezone.utc).isoformat()
+    text = str(value).strip()
+    if not text:
+        return None
+    try:
+        parsed = dt.datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=dt.timezone.utc)
+    return parsed.astimezone(dt.timezone.utc).isoformat()
+
+
+def _num(value) -> int:
+    try:
+        return int(float(value))
+    except (TypeError, ValueError):
+        return 0
+
+
+def fetch_spans(since: str, **filters) -> list[dict]:
+    """Fully paginate `GET /v1/projects/{project}/spans` from `since` to now.
+
+    Bounds filter on span start time; `next_cursor` is passed back as `cursor`.
+    """
     base = _require("PHOENIX_BASE_URL").rstrip("/")
     project = _env("PHOENIX_PROJECT", "default")
     api_key = _env("PHOENIX_API_KEY")
-    headers = {"content-type": "application/json"}
+    headers = {"accept": "application/json"}
     if api_key:
         headers["authorization"] = f"Bearer {api_key}"
 
-    payload = {
-        "query": sql,
-        "parameters": [{"name": "since", "type": "VARCHAR", "value": since}],
-    }
-    url = f"{base}/v1/projects/{project}/spans/query"
-    body = _http_json(url, headers, timeout=180) if False else None  # noqa: F841
-    # Use POST explicitly — urllib's default is GET.
-    request = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers=headers,
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=180) as response:
-            return json.loads(response.read().decode("utf-8"))["rows"]
-    except urllib.error.HTTPError as error:  # pragma: no cover - network path
-        detail = error.read().decode("utf-8", "replace")[:500]
-        raise SystemExit(f"HTTP {error.code} querying Phoenix: {detail}") from error
+    url = f"{base}/v1/projects/{urllib.parse.quote(project, safe='')}/spans"
+    params: dict = {"start_time": since, "limit": PAGE_SIZE, **filters}
+
+    spans: list[dict] = []
+    cursor = None
+    while True:
+        if cursor:
+            params["cursor"] = cursor
+        else:
+            params.pop("cursor", None)
+        body = _http_json(f"{url}?{urllib.parse.urlencode(params, doseq=True)}", headers, timeout=180)
+        data = body.get("data") or []
+        spans.extend(data)
+        cursor = body.get("next_cursor")
+        if not cursor:
+            break
+        if len(spans) > 200_000:  # safety valve
+            sys.stderr.write("span fetch exceeded 200k cap; stopping\n")
+            break
+    return spans
 
 
 def list_agents() -> list[dict]:
     base = _require("LITELLM_BASE_URL").rstrip("/")
-    key = _env("LITELLM_MASTER_KEY") or _require("LITELLM_API_KEY")
+    key = _env("LITELLM_MASTER_KEY") or _env("LITELLM_API_KEY")
+    if not key:
+        sys.stderr.write("LITELLM_MASTER_KEY or LITELLM_API_KEY must be set\n")
+        raise SystemExit(2)
     return _http_json(f"{base}/v1/agents", {"authorization": f"Bearer {key}"})
 
 
@@ -182,10 +197,21 @@ def project_for_agent(name: str, description: str) -> str | None:
     if name in HOST_AGENTS or not name.endswith("-dev"):
         return None
     project = name[: -len("-dev")]
-    # The description is corroboration, not the source of truth.
     if "devcontainer for" in description and project not in description:
         return None
     return project
+
+
+def _dispatch_agent_id(span: dict) -> str | None:
+    """The agent UUID a `POST /a2a/{agent_id}` span dispatched to."""
+    target = _attr(span, 'http.target')
+    if not target:
+        url = _attr(span, 'http.url') or ''
+        target = urllib.parse.urlparse(url).path if url else None
+    if not target:
+        return None
+    parts = str(target).strip('/').split('/')
+    return parts[-1] if parts and parts[-1] else None
 
 
 def build_snapshot(days: int) -> dict:
@@ -194,21 +220,74 @@ def build_snapshot(days: int) -> dict:
     ).date().isoformat() + "T00:00:00Z"
 
     registry = {
-        agent["agent_id"][:8]: agent
+        agent["agent_id"]: agent
         for agent in list_agents()
         if agent.get("agent_id")
     }
 
-    rows = query_phoenix(ATTRIBUTION_SQL, since)
-    coverage_rows = query_phoenix(COVERAGE_SQL, since)
-    total_goose_calls = coverage_rows[0][0] or 0
+    # Dispatch windows: agent_id -> [(start, end)] parsed to epochs for a fast
+    # containment test against each goose call.
+    dispatches: list[tuple[str, dt.datetime, dt.datetime]] = []
+    for span in fetch_spans(since, name=DISPATCH_SPAN_NAME):
+        agent_id = _dispatch_agent_id(span)
+        start = _to_iso(span.get("start_time"))
+        end = _to_iso(span.get("end_time"))
+        if agent_id and start and end:
+            dispatches.append((
+                agent_id,
+                dt.datetime.fromisoformat(start),
+                dt.datetime.fromisoformat(end),
+            ))
+
+    goose_spans = fetch_spans(
+        since,
+        span_kind="LLM",
+        attribute=f"litellm.metadata.user_api_key_alias:{GOOSE_ALIAS}",
+    )
+    # Only `chat ...` spans carry token counts; `route ...` and the POST span
+    # have none. Filtering here keeps the counts from being inflated 3x.
+    chat_spans = [s for s in goose_spans if str(s.get("name", "")).startswith("chat ")]
+    total_goose_calls = len(chat_spans)
+
+    per_agent_day: dict[tuple[str, str], dict] = {}
+    unattributed = 0
+    for span in chat_spans:
+        started = _to_iso(span.get("start_time"))
+        if not started:
+            unattributed += 1
+            continue
+        moment = dt.datetime.fromisoformat(started)
+        day = moment.date().isoformat()
+
+        agent_id = None
+        for candidate, start, end in dispatches:
+            if start <= moment <= end:
+                agent_id = candidate
+                break
+        if agent_id is None:
+            unattributed += 1
+            continue
+
+        prompt = _num(_attr(span, 'llm.token_count.prompt')) or _num(
+            _attr(span, 'gen_ai.usage.input_tokens')
+        )
+        completion = _num(_attr(span, 'llm.token_count.completion')) or _num(
+            _attr(span, 'gen_ai.usage.output_tokens')
+        )
+        slot = per_agent_day.setdefault(
+            (agent_id, day),
+            {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0}
+        )
+        slot["calls"] += 1
+        slot["prompt_tokens"] += prompt
+        slot["completion_tokens"] += completion
 
     buckets: dict[str, dict] = {}
     attributed_calls = 0
 
-    for agent_short, day, calls, prompt, completion in rows:
-        agent = registry.get(agent_short, {})
-        name = agent.get("agent_name", agent_short)
+    for (agent_id, day), usage in per_agent_day.items():
+        agent = registry.get(agent_id, {})
+        name = agent.get("agent_name", agent_id[:8])
         description = (agent.get("agent_card_params") or {}).get("description", "")
         project = project_for_agent(name, description)
         host = name in HOST_AGENTS
@@ -216,8 +295,7 @@ def build_snapshot(days: int) -> dict:
         if project and project in PRIVATE_REPOS:
             continue
         if project is None and not host:
-            # Unregistered agent id: we cannot attribute it to a project.
-            continue
+            continue  # unregistered agent id: cannot attribute to a project
 
         bucket_id = project if project else "host"
         bucket = buckets.setdefault(
@@ -225,20 +303,16 @@ def build_snapshot(days: int) -> dict:
             {"id": bucket_id, "kind": "project" if project else "host", "agents": {}}
         )
         agent_entry = bucket["agents"].setdefault(
-            agent_short,
+            agent_id,
             {
-                "agent_id": agent.get("agent_id"),
+                "agent_id": agent_id,
                 "agent_name": name,
                 "project": project,
                 "days": {}
             }
         )
-        agent_entry["days"][day] = {
-            "calls": int(calls),
-            "prompt_tokens": int(prompt or 0),
-            "completion_tokens": int(completion or 0),
-        }
-        attributed_calls += int(calls)
+        agent_entry["days"][day] = dict(usage)
+        attributed_calls += usage["calls"]
 
     # Roll agents up into a per-bucket day series so a consumer does not have
     # to walk every agent to draw a chart.
@@ -252,9 +326,7 @@ def build_snapshot(days: int) -> dict:
                 )
                 for key in ("calls", "prompt_tokens", "completion_tokens"):
                     slot[key] += usage[key]
-        bucket["days"] = [
-            {"day": day, **series[day]} for day in sorted(series)
-        ]
+        bucket["days"] = [{"day": day, **series[day]} for day in sorted(series)]
         bucket["totals"] = {
             key: sum(day[key] for day in bucket["days"])
             for key in ("calls", "prompt_tokens", "completion_tokens")
@@ -270,11 +342,11 @@ def build_snapshot(days: int) -> dict:
         "source": SOURCE,
         "attribution": {
             "method": "a2a-dispatch-window",
-            "totalGooseCalls": int(total_goose_calls),
-            "attributedCalls": int(attributed_calls),
+            "totalGooseCalls": total_goose_calls,
+            "attributedCalls": attributed_calls,
             # goose traffic that bypasses A2A (direct CLI use) cannot be
             # attributed to a project. Reported rather than hidden.
-            "unattributedCalls": int(total_goose_calls) - int(attributed_calls),
+            "unattributedCalls": total_goose_calls - attributed_calls,
         },
         "excludedPrivateRepos": sorted(PRIVATE_REPOS),
         "buckets": [
