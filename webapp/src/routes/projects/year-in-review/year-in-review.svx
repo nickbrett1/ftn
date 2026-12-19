@@ -62,7 +62,7 @@ The A2A registry lists **31 agents** reachable right now on the proxy:
 ```mermaid
 graph TD
     P["A2A proxy<br/>31 agents"] --> H["4 host nodes<br/>a2a-goose"]
-    P --> C["26 container agents<br/>&lt;repo&gt;-dev"]
+    P --> C["26 container agents<br/›repo‹-dev"]
     P --> A["1 app agent<br/>data-sourcing-agent"]
     H --> R["ryzen-goose"]
     H --> T["tiny-goose"]
