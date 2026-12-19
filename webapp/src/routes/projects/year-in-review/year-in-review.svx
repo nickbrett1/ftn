@@ -57,9 +57,26 @@ The A2A registry lists **31 agents** reachable right now on the proxy:
 - **26 container agents** — one per devcontainer, named `<repo>-dev`. Each is a goose instance behind a2a-goose, so every project is addressable by name from any tool that speaks A2A.
 - **1 app agent** — `data-sourcing-agent`, the app-level agent at `http://data-sourcing-agent:8700`.
 
+<div class="mermaid-container">
+
+```mermaid
+graph TD
+    P["A2A proxy<br/>31 agents"] --> H["4 host nodes<br/>a2a-goose"]
+    P --> C["26 container agents<br/>&lt;repo&gt;-dev"]
+    P --> A["1 app agent<br/>data-sourcing-agent"]
+    H --> R["ryzen-goose"]
+    H --> T["tiny-goose"]
+    H --> N["nas-goose"]
+    H --> M["mac-studio-goose"]
+    C --> D["one per devcontainer"]
+    linkStyle 0,1,2 stroke:#34d399,stroke-width:2px;
+```
+
+</div>
+
 `a2a-goose` is the piece that turned the fleet into a protocol: a Rust node agent that exposes a host's `goose serve` over A2A. It fits the genproj baseline: goose plus the Antigravity CLI, an `a2a-goose` container agent per devcontainer, Doppler secrets wiring, gitleaks secret scanning.
 
-The related reading is the [Vibe Coding with Spec Kit](/projects/speckit-dev) post for how this got tried (and where it got expensive) and [Agent Swarm Console](/projects/agent-swarm) for the first big swing at autonomous agents on Cloudflare.
+If you want the backstory on how the agent approach itself evolved, see [Vibe Coding with Spec Kit](/projects/speckit-dev) — where the structured approach got expensive — and [Agent Swarm Console](/projects/agent-swarm), the year's first big swing at autonomous agents on Cloudflare.
 
 ## The two machines
 
@@ -83,7 +100,7 @@ The camera is the year's best experiment: a Logitech Brio pointing at the West S
 - **13.8 fps** sustained at 4K on the 7840HS's CPU — **2.7×** headroom
 - then a Mamba model to learn deviation from normal
 
-The capture side: Stage 1 is a 4K road-band crop, `imgsz=1920`, 5 fps — 1080p is 3.4× slower and catches ~26% fewer vehicles. The code is at [traffic-capture](https://github.com/nickbrett1/traffic-capture). The camera pipeline's public front door is [traffic-capture](https://github.com/nickbrett1/traffic-capture) and its viewer is [camera-viewer](https://github.com/nickbrett1/camera-viewer), where the "keeps restarting" alarm turned out to be hd↔4k switching.
+The capture side: Stage 1 is a 4K road-band crop, `imgsz=1920`, 5 fps — 1080p is 3.4× slower and catches ~26% fewer vehicles. The code is in [traffic-capture](https://github.com/nickbrett1/traffic-capture); the viewer is [camera-viewer](https://github.com/nickbrett1/camera-viewer), where the "keeps restarting" alarm turned out to be hd↔4k switching.
 
 ## The rest of the highlights
 
