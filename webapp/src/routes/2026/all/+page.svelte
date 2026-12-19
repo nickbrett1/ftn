@@ -23,7 +23,9 @@
 			<h1 class="text-4xl md:text-5xl font-bold tracking-tight">2026, as a list.</h1>
 			<p class="text-zinc-400 max-w-2xl">
 				Everything in the year-in-review deck, as plain text. No animation, no JavaScript.
-				<a class="text-amber-100 underline decoration-amber-100/30" href="/2026">Back to the deck →</a>
+				<a class="text-amber-100 underline decoration-amber-100/30" href="/2026"
+					>Back to the deck →</a
+				>
 			</p>
 		</header>
 
@@ -83,12 +85,23 @@
 						<h3 class="text-lg font-bold text-emerald-400">{m.name}</h3>
 						<p class="text-xs text-zinc-500">{m.model}</p>
 						<dl class="mt-3 text-sm space-y-1">
-							<div class="flex gap-2"><dt class="text-zinc-500 w-16 shrink-0">CPU</dt><dd>{m.cpu}</dd></div>
-							<div class="flex gap-2"><dt class="text-zinc-500 w-16 shrink-0">OS</dt><dd>{m.os}</dd></div>
-							<div class="flex gap-2"><dt class="text-zinc-500 w-16 shrink-0">Role</dt><dd>{m.role}</dd></div>
+							<div class="flex gap-2">
+								<dt class="text-zinc-500 w-16 shrink-0">CPU</dt>
+								<dd>{m.cpu}</dd>
+							</div>
+							<div class="flex gap-2">
+								<dt class="text-zinc-500 w-16 shrink-0">OS</dt>
+								<dd>{m.os}</dd>
+							</div>
+							<div class="flex gap-2">
+								<dt class="text-zinc-500 w-16 shrink-0">Role</dt>
+								<dd>{m.role}</dd>
+							</div>
 						</dl>
 						<p class="mt-3 text-xs text-zinc-400 flex flex-wrap gap-1.5">
-							{#each m.runs as r}<span class="font-mono border border-zinc-700 rounded-full px-2 py-0.5">{r}</span>{/each}
+							{#each m.runs as r}<span
+									class="font-mono border border-zinc-700 rounded-full px-2 py-0.5">{r}</span
+								>{/each}
 						</p>
 					</div>
 				{/each}
@@ -105,14 +118,18 @@
 							<a class="hover:underline" href={h.href} target="_blank" rel="noreferrer">{h.name}</a>
 						</h3>
 						<p class="text-sm text-zinc-400">{h.blurb}</p>
-						{#if h.post}<a class="text-xs text-amber-100 hover:underline" href={h.post}>{h.postTitle} →</a>{/if}
+						{#if h.post}<a class="text-xs text-amber-100 hover:underline" href={h.post}
+								>{h.postTitle} →</a
+							>{/if}
 					</li>
 				{/each}
 			</ul>
 		</section>
 
 		<section>
-			<h2 class="text-xs uppercase tracking-[0.2em] text-zinc-500 font-mono mb-3">The traffic story</h2>
+			<h2 class="text-xs uppercase tracking-[0.2em] text-zinc-500 font-mono mb-3">
+				The traffic story
+			</h2>
 			<ol class="grid gap-1 text-sm">
 				{#each data.traffic.steps as s}
 					<li class="flex justify-between gap-4 border-b border-zinc-800 py-1.5">
@@ -123,8 +140,11 @@
 			</ol>
 			<p class="mt-3 text-xs text-zinc-500">{data.traffic.note}</p>
 			<p class="mt-2 text-sm">
-				<a class="text-amber-100 hover:underline" href={data.traffic.href} target="_blank" rel="noreferrer"
-					>{data.traffic.repo} →</a
+				<a
+					class="text-amber-100 hover:underline"
+					href={data.traffic.href}
+					target="_blank"
+					rel="noreferrer">{data.traffic.repo} →</a
 				>
 			</p>
 		</section>
@@ -148,7 +168,9 @@
 					<li class="flex gap-4 border-b border-zinc-800 py-1.5">
 						<span class="font-mono text-zinc-500 w-24 shrink-0">{t.date}</span>
 						<span>{t.title}</span>
-						{#if t.kind === 'host'}<span class="text-[10px] uppercase tracking-wide text-emerald-400">host</span>{/if}
+						{#if t.kind === 'host'}<span
+								class="text-[10px] uppercase tracking-wide text-emerald-400">host</span
+							>{/if}
 					</li>
 				{/each}
 			</ol>
@@ -160,7 +182,9 @@
 			</h2>
 			<ul class="flex flex-wrap gap-1.5">
 				{#each data.technologies as t}
-					<li class="text-xs border border-zinc-700 rounded-full px-2.5 py-1 text-zinc-300">{t.name}</li>
+					<li class="text-xs border border-zinc-700 rounded-full px-2.5 py-1 text-zinc-300">
+						{t.name}
+					</li>
 				{/each}
 			</ul>
 		</section>

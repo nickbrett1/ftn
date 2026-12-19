@@ -254,7 +254,8 @@
 							<div class="month-track">
 								<div
 									class="month-bar"
-									style="height:{maxMonth ? (m.created / maxMonth) * 100 : 0}%; --d:{480 + i * 30}ms"
+									style="height:{maxMonth ? (m.created / maxMonth) * 100 : 0}%; --d:{480 +
+										i * 30}ms"
 								></div>
 							</div>
 							<span class="month-n">{m.created}</span>
@@ -284,10 +285,22 @@
 								<span class="machine-model">{m.model}</span>
 							</header>
 							<dl class="machine-meta">
-								<div><dt>CPU</dt><dd>{m.cpu}</dd></div>
-								<div><dt>OS</dt><dd>{m.os}</dd></div>
-								<div><dt>Role</dt><dd>{m.role}</dd></div>
-								<div><dt>Decided</dt><dd class="mono">{m.decided}</dd></div>
+								<div>
+									<dt>CPU</dt>
+									<dd>{m.cpu}</dd>
+								</div>
+								<div>
+									<dt>OS</dt>
+									<dd>{m.os}</dd>
+								</div>
+								<div>
+									<dt>Role</dt>
+									<dd>{m.role}</dd>
+								</div>
+								<div>
+									<dt>Decided</dt>
+									<dd class="mono">{m.decided}</dd>
+								</div>
 							</dl>
 							<ul class="runs">
 								{#each m.runs as r}
@@ -484,8 +497,8 @@
 						<div>
 							<h3>Small machines, single jobs.</h3>
 							<p>
-								tiny exists to stream one camera; ryzen runs the whole gateway plane. Both were
-								the right size.
+								tiny exists to stream one camera; ryzen runs the whole gateway plane. Both were the
+								right size.
 							</p>
 						</div>
 					</li>
