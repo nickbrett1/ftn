@@ -33,20 +33,31 @@ Note on the numbers: each LLM call emits THREE spans (`route ...`,
 `chat ...`, `POST /v1/chat/completions`). Only `chat ...` carries token
 counts, so the query filters on that name; anything else triple-counts.
 
+Attribution is by window geometry, because the goose chat span itself carries
+no agent identity (one API key alias `goose`, no user agent, no a2a attrs).
+When dispatch windows overlap, the NARROWEST enclosing window wins:
+
+    - in a strict containment chain the inner window is the callee, and the
+      caller is blocked in the synchronous A2A call while the callee runs, so
+      the inner window is the one making LLM calls;
+    - checked against the one independent signal that exists (the trace-root
+      `http.user_agent`, host-level and present on ~31% of calls), narrowest
+      matched 87/98 ambiguous calls, outermost only 71/98.
+
+Calls claimed by more than one distinct agent are reported in
+`attribution.ambiguousCalls`, so the doubt is visible. Note this is a subset
+of reportedCalls + excludedCalls + unknownAgentCalls, i.e. of every call a
+window claimed.
+
 Phoenix's HTTP API has no SQL endpoint (verified against its openapi.json), so
 this walks `GET /v1/projects/{project}/spans` page by page and joins in
 Python. A 30-day window is ~25k `chat ...` spans and ~700 dispatch spans, i.e.
 tens of pages at 1000 rows.
 
-When dispatch windows overlap, the narrowest enclosing window wins — it is the
-most specific claim on that moment. Calls claimed by more than one distinct
-agent are counted in `attribution.ambiguousCalls` (a subset of reportedCalls)
-so any doubt is visible rather than silently resolved.
-
 Every goose call lands in exactly one of four buckets, so the arithmetic is
 honest: reported (in a public project or `host` bucket), excluded by a private
-repo, unknown agent id, or unattributed (no dispatch window — direct goose CLI
-use that bypasses A2A, or a timestamp that could not be parsed).
+repo, unknown agent id, or unattributed (no dispatch window claims it — direct
+goose CLI use that bypasses A2A — or its timestamp could not be parsed).
 
 Configuration (environment):
     PHOENIX_BASE_URL    default http://127.0.0.1:6006
@@ -239,20 +250,25 @@ def _dispatch_agent_id(span: dict) -> str | None:
 def _claim(moment: dt.datetime, dispatches: list) -> tuple[str | None, bool]:
     """Find the dispatch window claiming `moment`.
 
-    Returns (agent_id, ambiguous). The narrowest enclosing window wins — it is
-    the most specific claim. `ambiguous` is True when windows of more than one
-    distinct agent enclose the moment, so the caller can expose that doubt.
+    Returns (agent_id, ambiguous). The narrowest enclosing window wins — in a
+    strict containment chain it is the callee actually executing, and it is
+    the most specific claim. Ties are broken deterministically by latest start
+    time, then agent id, so pagination order never decides.
+
+    `ambiguous` is True when windows of more than one distinct agent enclose
+    the moment, so the caller can expose that doubt.
     """
     matches = [
-        (end - start, candidate)
+        (end - start, start, candidate)
         for candidate, start, end in dispatches
         if start <= moment <= end
     ]
     if not matches:
         return None, False
-    matches.sort(key=lambda pair: pair[0])
-    ambiguous = len({candidate for _, candidate in matches}) > 1
-    return matches[0][1], ambiguous
+    # Narrowest (smallest duration) first; then latest start; then agent id.
+    matches.sort(key=lambda triple: (triple[0], -triple[1].timestamp(), triple[2]))
+    ambiguous = len({candidate for _, _, candidate in matches}) > 1
+    return matches[0][2], ambiguous
 
 
 def build_snapshot(days: int) -> dict:
@@ -400,8 +416,9 @@ def build_snapshot(days: int) -> dict:
             # goose traffic that bypasses A2A (direct CLI use), or an
             # unparsable timestamp — no dispatch window claims it.
             "unattributedCalls": unattributed_calls,
-            # Subset of reportedCalls: the moment sat inside dispatch windows of
-            # more than one agent, and the narrowest window was used.
+            # Subset of the calls a window claimed (reported + excluded +
+            # unknown): the moment sat inside dispatch windows of more than one
+            # agent and the narrowest window was used.
             "ambiguousCalls": ambiguous_calls,
         },
         "excludedPrivateRepos": sorted(PRIVATE_REPOS),
