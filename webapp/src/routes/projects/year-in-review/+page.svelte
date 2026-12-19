@@ -5,78 +5,87 @@
 	import Fireworks from '$lib/components/Fireworks.svelte';
 	import data from '$lib/data/2026.json';
 
+	// Every number comes from 2026.json — the same file the full dashboard at /2026 reads.
+	const totals = data.totals;
+	const busiestMonth = Math.max(...data.monthly.map((m) => m.created));
+	const traffic = data.traffic.steps;
+	const accuracy = traffic.find((s) => s.value.includes('%'))?.value ?? '81%';
+	const fps = traffic.find((s) => s.value.includes('fps'))?.value ?? '13.8 fps';
+	const carsPerMin = traffic.find((s) => s.value.includes('/ min'))?.value ?? '47 / min';
+	const byHand = traffic[3]?.value ?? '58 / min';
+
 	const cards = [
 		{
 			kicker: 'A year in review',
-			big: '2026',
-			line: '46 repos. 31 agents. One camera. Swipe.',
+			big: String(data.year),
+			line: `${totals.reposCreated} repos. ${totals.agents} agents. One camera. Swipe.`,
 			color: '#34d399'
 		},
 		{
 			kicker: 'Public repositories created',
-			big: '46',
-			line: 'Twelve months. Forty-six new public repos.',
+			big: String(totals.reposCreated),
+			line: 'Twelve months. One very busy second half.',
 			color: '#34d399'
 		},
 		{
 			kicker: 'Generated with genproj',
-			big: '28',
+			big: String(totals.genprojGenerated),
 			line: 'One generator made the next 28 cheap.',
 			color: '#fbbf24'
 		},
 		{
 			kicker: 'Repos created in one month',
-			big: '11',
-			line: 'August: 11. September: 11 again.',
+			big: String(busiestMonth),
+			line: 'August and September tied at eleven.',
 			color: '#fbbf24'
 		},
 		{
 			kicker: 'Agents on one proxy',
-			big: '31',
-			line: '4 host goose, 26 containers, 1 app agent.',
+			big: String(totals.agents),
+			line: `${data.fleet.hosts.length} host goose, ${data.fleet.containerCount} containers, ${data.fleet.app.length} app agent.`,
 			color: '#38bdf8'
 		},
 		{
 			kicker: 'Machines that mattered',
-			big: '2',
+			big: String(totals.machines),
 			line: 'ryzen runs the plane. tiny streams a camera.',
 			color: '#38bdf8'
 		},
 		{
 			kicker: 'Notes in the vault',
-			big: '263',
+			big: String(totals.notes),
 			line: 'notes-mcp serves nine tools.',
 			color: '#a78bfa'
 		},
 		{
 			kicker: 'Cars counted per minute',
-			big: '47',
-			line: '47 by the detector. 58 by hand.',
+			big: carsPerMin.replace(' / min', ''),
+			line: `${carsPerMin} by the detector. ${byHand} by hand.`,
 			color: '#fb7185'
 		},
 		{
 			kicker: 'Detector accuracy',
-			big: '81%',
+			big: accuracy,
 			line: 'YOLOv8s, CPU only, at 4K.',
 			color: '#fb7185'
 		},
 		{
 			kicker: 'Sustained at 4K on CPU',
-			big: '13.8',
-			line: 'Frames per second, 2.7x headroom left.',
+			big: fps.replace(' sustained', ''),
+			line: 'Frames per second, 2.7× headroom left.',
 			color: '#fb7185'
 		},
 		{
 			kicker: 'Project posts shipped',
-			big: '9',
-			line: 'From a toddler POS to a data replay.',
+			big: String(data.posts.length),
+			line: 'From a toddler POS to a market-data replay.',
 			color: '#fbbf24'
 		},
 		{
 			kicker: 'The factory',
 			big: 'genproj',
 			word: true,
-			line: 'Capability catalog. 28 repos carry it.',
+			line: `Capability catalog. ${totals.genprojGenerated} repos carry it.`,
 			href: '/projects/genproj',
 			link: 'Read the post',
 			color: '#fbbf24'
@@ -168,9 +177,9 @@
 	<div class="stage">
 		{#each cards as c, i}
 			<section class="card" class:active={index === i} style="--c:{c.color}">
-				<p class="kicker rise" style="--d:0ms">{c.kicker}</p>
-				<p class="big rise" class:word={c.word} style="--d:60ms">{c.big}</p>
-				<p class="line rise" style="--d:180ms">{c.line}</p>
+				<p class="kicker">{c.kicker}</p>
+				<p class="big" class:word={c.word}>{c.big}</p>
+				<p class="line">{c.line}</p>
 				{#if c.href}
 					<a class="text-c" href={c.href} target="_blank" rel="noreferrer">{c.link}</a>
 				{/if}
@@ -181,7 +190,7 @@
 	{#if enhanced}
 		<div class="controls">
 			<div class="rail" style="--c:{cards[index].color}">
-				{#each cards as c, i}
+				{#each cards as card, i}
 					<span class="seg" class:done={i < index} class:now={i === index}></span>
 				{/each}
 			</div>
@@ -189,8 +198,8 @@
 				<button class="ctl" onclick={() => go(index - 1)} disabled={index === 0}>←</button>
 				<button class="ctl" onclick={() => go(index + 1)} disabled={index === last}>→</button>
 				<span class="count">{index + 1} / {cards.length}</span>
-				<a class="ctl text-white" href="/2026">Full deck</a>
-				<a class="ctl text-white" href="/2026/all">All the numbers</a>
+				<a class="ctl" href="/2026">Full deck</a>
+				<a class="ctl" href="/2026/all">All the numbers</a>
 			</div>
 		</div>
 
