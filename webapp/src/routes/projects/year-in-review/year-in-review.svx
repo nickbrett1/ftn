@@ -39,7 +39,7 @@ One thing is deliberately absent: **churn** — commits, lines added and deleted
 
 ## The year in one paragraph
 
-The first half of 2026 was quiet — three repos by July. Then genproj landed in September, and the second half of the year is basically the story of one tool making the next 28 repositories cheap. Alongside it the agent fleet grew a door worth having (a2a-goose), the gateway plane got consolidated onto one machine, a camera was pointed at the West Side Highway, and the writing log grew by nine posts.
+The first half of 2026 was quiet — four repos by the end of July. Then genproj landed in September, and the second half of the year is basically the story of one tool making the next 28 repositories cheap. Alongside it the agent fleet grew a door worth having (a2a-goose), the gateway plane got consolidated onto one machine, a camera was pointed at the West Side Highway, and the writing log grew by nine posts.
 
 ## The factory: genproj
 
