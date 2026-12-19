@@ -59,17 +59,23 @@ honest: reported (in a public project or `host` bucket), excluded by a private
 repo, unknown agent id, or unattributed (no dispatch window claims it — direct
 goose CLI use that bypasses A2A — or its timestamp could not be parsed).
 
+Python 3 standard library only: the upload is a hand-rolled SigV4 PUT to the
+R2 S3 endpoint, because the dagu container on ryzen has no boto3.
+
 Configuration (environment):
-    PHOENIX_BASE_URL    default http://127.0.0.1:6006
-    PHOENIX_API_KEY     bearer for Phoenix (required when auth is on)
-    PHOENIX_PROJECT     default `default`
-    LITELLM_BASE_URL    default http://127.0.0.1:4000
-    LITELLM_MASTER_KEY  bearer for /v1/agents
-    R2_ENDPOINT         S3 endpoint, https://<account>.r2.cloudflarestorage.com
-    R2_BUCKET           default `wdi`
+    PHOENIX_BASE_URL      default http://127.0.0.1:6006
+    PHOENIX_API_KEY       bearer for Phoenix (required when auth is on)
+    PHOENIX_API_KEY_FILE  read the bearer from a file instead (e.g. a secret
+                          bind-mount), used when PHOENIX_API_KEY is not set
+    PHOENIX_PROJECT       default `default`
+    LITELLM_BASE_URL      default http://127.0.0.1:4000
+    LITELLM_MASTER_KEY    bearer for /v1/agents
+    LITELLM_MASTER_KEY_FILE  read that bearer from a file instead
+    R2_ENDPOINT           S3 endpoint, https://<account>.r2.cloudflarestorage.com
+    R2_BUCKET             default `wdi`
     R2_ACCESS_KEY_ID
     R2_SECRET_ACCESS_KEY
-    AGENT_USAGE_DRY_RUN set to 1 to print instead of uploading
+    AGENT_USAGE_DRY_RUN   set to 1 to print instead of uploading
 
 Usage:
     agent-usage-snapshot.py --days 30
@@ -79,6 +85,8 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
+import hmac
 import json
 import os
 import sys
@@ -110,6 +118,27 @@ DISPATCH_LOOKBACK = dt.timedelta(hours=2)
 
 def _env(name: str, default: str | None = None) -> str | None:
     return os.environ.get(name, default)
+
+
+def _secret(name: str, file_var: str | None = None) -> str | None:
+    """A secret from the environment, or from a file named by *_FILE.
+
+    The dagu container mounts some credentials as read-only files
+    (e.g. /run/secrets/phoenix-api-key) rather than env vars.
+    """
+    value = os.environ.get(name)
+    if value:
+        return value
+    if file_var:
+        path = os.environ.get(file_var)
+        if path:
+            try:
+                with open(path, "r", encoding="utf-8") as handle:
+                    text = handle.read().strip()
+            except OSError:
+                return None
+            return text or None
+    return None
 
 
 def _require(name: str) -> str:
@@ -182,7 +211,7 @@ def fetch_spans(since: str, **filters) -> list[dict]:
     """
     base = _require("PHOENIX_BASE_URL").rstrip("/")
     project = _env("PHOENIX_PROJECT", "default")
-    api_key = _env("PHOENIX_API_KEY")
+    api_key = _secret("PHOENIX_API_KEY", "PHOENIX_API_KEY_FILE")
     headers = {"accept": "application/json"}
     if api_key:
         headers["authorization"] = f"Bearer {api_key}"
@@ -211,7 +240,9 @@ def fetch_spans(since: str, **filters) -> list[dict]:
 
 def list_agents() -> list[dict]:
     base = _require("LITELLM_BASE_URL").rstrip("/")
-    key = _env("LITELLM_MASTER_KEY") or _env("LITELLM_API_KEY")
+    key = _secret("LITELLM_MASTER_KEY") or _secret(
+        "LITELLM_API_KEY", "LITELLM_MASTER_KEY_FILE"
+    )
     if not key:
         sys.stderr.write("LITELLM_MASTER_KEY or LITELLM_API_KEY must be set\n")
         raise SystemExit(2)
@@ -429,22 +460,97 @@ def build_snapshot(days: int) -> dict:
     }
 
 
-def upload(snapshot: dict) -> None:
-    import boto3  # imported lazily so --dry-run works without boto3
+def _sigv4_headers(method: str, url: str, body: bytes) -> dict[str, str]:
+    """AWS Signature Version 4 headers for an R2 S3 request.
 
-    client = boto3.client(
-        "s3",
-        endpoint_url=_require("R2_ENDPOINT"),
-        aws_access_key_id=_require("R2_ACCESS_KEY_ID"),
-        aws_secret_access_key=_require("R2_SECRET_ACCESS_KEY"),
-        region_name="auto",
+    Hand-rolled so the script needs no third-party package (the dagu container
+    has no boto3). R2 accepts `region = auto`; payload hashing is SHA-256 of
+    the body, which is the format the S3 PutObject API expects.
+    """
+    access_key = _require("R2_ACCESS_KEY_ID")
+    secret_key = _require("R2_SECRET_ACCESS_KEY")
+    region = "auto"
+    service = "s3"
+
+    parsed = urllib.parse.urlparse(url)
+    host = parsed.netloc
+    canonical_uri = urllib.parse.quote(parsed.path or "/", safe="/~")
+    canonical_query = parsed.query  # empty for a plain PUT
+
+    now = dt.datetime.now(dt.timezone.utc)
+    amz_date = now.strftime("%Y%m%dT%H%M%SZ")
+    date_stamp = now.strftime("%Y%m%d")
+
+    payload_hash = hashlib.sha256(body).hexdigest()
+    headers = {
+        "host": host,
+        "content-type": "application/json",
+        "x-amz-content-sha256": payload_hash,
+        "x-amz-date": amz_date,
+    }
+    signed_headers = ";".join(sorted(headers))
+    canonical_headers = "".join(
+        f"{key}:{headers[key]}\n" for key in sorted(headers)
     )
-    client.put_object(
-        Bucket=_env("R2_BUCKET", "wdi"),
-        Key=OBJECT_KEY,
-        Body=json.dumps(snapshot, separators=(",", ":")).encode("utf-8"),
-        ContentType="application/json",
+    canonical_request = "\n".join([
+        method,
+        canonical_uri,
+        canonical_query,
+        canonical_headers,
+        signed_headers,
+        payload_hash,
+    ])
+    scope = f"{date_stamp}/{region}/{service}/aws4_request"
+    string_to_sign = "\n".join([
+        "AWS4-HMAC-SHA256",
+        amz_date,
+        scope,
+        hashlib.sha256(canonical_request.encode("utf-8")).hexdigest(),
+    ])
+
+    def _sign(key: bytes, msg: str) -> bytes:
+        return hmac.new(key, msg.encode("utf-8"), hashlib.sha256).digest()
+
+    signing_key = _sign(
+        _sign(_sign(_sign(f"AWS4{secret_key}".encode("utf-8"), date_stamp), region), service),
+        "aws4_request",
     )
+    signature = hmac.new(
+        signing_key, string_to_sign.encode("utf-8"), hashlib.sha256
+    ).hexdigest()
+
+    return {
+        "host": host,
+        "content-type": "application/json",
+        "x-amz-content-sha256": payload_hash,
+        "x-amz-date": amz_date,
+        "authorization": (
+            f"AWS4-HMAC-SHA256 Credential={access_key}/{scope}, "
+            f"SignedHeaders={signed_headers}, Signature={signature}"
+        ),
+    }
+
+
+def upload(snapshot: dict) -> None:
+    """PUT the snapshot to R2 over the S3 API, no third-party packages."""
+    endpoint = _require("R2_ENDPOINT").rstrip("/")
+    bucket = _env("R2_BUCKET", "wdi")
+    body = json.dumps(snapshot, separators=(",", ":")).encode("utf-8")
+    key_path = urllib.parse.quote(OBJECT_KEY, safe="/")
+    url = f"{endpoint}/{bucket}/{key_path}"
+
+    headers = _sigv4_headers("PUT", url, body)
+    request = urllib.request.Request(url, data=body, headers=headers, method="PUT")
+    try:
+        with urllib.request.urlopen(request, timeout=120) as response:
+            if response.status not in (200, 201, 204):
+                raise SystemExit(
+                    f"R2 upload returned HTTP {response.status}: "
+                    f"{response.read().decode('utf-8', 'replace')[:500]}"
+                )
+    except urllib.error.HTTPError as error:  # pragma: no cover - network path
+        detail = error.read().decode("utf-8", "replace")[:500]
+        raise SystemExit(f"R2 upload failed: HTTP {error.code}: {detail}") from error
 
 
 def main() -> int:
