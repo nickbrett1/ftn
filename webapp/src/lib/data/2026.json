@@ -1,0 +1,1030 @@
+{
+	"generated": "2026-12-19",
+	"year": 2026,
+	"sources": {
+		"owner": "nickbrett1",
+		"window": { "from": "2026-01-01T00:00:00Z", "to": "2027-01-01T00:00:00Z" },
+		"repoMetadata": "GitHub REST /users/nickbrett1/repos (public only), 2026-12-19",
+		"churn": "not collected — run scripts/year-stats.mjs --clones <dir> to add commits/added/deleted",
+		"capabilities": "genproj capability tags parsed from the repo description",
+		"curated": "machines, timeline, highlights, posts, technologies, traffic, fleet, notes are hand-written",
+		"excludedPrivateCount": 5,
+		"notes": "Public repos only. Private repos are never counted or named."
+	},
+	"totals": {
+		"publicRepos": 49,
+		"reposCreated": 46,
+		"genprojGenerated": 28,
+		"reposBeforeYear": 3,
+		"notes": 263,
+		"machines": 2,
+		"agents": 31
+	},
+	"monthly": [
+		{ "month": "2026-01", "created": 0 },
+		{ "month": "2026-02", "created": 1 },
+		{ "month": "2026-03", "created": 1 },
+		{ "month": "2026-04", "created": 0 },
+		{ "month": "2026-05", "created": 0 },
+		{ "month": "2026-06", "created": 0 },
+		{ "month": "2026-07", "created": 2 },
+		{ "month": "2026-08", "created": 11 },
+		{ "month": "2026-09", "created": 11 },
+		{ "month": "2026-10", "created": 9 },
+		{ "month": "2026-11", "created": 6 },
+		{ "month": "2026-12", "created": 5 }
+	],
+	"languages": [
+		{ "name": "Shell", "count": 24 },
+		{ "name": "Python", "count": 12 },
+		{ "name": "JavaScript", "count": 3 },
+		{ "name": "HTML", "count": 2 },
+		{ "name": "Rust", "count": 2 },
+		{ "name": "TypeScript", "count": 1 },
+		{ "name": "Swift", "count": 1 },
+		{ "name": "none", "count": 1 }
+	],
+	"machines": [
+		{
+			"name": "ryzen",
+			"model": "UM790 Pro",
+			"cpu": "Ryzen 7 7840HS",
+			"os": "Debian 13 \"trixie\", headless",
+			"role": "the workhorse host",
+			"decided": "2026-10-13",
+			"runs": [
+				"LiteLLM",
+				"MCPHub",
+				"Phoenix",
+				"Open WebUI",
+				"OpenHands",
+				"n8n",
+				"notes-mcp",
+				"camera-viewer",
+				"traffic-capture"
+			],
+			"note": "One box for the whole AI/gateway plane: Docker CE + Compose, 31 agents reachable through the proxy."
+		},
+		{
+			"name": "tiny",
+			"model": "Lenovo ThinkCentre M715q Tiny",
+			"cpu": "Ryzen 5 PRO 2400GE, 4c/8t, 3.2 GHz",
+			"os": "Ubuntu Server 26.04.1 LTS, on Tailscale",
+			"role": "one job: stream a 4K camera",
+			"decided": "2026-12-07",
+			"runs": ["brio-camera (ustreamer 4K MJPEG + status endpoint)"],
+			"note": "The joke: a whole mini PC, on the network, so a Logitech Brio on the windowsill has a stream."
+		}
+	],
+	"timeline": [
+		{ "date": "2026-02-22", "title": "dagster-tutorial", "kind": "repo" },
+		{ "date": "2026-03-08", "title": "agent-swarm", "kind": "repo" },
+		{ "date": "2026-07-21", "title": "stripe-toddler", "kind": "repo" },
+		{ "date": "2026-08-03", "title": "goose-recipes", "kind": "repo" },
+		{ "date": "2026-08-10", "title": "devopen", "kind": "repo" },
+		{ "date": "2026-08-19", "title": "github-stats", "kind": "repo" },
+		{ "date": "2026-09-13", "title": "genproj", "kind": "repo" },
+		{ "date": "2026-09-16", "title": "a2a-goose", "kind": "repo" },
+		{ "date": "2026-09-19", "title": "galactic-unicorn", "kind": "repo" },
+		{ "date": "2026-10-11", "title": "notes-mcp", "kind": "repo" },
+		{ "date": "2026-10-13", "title": "ryzen host plan decided", "kind": "host" },
+		{ "date": "2026-10-25", "title": "data-scout", "kind": "repo" },
+		{ "date": "2026-11-14", "title": "ui-registry", "kind": "repo" },
+		{ "date": "2026-12-06", "title": "replay-feed", "kind": "repo" },
+		{ "date": "2026-12-07", "title": "tiny installed", "kind": "host" },
+		{ "date": "2026-12-11", "title": "camera-viewer", "kind": "repo" },
+		{ "date": "2026-12-12", "title": "brio-camera", "kind": "repo" },
+		{ "date": "2026-12-18", "title": "traffic-capture", "kind": "repo" }
+	],
+	"highlights": [
+		{
+			"name": "genproj",
+			"label": "The factory",
+			"blurb": "Capability catalog + template-driven generator. 28 of the year's repos carry its output.",
+			"href": "https://github.com/nickbrett1/genproj",
+			"post": "/projects/genproj",
+			"postTitle": "Generate a Project"
+		},
+		{
+			"name": "a2a-goose",
+			"label": "The agents",
+			"blurb": "Rust A2A node agent: puts a host's goose serve on the A2A protocol, cwd as namespace.",
+			"href": "https://github.com/nickbrett1/a2a-goose"
+		},
+		{
+			"name": "agent-swarm",
+			"label": "The first swing",
+			"blurb": "Autonomous e-commerce agents on Cloudflare Workers AI + Browser Rendering + Agents SDK.",
+			"href": "https://github.com/nickbrett1/agent-swarm",
+			"post": "/projects/agent-swarm",
+			"postTitle": "Agent Swarm Console"
+		},
+		{
+			"name": "stripe-toddler",
+			"label": "The crowd-pleaser",
+			"blurb": "iPad POS for a 3-year-old: Swift, Stripe Terminal M2, barcode scanner, App Attest.",
+			"href": "https://github.com/nickbrett1/stripe-toddler",
+			"post": "/projects/stripe-toddler",
+			"postTitle": "Toddler E-commerce with Stripe"
+		},
+		{
+			"name": "replay-feed",
+			"label": "Precision engineering",
+			"blurb": "Rust market-data replay paced to a clock, so a feed handler cannot tell replay from live.",
+			"href": "https://github.com/nickbrett1/replay-feed"
+		},
+		{
+			"name": "deepseek-balance",
+			"label": "Self-measurement",
+			"blurb": "API spend monitor: Homepage heartbeat, spike-aware history, Phoenix-backed cost diagnosis, MCP server.",
+			"href": "https://github.com/nickbrett1/deepseek-balance"
+		},
+		{
+			"name": "camera-viewer",
+			"label": "The camera pipeline",
+			"blurb": "SvelteKit + shadcn viewer for the sill camera; the resolved \"keeps restarting\" alarm was hd↔4k switching.",
+			"href": "https://github.com/nickbrett1/camera-viewer"
+		},
+		{
+			"name": "ui-registry",
+			"label": "The design system",
+			"blurb": "shadcn-compatible registry publishing @nb/theme, @nb/ui, @nb/blocks.",
+			"href": "https://github.com/nickbrett1/ui-registry"
+		}
+	],
+	"posts": [
+		{
+			"slug": "stripe-toddler",
+			"title": "Toddler E-commerce with Stripe",
+			"blurb": "Building an iPad point-of-sale with a Stripe card reader and barcode scanner.",
+			"href": "/projects/stripe-toddler"
+		},
+		{
+			"slug": "agent-charges-surprise",
+			"title": "Runaway AI Agents",
+			"blurb": "5 lessons from an autonomous assistant that ran up a $44 API bill in minutes.",
+			"href": "/projects/agent-charges-surprise"
+		},
+		{
+			"slug": "speckit-dev",
+			"title": "Vibe Coding with Spec Kit",
+			"blurb": "Using Spec Kit to define specifications for AI agents.",
+			"href": "/projects/speckit-dev"
+		},
+		{
+			"slug": "building-with-ai",
+			"title": "Building with AI Agents",
+			"blurb": "10 thoughts on AI-assisted development.",
+			"href": "/projects/building-with-ai"
+		},
+		{
+			"slug": "genproj",
+			"title": "Generate a Project",
+			"blurb": "A tool that generates a new repository with the configuration that boosts productivity.",
+			"href": "/projects/genproj"
+		},
+		{
+			"slug": "agent-swarm",
+			"title": "Agent Swarm Console",
+			"blurb": "Control and inspect stateful browser automation agent swarms in real time.",
+			"href": "/projects/agent-swarm"
+		},
+		{
+			"slug": "dbt-duckdb",
+			"title": "Modern ETL without a Data Warehouse",
+			"blurb": "DuckDB and dbt as a flexible, low-cost ETL solution.",
+			"href": "/projects/dbt-duckdb"
+		},
+		{
+			"slug": "ccbilling",
+			"title": "Credit Card Billing Tool",
+			"blurb": "Billing cycles, budgets and allocation totals.",
+			"href": "/projects/ccbilling"
+		},
+		{
+			"slug": "stripe-toddler-admin",
+			"title": "Stripe Toddler Admin",
+			"blurb": "Inventory, Avery barcode labels and sales analytics for the POS.",
+			"href": "/projects/stripe-toddler-admin"
+		}
+	],
+	"technologies": [
+		{ "name": "Svelte 5 + SvelteKit", "kind": "framework" },
+		{ "name": "Tailwind 4", "kind": "framework" },
+		{ "name": "mdsvex", "kind": "framework" },
+		{ "name": "Threlte/three", "kind": "framework" },
+		{ "name": "GSAP", "kind": "framework" },
+		{ "name": "tsparticles", "kind": "framework" },
+		{ "name": "ApexCharts", "kind": "framework" },
+		{ "name": "Cloudflare Workers", "kind": "platform" },
+		{ "name": "D1", "kind": "platform" },
+		{ "name": "KV", "kind": "platform" },
+		{ "name": "Workers AI", "kind": "platform" },
+		{ "name": "Browser Rendering", "kind": "platform" },
+		{ "name": "Agents SDK", "kind": "platform" },
+		{ "name": "Wrangler", "kind": "platform" },
+		{ "name": "Rust", "kind": "language" },
+		{ "name": "Swift/iOS", "kind": "language" },
+		{ "name": "App Attest", "kind": "platform" },
+		{ "name": "Stripe Terminal", "kind": "platform" },
+		{ "name": "Python", "kind": "language" },
+		{ "name": "FastAPI", "kind": "tool" },
+		{ "name": "DuckDB", "kind": "tool" },
+		{ "name": "dbt", "kind": "tool" },
+		{ "name": "Hamilton", "kind": "tool" },
+		{ "name": "DuckLake", "kind": "tool" },
+		{ "name": "Feast", "kind": "tool" },
+		{ "name": "Datasette", "kind": "tool" },
+		{ "name": "MCP", "kind": "protocol" },
+		{ "name": "A2A", "kind": "protocol" },
+		{ "name": "ACP", "kind": "protocol" },
+		{ "name": "goose", "kind": "tool" },
+		{ "name": "LiteLLM", "kind": "tool" },
+		{ "name": "MCPHub", "kind": "tool" },
+		{ "name": "Open WebUI", "kind": "tool" },
+		{ "name": "Phoenix/OTel", "kind": "tool" },
+		{ "name": "Docker/Compose", "kind": "tool" },
+		{ "name": "Watchtower", "kind": "tool" },
+		{ "name": "Buildkite", "kind": "tool" },
+		{ "name": "CircleCI", "kind": "tool" },
+		{ "name": "Doppler", "kind": "tool" },
+		{ "name": "gitleaks", "kind": "tool" },
+		{ "name": "Tailscale", "kind": "platform" },
+		{ "name": "Pi-hole (macvlan)", "kind": "platform" },
+		{ "name": "Debian", "kind": "platform" },
+		{ "name": "Ubuntu", "kind": "platform" },
+		{ "name": "ustreamer", "kind": "tool" },
+		{ "name": "MJPEG", "kind": "protocol" },
+		{ "name": "YOLOv8s", "kind": "tool" },
+		{ "name": "Mamba", "kind": "tool" },
+		{ "name": "Postgres", "kind": "tool" },
+		{ "name": "SQLite", "kind": "tool" },
+		{ "name": "JSON Schema", "kind": "protocol" }
+	],
+	"traffic": {
+		"title": "The traffic story",
+		"repo": "traffic-capture",
+		"href": "https://github.com/nickbrett1/traffic-capture",
+		"steps": [
+			{ "label": "A Logitech Brio on the windowsill", "value": "West Side Highway" },
+			{ "label": "tiny streams 4K MJPEG", "value": "1 container" },
+			{ "label": "ryzen counts cars", "value": "47 / min" },
+			{ "label": "Hand count", "value": "58 / min" },
+			{ "label": "Detector accuracy", "value": "81%" },
+			{ "label": "YOLOv8s, CPU only", "value": "13.8 fps sustained" },
+			{ "label": "Headroom", "value": "2.7×" },
+			{ "label": "Then a Mamba model learns", "value": "deviation from normal" }
+		],
+		"note": "Stage 1: 4K road-band crop, imgsz=1920, 5 fps. 1080p is 3.4× slower and catches ~26% fewer vehicles."
+	},
+	"fleet": {
+		"title": "The agent fleet",
+		"summary": "31 agents on the proxy: 4 host goose agents, 26 <repo>-dev container agents, 1 app agent.",
+		"hosts": ["ryzen-goose", "tiny-goose", "nas-goose", "mac-studio-goose"],
+		"app": ["data-sourcing-agent"],
+		"containerPattern": "<repo>-dev",
+		"containerCount": 26
+	},
+	"notes": {
+		"count": 263,
+		"summary": "263 notes in the vault; notes-mcp serves 9 tools and the filing convention."
+	},
+	"repos": [
+		{
+			"name": "dagster-tutorial",
+			"createdAt": "2026-02-22",
+			"language": "Shell",
+			"stars": 1,
+			"url": "https://github.com/nickbrett1/dagster-tutorial",
+			"description": "Simple playground for experimenting with the basics of Dagster",
+			"genproj": false
+		},
+		{
+			"name": "agent-swarm",
+			"createdAt": "2026-03-08",
+			"language": "TypeScript",
+			"stars": 1,
+			"url": "https://github.com/nickbrett1/agent-swarm",
+			"description": "An autonomous e-commerce agent system powered by Cloudflare Workers AI, Browser Rendering, and the Cloudflare Agents SDK.",
+			"genproj": false,
+			"tagline": "The first big swing",
+			"post": "/projects/agent-swarm"
+		},
+		{
+			"name": "stripe-toddler",
+			"createdAt": "2026-07-21",
+			"language": "Swift",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/stripe-toddler",
+			"description": "A simple, fun, and colorful point-of-sale system designed for a 3-year-old toddler, built to explore and learn about Stripe's APIs and services.",
+			"genproj": false,
+			"post": "/projects/stripe-toddler"
+		},
+		{
+			"name": "agy-telemetry",
+			"createdAt": "2026-07-22",
+			"language": "Shell",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/agy-telemetry",
+			"description": "A lightweight telemetry integration for the Google Antigravity (agy) CLI",
+			"genproj": false
+		},
+		{
+			"name": "goose-recipes",
+			"createdAt": "2026-08-03",
+			"language": null,
+			"stars": 1,
+			"url": "https://github.com/nickbrett1/goose-recipes",
+			"description": "Goose recipes for a spec-first development process: design docs, specdag validation, implementation plan, genproj scaffold, and plan execution.",
+			"genproj": false
+		},
+		{
+			"name": "devopen",
+			"createdAt": "2026-08-10",
+			"language": "Shell",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/devopen",
+			"description": "Remote devcontainer opener service — one HTTP call to clone a repo, build/start its devcontainer, and open a VS Code window on the Mac. Trigger from iPhone over Tailscale.",
+			"genproj": false
+		},
+		{
+			"name": "parquet-peek",
+			"createdAt": "2026-08-11",
+			"language": "Shell",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/parquet-peek",
+			"description": "A docker-container, SvelteKit, devcontainer-node, docker, code-quality, dependabot, CircleCI project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"docker-container",
+				"SvelteKit",
+				"devcontainer-node",
+				"docker",
+				"code-quality",
+				"dependabot",
+				"CircleCI"
+			]
+		},
+		{
+			"name": "nas-port-mcp",
+			"createdAt": "2026-08-11",
+			"language": "Shell",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/nas-port-mcp",
+			"description": "MCP server that authoritatively answers \"what host port can I use?\" on the Synology NAS.",
+			"genproj": false
+		},
+		{
+			"name": "game-catalog",
+			"createdAt": "2026-08-16",
+			"language": "Python",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/game-catalog",
+			"description": "Email → facts pipeline platform. Vertical #1: definitive PlayStation game catalog from PSN + retailer receipts via msgvault, enriched with IGDB. Dagster orchestration.",
+			"genproj": false
+		},
+		{
+			"name": "github-stats",
+			"createdAt": "2026-08-19",
+			"language": "HTML",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/github-stats",
+			"description": "Weekly GitHub diff stats (lines added/removed per repo) generated by scheduled GitHub Action, served via GitHub Pages for the Homepage dashboard widget.",
+			"genproj": false
+		},
+		{
+			"name": "pshelf",
+			"createdAt": "2026-08-21",
+			"language": "Shell",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/pshelf",
+			"description": "Pshelf — the PlayStation shelf. Frontend for the owned-games catalog.",
+			"genproj": false
+		},
+		{
+			"name": "dagu-mcp",
+			"createdAt": "2026-08-23",
+			"language": "Shell",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/dagu-mcp",
+			"description": "NAS dagu scheduler MCP wrapper (FastMCP)",
+			"genproj": false
+		},
+		{
+			"name": "circleci-stats",
+			"createdAt": "2026-08-27",
+			"language": "HTML",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/circleci-stats",
+			"description": "CircleCI credit usage widget for Homepage",
+			"genproj": false
+		},
+		{
+			"name": "gaggle",
+			"createdAt": "2026-08-29",
+			"language": "Shell",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/gaggle",
+			"description": "Abandoned - superseded by MCPHub",
+			"genproj": false,
+			"archived": false,
+			"tagline": "Abandoned — superseded by MCPHub"
+		},
+		{
+			"name": "deepseek-balance",
+			"createdAt": "2026-08-30",
+			"language": "Python",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/deepseek-balance",
+			"description": "Monitors DeepSeek API spend from the balance source of truth — Homepage heartbeat widget, spike-aware /history charts, Phoenix-backed cost diagnosis, and an MCP server for agents.",
+			"genproj": false
+		},
+		{
+			"name": "circleci-mcp",
+			"createdAt": "2026-09-03",
+			"language": "Shell",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/circleci-mcp",
+			"description": "Curated CircleCI MCP servers (Insights/pipeline cost + native Streamable HTTP) for Open WebUI, published to GHCR and auto-updated by Watchtower.",
+			"genproj": false
+		},
+		{
+			"name": "miniflux-feed-dedup",
+			"createdAt": "2026-09-03",
+			"language": "Shell",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/miniflux-feed-dedup",
+			"description": "A docker, devcontainer-python, docker-container, Doppler, CircleCI project generated with genproj",
+			"genproj": true,
+			"capabilities": ["docker", "devcontainer-python", "docker-container", "Doppler", "CircleCI"]
+		},
+		{
+			"name": "vikunja-mcp",
+			"createdAt": "2026-09-04",
+			"language": "Shell",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/vikunja-mcp",
+			"description": "A docker, docker-container, devcontainer-python, Doppler, CircleCI project generated with genproj",
+			"genproj": true,
+			"capabilities": ["docker", "docker-container", "devcontainer-python", "Doppler", "CircleCI"]
+		},
+		{
+			"name": "genproj",
+			"createdAt": "2026-09-13",
+			"language": "JavaScript",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/genproj",
+			"description": "Capability catalog and template-driven project generator — turns selected capabilities into a working repository: files, devcontainer, CI, secrets wiring and external services.",
+			"genproj": false,
+			"tagline": "The factory the rest of the year sits on",
+			"post": "/projects/genproj"
+		},
+		{
+			"name": "a2a-goose",
+			"createdAt": "2026-09-16",
+			"language": "Rust",
+			"stars": 1,
+			"url": "https://github.com/nickbrett1/a2a-goose",
+			"description": "A2A node agent for goose: exposes a host's goose serve over A2A — one process per host, working directory as the namespace, skills projected from goose recipes.",
+			"genproj": false
+		},
+		{
+			"name": "galactic-unicorn",
+			"createdAt": "2026-09-19",
+			"language": "Python",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/galactic-unicorn",
+			"description": "A docker, coding-agents, container-agent, devcontainer-python, micropython, code-quality-python project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"docker",
+				"coding-agents",
+				"container-agent",
+				"devcontainer-python",
+				"micropython",
+				"code-quality-python"
+			]
+		},
+		{
+			"name": "netwatch-dash",
+			"createdAt": "2026-09-20",
+			"language": "Python",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/netwatch-dash",
+			"description": "A editor-tools, shell-tools, docker, devcontainer-python, code-quality-python, buildkite, github-release, fetch-launch, dependabot project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"editor-tools",
+				"shell-tools",
+				"docker",
+				"devcontainer-python",
+				"code-quality-python",
+				"buildkite",
+				"github-release",
+				"fetch-launch",
+				"dependabot"
+			]
+		},
+		{
+			"name": "roost",
+			"createdAt": "2026-09-20",
+			"language": "Shell",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/roost",
+			"description": "An editor-tools, shell-tools, docker, devcontainer-rust, devcontainer-node, SvelteKit, code-quality-rust, docker-container, buildkite, Doppler, coding-agents, container-agent, dependabot project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"editor-tools",
+				"shell-tools",
+				"docker",
+				"devcontainer-rust",
+				"devcontainer-node",
+				"SvelteKit",
+				"code-quality-rust",
+				"docker-container",
+				"buildkite",
+				"Doppler",
+				"coding-agents",
+				"container-agent",
+				"dependabot"
+			]
+		},
+		{
+			"name": "galactic-unicorn-remote",
+			"createdAt": "2026-09-24",
+			"language": "JavaScript",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/galactic-unicorn-remote",
+			"description": "A docker, devcontainer-node, svelte, SvelteKit, docker-container, buildkite, code-quality project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"docker",
+				"devcontainer-node",
+				"svelte",
+				"SvelteKit",
+				"docker-container",
+				"buildkite",
+				"code-quality"
+			]
+		},
+		{
+			"name": "databento-discovery",
+			"createdAt": "2026-09-27",
+			"language": "Shell",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/databento-discovery",
+			"description": "A Doppler, coding-agents, container-agent, docker, devcontainer-python, docker-container, code-quality-python, buildkite, dependabot project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"Doppler",
+				"coding-agents",
+				"container-agent",
+				"docker",
+				"devcontainer-python",
+				"docker-container",
+				"code-quality-python",
+				"buildkite",
+				"dependabot"
+			]
+		},
+		{
+			"name": "devreap",
+			"createdAt": "2026-09-30",
+			"language": "Python",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/devreap",
+			"description": "Reap idle dev containers: shut down a project's devcontainer after N days since last build, then close its VS Code window. Sibling to devopen.",
+			"genproj": false
+		},
+		{
+			"name": "devdash",
+			"createdAt": "2026-10-01",
+			"language": "Python",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/devdash",
+			"description": "A Doppler, coding-agents, container-agent, docker, devcontainer-python, devcontainer-node, svelte, SvelteKit, code-quality-python, dependabot, buildkite project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"Doppler",
+				"coding-agents",
+				"container-agent",
+				"docker",
+				"devcontainer-python",
+				"devcontainer-node",
+				"svelte",
+				"SvelteKit",
+				"code-quality-python",
+				"dependabot",
+				"buildkite"
+			]
+		},
+		{
+			"name": "nas-reach-mcp",
+			"createdAt": "2026-10-04",
+			"language": "Shell",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/nas-reach-mcp",
+			"description": "A Doppler, coding-agents, container-agent, docker, devcontainer-python, docker-container, buildkite, code-quality-python, dependabot project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"Doppler",
+				"coding-agents",
+				"container-agent",
+				"docker",
+				"devcontainer-python",
+				"docker-container",
+				"buildkite",
+				"code-quality-python",
+				"dependabot"
+			]
+		},
+		{
+			"name": "data-sourcing-agent",
+			"createdAt": "2026-10-04",
+			"language": "Python",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/data-sourcing-agent",
+			"description": "A Doppler, coding-agents, container-agent, editor-tools, shell-tools, docker, devcontainer-python, pydantic-agent, docker-container, buildkite, code-quality-python, dependabot project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"Doppler",
+				"coding-agents",
+				"container-agent",
+				"editor-tools",
+				"shell-tools",
+				"docker",
+				"devcontainer-python",
+				"pydantic-agent",
+				"docker-container",
+				"buildkite",
+				"code-quality-python",
+				"dependabot"
+			]
+		},
+		{
+			"name": "notes-mcp",
+			"createdAt": "2026-10-11",
+			"language": "Shell",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/notes-mcp",
+			"description": "A Doppler, coding-agents, container-agent, docker, devcontainer-python, docker-container, buildkite, code-quality-python, dependabot project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"Doppler",
+				"coding-agents",
+				"container-agent",
+				"docker",
+				"devcontainer-python",
+				"docker-container",
+				"buildkite",
+				"code-quality-python",
+				"dependabot"
+			]
+		},
+		{
+			"name": "reader",
+			"createdAt": "2026-10-12",
+			"language": "Python",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/reader",
+			"description": "A Doppler, coding-agents, container-agent, docker, devcontainer-python, docker-container, buildkite, code-quality-python, dependabot project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"Doppler",
+				"coding-agents",
+				"container-agent",
+				"docker",
+				"devcontainer-python",
+				"docker-container",
+				"buildkite",
+				"code-quality-python",
+				"dependabot"
+			]
+		},
+		{
+			"name": "gallery",
+			"createdAt": "2026-10-12",
+			"language": "Shell",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/gallery",
+			"description": "A Doppler, coding-agents, container-agent, docker, devcontainer-node, svelte, SvelteKit, docker-container, buildkite, lighthouse-ci, dependabot project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"Doppler",
+				"coding-agents",
+				"container-agent",
+				"docker",
+				"devcontainer-node",
+				"svelte",
+				"SvelteKit",
+				"docker-container",
+				"buildkite",
+				"lighthouse-ci",
+				"dependabot"
+			]
+		},
+		{
+			"name": "um790-backup",
+			"createdAt": "2026-10-21",
+			"language": "Shell",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/um790-backup",
+			"description": "A Doppler, coding-agents, container-agent, secret-scan, docker, docker-container, buildkite, code-quality-shell project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"Doppler",
+				"coding-agents",
+				"container-agent",
+				"secret-scan",
+				"docker",
+				"docker-container",
+				"buildkite",
+				"code-quality-shell"
+			]
+		},
+		{
+			"name": "backup-dash",
+			"createdAt": "2026-10-23",
+			"language": "Shell",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/backup-dash",
+			"description": "A Doppler, coding-agents, container-agent, secret-scan, docker, devcontainer-node, svelte, SvelteKit, docker-container, code-quality, dependabot, buildkite project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"Doppler",
+				"coding-agents",
+				"container-agent",
+				"secret-scan",
+				"docker",
+				"devcontainer-node",
+				"svelte",
+				"SvelteKit",
+				"docker-container",
+				"code-quality",
+				"dependabot",
+				"buildkite"
+			]
+		},
+		{
+			"name": "data-scout",
+			"createdAt": "2026-10-25",
+			"language": "Python",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/data-scout",
+			"description": "A Doppler, coding-agents, container-agent, secret-scan, docker, devcontainer-python, docker-container, buildkite, code-quality-python, editor-tools, shell-tools project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"Doppler",
+				"coding-agents",
+				"container-agent",
+				"secret-scan",
+				"docker",
+				"devcontainer-python",
+				"docker-container",
+				"buildkite",
+				"code-quality-python",
+				"editor-tools",
+				"shell-tools"
+			]
+		},
+		{
+			"name": "stratechery-archive",
+			"createdAt": "2026-11-04",
+			"language": "Shell",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/stratechery-archive",
+			"description": "A Doppler, coding-agents, container-agent, secret-scan, docker, devcontainer-python, docker-container, buildkite, code-quality-python project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"Doppler",
+				"coding-agents",
+				"container-agent",
+				"secret-scan",
+				"docker",
+				"devcontainer-python",
+				"docker-container",
+				"buildkite",
+				"code-quality-python"
+			]
+		},
+		{
+			"name": "stratechery-search",
+			"createdAt": "2026-11-05",
+			"language": "Python",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/stratechery-search",
+			"description": "A Doppler, coding-agents, container-agent, secret-scan, docker, devcontainer-python, devcontainer-node, svelte, docker-container, buildkite, code-quality-python, code-quality project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"Doppler",
+				"coding-agents",
+				"container-agent",
+				"secret-scan",
+				"docker",
+				"devcontainer-python",
+				"devcontainer-node",
+				"svelte",
+				"docker-container",
+				"buildkite",
+				"code-quality-python",
+				"code-quality"
+			]
+		},
+		{
+			"name": "data-download",
+			"createdAt": "2026-11-12",
+			"language": "Python",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/data-download",
+			"description": "A Doppler, coding-agents, container-agent, secret-scan, docker, devcontainer-python, docker-container, buildkite, code-quality-python, editor-tools, shell-tools project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"Doppler",
+				"coding-agents",
+				"container-agent",
+				"secret-scan",
+				"docker",
+				"devcontainer-python",
+				"docker-container",
+				"buildkite",
+				"code-quality-python",
+				"editor-tools",
+				"shell-tools"
+			]
+		},
+		{
+			"name": "ui-registry",
+			"createdAt": "2026-11-14",
+			"language": "JavaScript",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/ui-registry",
+			"description": "A Doppler, coding-agents, container-agent, secret-scan, docker, devcontainer-node, svelte, SvelteKit, docker-container, buildkite, Playwright project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"Doppler",
+				"coding-agents",
+				"container-agent",
+				"secret-scan",
+				"docker",
+				"devcontainer-node",
+				"svelte",
+				"SvelteKit",
+				"docker-container",
+				"buildkite",
+				"Playwright"
+			]
+		},
+		{
+			"name": "ui-shadcn-smoke",
+			"createdAt": "2026-11-14",
+			"language": "Shell",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/ui-shadcn-smoke",
+			"description": "A Doppler, coding-agents, container-agent, secret-scan, docker, devcontainer-node, svelte, SvelteKit, ui-shadcn project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"Doppler",
+				"coding-agents",
+				"container-agent",
+				"secret-scan",
+				"docker",
+				"devcontainer-node",
+				"svelte",
+				"SvelteKit",
+				"ui-shadcn"
+			]
+		},
+		{
+			"name": "data-download-drivers",
+			"createdAt": "2026-11-21",
+			"language": "Python",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/data-download-drivers",
+			"description": "A Doppler, coding-agents, container-agent, secret-scan, docker, devcontainer-python, code-quality-python, docker-container, buildkite, editor-tools, shell-tools project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"Doppler",
+				"coding-agents",
+				"container-agent",
+				"secret-scan",
+				"docker",
+				"devcontainer-python",
+				"code-quality-python",
+				"docker-container",
+				"buildkite",
+				"editor-tools",
+				"shell-tools"
+			]
+		},
+		{
+			"name": "replay-feed",
+			"createdAt": "2026-12-06",
+			"language": "Rust",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/replay-feed",
+			"description": "A Doppler, coding-agents, container-agent, secret-scan, docker, devcontainer-rust, buildkite, docker-container, code-quality-rust project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"Doppler",
+				"coding-agents",
+				"container-agent",
+				"secret-scan",
+				"docker",
+				"devcontainer-rust",
+				"buildkite",
+				"docker-container",
+				"code-quality-rust"
+			]
+		},
+		{
+			"name": "camera-viewer",
+			"createdAt": "2026-12-11",
+			"language": "Shell",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/camera-viewer",
+			"description": "A Doppler, coding-agents, container-agent, secret-scan, docker, devcontainer-python, devcontainer-node, svelte, SvelteKit, ui-shadcn, docker-container, buildkite, code-quality-python, dependabot project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"Doppler",
+				"coding-agents",
+				"container-agent",
+				"secret-scan",
+				"docker",
+				"devcontainer-python",
+				"devcontainer-node",
+				"svelte",
+				"SvelteKit",
+				"ui-shadcn",
+				"docker-container",
+				"buildkite",
+				"code-quality-python",
+				"dependabot"
+			]
+		},
+		{
+			"name": "brio-camera",
+			"createdAt": "2026-12-12",
+			"language": "Shell",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/brio-camera",
+			"description": "A Doppler, coding-agents, container-agent, secret-scan, docker, devcontainer-python, code-quality-python, docker-container, buildkite, dependabot project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"Doppler",
+				"coding-agents",
+				"container-agent",
+				"secret-scan",
+				"docker",
+				"devcontainer-python",
+				"code-quality-python",
+				"docker-container",
+				"buildkite",
+				"dependabot"
+			]
+		},
+		{
+			"name": "desk-camera-mcp",
+			"createdAt": "2026-12-18",
+			"language": "Shell",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/desk-camera-mcp",
+			"description": "A Doppler, coding-agents, container-agent, secret-scan, docker, devcontainer-python, buildkite, github-release, fetch-launch, code-quality-python, dependabot project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"Doppler",
+				"coding-agents",
+				"container-agent",
+				"secret-scan",
+				"docker",
+				"devcontainer-python",
+				"buildkite",
+				"github-release",
+				"fetch-launch",
+				"code-quality-python",
+				"dependabot"
+			]
+		},
+		{
+			"name": "traffic-capture",
+			"createdAt": "2026-12-18",
+			"language": "Shell",
+			"stars": 0,
+			"url": "https://github.com/nickbrett1/traffic-capture",
+			"description": "A Doppler, coding-agents, container-agent, secret-scan, docker, devcontainer-python, docker-container, buildkite, code-quality-python, dependabot project generated with genproj",
+			"genproj": true,
+			"capabilities": [
+				"Doppler",
+				"coding-agents",
+				"container-agent",
+				"secret-scan",
+				"docker",
+				"devcontainer-python",
+				"docker-container",
+				"buildkite",
+				"code-quality-python",
+				"dependabot"
+			],
+			"tagline": "The camera pipeline's public front door"
+		}
+	]
+}
