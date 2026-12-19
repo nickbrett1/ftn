@@ -1,0 +1,1632 @@
+{
+	"generatedAt": "2026-12-19T18:33:38Z",
+	"windowDays": 60,
+	"firstCall": "2026-10-23T20:35:45.697109+00:00",
+	"since": "2026-10-20T18:32:34Z",
+	"source": "phoenix",
+	"attribution": {
+		"method": "a2a-dispatch-window",
+		"totalGooseCalls": 44190,
+		"reportedCalls": 20818,
+		"excludedCalls": 0,
+		"unknownAgentCalls": 651,
+		"unattributedCalls": 22721,
+		"ambiguousCalls": 3131
+	},
+	"excludedPrivateProjects": 5,
+	"buckets": [
+		{
+			"id": "host",
+			"kind": "host",
+			"agents": [
+				{
+					"agent_id": "28580464-ef8f-4130-b560-9162726bbb80",
+					"agent_name": "mac-studio-goose",
+					"project": null,
+					"days": {
+						"2026-12-17": {
+							"calls": 246,
+							"prompt_tokens": 17355512,
+							"completion_tokens": 92524
+						},
+						"2026-12-16": {
+							"calls": 33,
+							"prompt_tokens": 2658470,
+							"completion_tokens": 44312
+						},
+						"2026-12-12": {
+							"calls": 3,
+							"prompt_tokens": 121604,
+							"completion_tokens": 965
+						},
+						"2026-12-06": {
+							"calls": 230,
+							"prompt_tokens": 11469557,
+							"completion_tokens": 116324
+						},
+						"2026-12-05": {
+							"calls": 272,
+							"prompt_tokens": 18916192,
+							"completion_tokens": 117477
+						},
+						"2026-12-04": {
+							"calls": 2,
+							"prompt_tokens": 182315,
+							"completion_tokens": 1282
+						},
+						"2026-12-03": {
+							"calls": 11,
+							"prompt_tokens": 325348,
+							"completion_tokens": 3191
+						},
+						"2026-12-02": {
+							"calls": 231,
+							"prompt_tokens": 11612524,
+							"completion_tokens": 110121
+						},
+						"2026-11-26": {
+							"calls": 140,
+							"prompt_tokens": 9507799,
+							"completion_tokens": 53160
+						},
+						"2026-11-25": {
+							"calls": 505,
+							"prompt_tokens": 31853698,
+							"completion_tokens": 301105
+						},
+						"2026-11-24": {
+							"calls": 7,
+							"prompt_tokens": 302684,
+							"completion_tokens": 3931
+						},
+						"2026-11-23": {
+							"calls": 29,
+							"prompt_tokens": 524,
+							"completion_tokens": 129
+						},
+						"2026-11-16": {
+							"calls": 222,
+							"prompt_tokens": 14838915,
+							"completion_tokens": 106847
+						},
+						"2026-11-15": {
+							"calls": 16,
+							"prompt_tokens": 935147,
+							"completion_tokens": 20120
+						},
+						"2026-11-14": {
+							"calls": 20,
+							"prompt_tokens": 1438667,
+							"completion_tokens": 18783
+						},
+						"2026-11-12": {
+							"calls": 6,
+							"prompt_tokens": 271142,
+							"completion_tokens": 3590
+						},
+						"2026-11-07": {
+							"calls": 21,
+							"prompt_tokens": 1335655,
+							"completion_tokens": 5779
+						},
+						"2026-11-05": {
+							"calls": 91,
+							"prompt_tokens": 5973261,
+							"completion_tokens": 50572
+						},
+						"2026-11-04": {
+							"calls": 3,
+							"prompt_tokens": 77672,
+							"completion_tokens": 587
+						},
+						"2026-10-27": {
+							"calls": 9,
+							"prompt_tokens": 326430,
+							"completion_tokens": 6256
+						}
+					}
+				},
+				{
+					"agent_id": "6a664280-c370-48c0-a73a-507173ef79b4",
+					"agent_name": "nas-goose",
+					"project": null,
+					"days": {
+						"2026-12-12": {
+							"calls": 66,
+							"prompt_tokens": 5308718,
+							"completion_tokens": 23123
+						},
+						"2026-12-05": {
+							"calls": 86,
+							"prompt_tokens": 7051608,
+							"completion_tokens": 40720
+						},
+						"2026-12-02": {
+							"calls": 9,
+							"prompt_tokens": 402999,
+							"completion_tokens": 3878
+						},
+						"2026-12-01": {
+							"calls": 21,
+							"prompt_tokens": 1392162,
+							"completion_tokens": 21298
+						},
+						"2026-11-26": {
+							"calls": 15,
+							"prompt_tokens": 637477,
+							"completion_tokens": 8500
+						},
+						"2026-11-24": {
+							"calls": 29,
+							"prompt_tokens": 2544733,
+							"completion_tokens": 19070
+						},
+						"2026-11-23": {
+							"calls": 30,
+							"prompt_tokens": 2578609,
+							"completion_tokens": 11765
+						},
+						"2026-11-18": {
+							"calls": 3,
+							"prompt_tokens": 336397,
+							"completion_tokens": 1448
+						},
+						"2026-11-16": {
+							"calls": 35,
+							"prompt_tokens": 2455732,
+							"completion_tokens": 21324
+						},
+						"2026-11-14": {
+							"calls": 2,
+							"prompt_tokens": 217296,
+							"completion_tokens": 1045
+						},
+						"2026-11-13": {
+							"calls": 13,
+							"prompt_tokens": 702897,
+							"completion_tokens": 7662
+						},
+						"2026-11-12": {
+							"calls": 11,
+							"prompt_tokens": 523946,
+							"completion_tokens": 6443
+						},
+						"2026-11-08": {
+							"calls": 3,
+							"prompt_tokens": 78907,
+							"completion_tokens": 230
+						},
+						"2026-11-07": {
+							"calls": 114,
+							"prompt_tokens": 11033953,
+							"completion_tokens": 80658
+						},
+						"2026-11-03": {
+							"calls": 22,
+							"prompt_tokens": 1655289,
+							"completion_tokens": 21909
+						},
+						"2026-11-01": {
+							"calls": 2,
+							"prompt_tokens": 256258,
+							"completion_tokens": 2132
+						},
+						"2026-10-31": {
+							"calls": 12,
+							"prompt_tokens": 373523,
+							"completion_tokens": 5567
+						},
+						"2026-10-30": {
+							"calls": 41,
+							"prompt_tokens": 4048827,
+							"completion_tokens": 19496
+						}
+					}
+				},
+				{
+					"agent_id": "17e27f70-e74c-4e8a-a554-6adef6ee5409",
+					"agent_name": "ryzen-goose",
+					"project": null,
+					"days": {
+						"2026-12-19": {
+							"calls": 453,
+							"prompt_tokens": 24823207,
+							"completion_tokens": 293420
+						},
+						"2026-12-18": {
+							"calls": 400,
+							"prompt_tokens": 32046525,
+							"completion_tokens": 347235
+						},
+						"2026-12-17": {
+							"calls": 216,
+							"prompt_tokens": 15004240,
+							"completion_tokens": 68137
+						},
+						"2026-12-13": {
+							"calls": 43,
+							"prompt_tokens": 1535959,
+							"completion_tokens": 8829
+						},
+						"2026-12-12": {
+							"calls": 297,
+							"prompt_tokens": 22357904,
+							"completion_tokens": 206777
+						},
+						"2026-12-11": {
+							"calls": 17,
+							"prompt_tokens": 908858,
+							"completion_tokens": 5101
+						},
+						"2026-12-08": {
+							"calls": 22,
+							"prompt_tokens": 863001,
+							"completion_tokens": 8765
+						},
+						"2026-12-07": {
+							"calls": 493,
+							"prompt_tokens": 24235681,
+							"completion_tokens": 401270
+						},
+						"2026-12-06": {
+							"calls": 826,
+							"prompt_tokens": 52953961,
+							"completion_tokens": 517831
+						},
+						"2026-12-05": {
+							"calls": 123,
+							"prompt_tokens": 7010991,
+							"completion_tokens": 46529
+						},
+						"2026-12-04": {
+							"calls": 44,
+							"prompt_tokens": 1562326,
+							"completion_tokens": 20610
+						},
+						"2026-12-01": {
+							"calls": 4,
+							"prompt_tokens": 120840,
+							"completion_tokens": 1397
+						},
+						"2026-11-30": {
+							"calls": 69,
+							"prompt_tokens": 3068714,
+							"completion_tokens": 43943
+						},
+						"2026-11-26": {
+							"calls": 626,
+							"prompt_tokens": 34626303,
+							"completion_tokens": 330915
+						},
+						"2026-11-25": {
+							"calls": 670,
+							"prompt_tokens": 42434073,
+							"completion_tokens": 304260
+						},
+						"2026-11-24": {
+							"calls": 728,
+							"prompt_tokens": 41963842,
+							"completion_tokens": 410863
+						},
+						"2026-11-23": {
+							"calls": 115,
+							"prompt_tokens": 2099137,
+							"completion_tokens": 13248
+						},
+						"2026-11-22": {
+							"calls": 426,
+							"prompt_tokens": 12920464,
+							"completion_tokens": 90993
+						},
+						"2026-11-20": {
+							"calls": 200,
+							"prompt_tokens": 6679174,
+							"completion_tokens": 54567
+						},
+						"2026-11-19": {
+							"calls": 55,
+							"prompt_tokens": 2009385,
+							"completion_tokens": 19677
+						},
+						"2026-11-18": {
+							"calls": 283,
+							"prompt_tokens": 13619175,
+							"completion_tokens": 200367
+						},
+						"2026-11-17": {
+							"calls": 67,
+							"prompt_tokens": 2924332,
+							"completion_tokens": 42449
+						},
+						"2026-11-16": {
+							"calls": 509,
+							"prompt_tokens": 36928798,
+							"completion_tokens": 268567
+						},
+						"2026-11-15": {
+							"calls": 295,
+							"prompt_tokens": 14593893,
+							"completion_tokens": 148030
+						},
+						"2026-11-14": {
+							"calls": 546,
+							"prompt_tokens": 33489676,
+							"completion_tokens": 245686
+						},
+						"2026-11-13": {
+							"calls": 22,
+							"prompt_tokens": 672637,
+							"completion_tokens": 7735
+						},
+						"2026-11-12": {
+							"calls": 263,
+							"prompt_tokens": 12897811,
+							"completion_tokens": 122107
+						},
+						"2026-11-10": {
+							"calls": 57,
+							"prompt_tokens": 2029682,
+							"completion_tokens": 34576
+						},
+						"2026-11-08": {
+							"calls": 255,
+							"prompt_tokens": 16851042,
+							"completion_tokens": 145365
+						},
+						"2026-11-07": {
+							"calls": 864,
+							"prompt_tokens": 46548128,
+							"completion_tokens": 499716
+						},
+						"2026-11-06": {
+							"calls": 5,
+							"prompt_tokens": 161942,
+							"completion_tokens": 3092
+						},
+						"2026-11-05": {
+							"calls": 32,
+							"prompt_tokens": 1343523,
+							"completion_tokens": 20810
+						},
+						"2026-11-04": {
+							"calls": 250,
+							"prompt_tokens": 12805495,
+							"completion_tokens": 152461
+						},
+						"2026-11-03": {
+							"calls": 589,
+							"prompt_tokens": 22583211,
+							"completion_tokens": 257915
+						},
+						"2026-11-01": {
+							"calls": 931,
+							"prompt_tokens": 61190982,
+							"completion_tokens": 623064
+						},
+						"2026-10-31": {
+							"calls": 939,
+							"prompt_tokens": 55980371,
+							"completion_tokens": 602145
+						},
+						"2026-10-30": {
+							"calls": 246,
+							"prompt_tokens": 13695553,
+							"completion_tokens": 167985
+						},
+						"2026-10-27": {
+							"calls": 5,
+							"prompt_tokens": 154242,
+							"completion_tokens": 1519
+						}
+					}
+				},
+				{
+					"agent_id": "9c1978a4-9778-4ec6-aeb4-56a7956af4d1",
+					"agent_name": "tiny-goose",
+					"project": null,
+					"days": {
+						"2026-12-19": {
+							"calls": 9,
+							"prompt_tokens": 337147,
+							"completion_tokens": 2133
+						},
+						"2026-12-18": {
+							"calls": 80,
+							"prompt_tokens": 4811270,
+							"completion_tokens": 33150
+						},
+						"2026-12-13": {
+							"calls": 55,
+							"prompt_tokens": 3403410,
+							"completion_tokens": 21420
+						},
+						"2026-12-12": {
+							"calls": 19,
+							"prompt_tokens": 1405133,
+							"completion_tokens": 11095
+						},
+						"2026-12-11": {
+							"calls": 25,
+							"prompt_tokens": 1753821,
+							"completion_tokens": 9865
+						}
+					}
+				}
+			],
+			"days": [
+				{
+					"day": "2026-10-27",
+					"calls": 14,
+					"prompt_tokens": 480672,
+					"completion_tokens": 7775
+				},
+				{
+					"day": "2026-10-30",
+					"calls": 287,
+					"prompt_tokens": 17744380,
+					"completion_tokens": 187481
+				},
+				{
+					"day": "2026-10-31",
+					"calls": 951,
+					"prompt_tokens": 56353894,
+					"completion_tokens": 607712
+				},
+				{
+					"day": "2026-11-01",
+					"calls": 933,
+					"prompt_tokens": 61447240,
+					"completion_tokens": 625196
+				},
+				{
+					"day": "2026-11-03",
+					"calls": 611,
+					"prompt_tokens": 24238500,
+					"completion_tokens": 279824
+				},
+				{
+					"day": "2026-11-04",
+					"calls": 253,
+					"prompt_tokens": 12883167,
+					"completion_tokens": 153048
+				},
+				{
+					"day": "2026-11-05",
+					"calls": 123,
+					"prompt_tokens": 7316784,
+					"completion_tokens": 71382
+				},
+				{
+					"day": "2026-11-06",
+					"calls": 5,
+					"prompt_tokens": 161942,
+					"completion_tokens": 3092
+				},
+				{
+					"day": "2026-11-07",
+					"calls": 999,
+					"prompt_tokens": 58917736,
+					"completion_tokens": 586153
+				},
+				{
+					"day": "2026-11-08",
+					"calls": 258,
+					"prompt_tokens": 16929949,
+					"completion_tokens": 145595
+				},
+				{
+					"day": "2026-11-10",
+					"calls": 57,
+					"prompt_tokens": 2029682,
+					"completion_tokens": 34576
+				},
+				{
+					"day": "2026-11-12",
+					"calls": 280,
+					"prompt_tokens": 13692899,
+					"completion_tokens": 132140
+				},
+				{
+					"day": "2026-11-13",
+					"calls": 35,
+					"prompt_tokens": 1375534,
+					"completion_tokens": 15397
+				},
+				{
+					"day": "2026-11-14",
+					"calls": 568,
+					"prompt_tokens": 35145639,
+					"completion_tokens": 265514
+				},
+				{
+					"day": "2026-11-15",
+					"calls": 311,
+					"prompt_tokens": 15529040,
+					"completion_tokens": 168150
+				},
+				{
+					"day": "2026-11-16",
+					"calls": 766,
+					"prompt_tokens": 54223445,
+					"completion_tokens": 396738
+				},
+				{
+					"day": "2026-11-17",
+					"calls": 67,
+					"prompt_tokens": 2924332,
+					"completion_tokens": 42449
+				},
+				{
+					"day": "2026-11-18",
+					"calls": 286,
+					"prompt_tokens": 13955572,
+					"completion_tokens": 201815
+				},
+				{
+					"day": "2026-11-19",
+					"calls": 55,
+					"prompt_tokens": 2009385,
+					"completion_tokens": 19677
+				},
+				{
+					"day": "2026-11-20",
+					"calls": 200,
+					"prompt_tokens": 6679174,
+					"completion_tokens": 54567
+				},
+				{
+					"day": "2026-11-22",
+					"calls": 426,
+					"prompt_tokens": 12920464,
+					"completion_tokens": 90993
+				},
+				{
+					"day": "2026-11-23",
+					"calls": 174,
+					"prompt_tokens": 4678270,
+					"completion_tokens": 25142
+				},
+				{
+					"day": "2026-11-24",
+					"calls": 764,
+					"prompt_tokens": 44811259,
+					"completion_tokens": 433864
+				},
+				{
+					"day": "2026-11-25",
+					"calls": 1175,
+					"prompt_tokens": 74287771,
+					"completion_tokens": 605365
+				},
+				{
+					"day": "2026-11-26",
+					"calls": 781,
+					"prompt_tokens": 44771579,
+					"completion_tokens": 392575
+				},
+				{
+					"day": "2026-11-30",
+					"calls": 69,
+					"prompt_tokens": 3068714,
+					"completion_tokens": 43943
+				},
+				{
+					"day": "2026-12-01",
+					"calls": 25,
+					"prompt_tokens": 1513002,
+					"completion_tokens": 22695
+				},
+				{
+					"day": "2026-12-02",
+					"calls": 240,
+					"prompt_tokens": 12015523,
+					"completion_tokens": 113999
+				},
+				{
+					"day": "2026-12-03",
+					"calls": 11,
+					"prompt_tokens": 325348,
+					"completion_tokens": 3191
+				},
+				{
+					"day": "2026-12-04",
+					"calls": 46,
+					"prompt_tokens": 1744641,
+					"completion_tokens": 21892
+				},
+				{
+					"day": "2026-12-05",
+					"calls": 481,
+					"prompt_tokens": 32978791,
+					"completion_tokens": 204726
+				},
+				{
+					"day": "2026-12-06",
+					"calls": 1056,
+					"prompt_tokens": 64423518,
+					"completion_tokens": 634155
+				},
+				{
+					"day": "2026-12-07",
+					"calls": 493,
+					"prompt_tokens": 24235681,
+					"completion_tokens": 401270
+				},
+				{
+					"day": "2026-12-08",
+					"calls": 22,
+					"prompt_tokens": 863001,
+					"completion_tokens": 8765
+				},
+				{
+					"day": "2026-12-11",
+					"calls": 42,
+					"prompt_tokens": 2662679,
+					"completion_tokens": 14966
+				},
+				{
+					"day": "2026-12-12",
+					"calls": 385,
+					"prompt_tokens": 29193359,
+					"completion_tokens": 241960
+				},
+				{
+					"day": "2026-12-13",
+					"calls": 98,
+					"prompt_tokens": 4939369,
+					"completion_tokens": 30249
+				},
+				{
+					"day": "2026-12-16",
+					"calls": 33,
+					"prompt_tokens": 2658470,
+					"completion_tokens": 44312
+				},
+				{
+					"day": "2026-12-17",
+					"calls": 462,
+					"prompt_tokens": 32359752,
+					"completion_tokens": 160661
+				},
+				{
+					"day": "2026-12-18",
+					"calls": 480,
+					"prompt_tokens": 36857795,
+					"completion_tokens": 380385
+				},
+				{
+					"day": "2026-12-19",
+					"calls": 462,
+					"prompt_tokens": 25160354,
+					"completion_tokens": 295553
+				}
+			],
+			"totals": {
+				"calls": 14784,
+				"prompt_tokens": 860508306,
+				"completion_tokens": 8168942
+			}
+		},
+		{
+			"id": "genproj",
+			"kind": "project",
+			"agents": [
+				{
+					"agent_id": "776f9e37-a61a-46c9-a582-0f74b40c961d",
+					"agent_name": "genproj-dev",
+					"project": "genproj",
+					"days": {
+						"2026-12-11": {
+							"calls": 253,
+							"prompt_tokens": 24847342,
+							"completion_tokens": 88183
+						},
+						"2026-12-06": {
+							"calls": 160,
+							"prompt_tokens": 10419102,
+							"completion_tokens": 63656
+						},
+						"2026-11-26": {
+							"calls": 330,
+							"prompt_tokens": 15218815,
+							"completion_tokens": 128201
+						},
+						"2026-11-25": {
+							"calls": 927,
+							"prompt_tokens": 51294455,
+							"completion_tokens": 407600
+						},
+						"2026-11-23": {
+							"calls": 289,
+							"prompt_tokens": 22500457,
+							"completion_tokens": 148087
+						},
+						"2026-11-17": {
+							"calls": 58,
+							"prompt_tokens": 2418451,
+							"completion_tokens": 21621
+						},
+						"2026-11-14": {
+							"calls": 94,
+							"prompt_tokens": 3491092,
+							"completion_tokens": 31040
+						},
+						"2026-11-12": {
+							"calls": 17,
+							"prompt_tokens": 475075,
+							"completion_tokens": 8437
+						},
+						"2026-11-10": {
+							"calls": 29,
+							"prompt_tokens": 1900836,
+							"completion_tokens": 13807
+						},
+						"2026-11-07": {
+							"calls": 201,
+							"prompt_tokens": 11452645,
+							"completion_tokens": 87959
+						},
+						"2026-11-04": {
+							"calls": 296,
+							"prompt_tokens": 18700735,
+							"completion_tokens": 147085
+						}
+					}
+				}
+			],
+			"days": [
+				{
+					"day": "2026-11-04",
+					"calls": 296,
+					"prompt_tokens": 18700735,
+					"completion_tokens": 147085
+				},
+				{
+					"day": "2026-11-07",
+					"calls": 201,
+					"prompt_tokens": 11452645,
+					"completion_tokens": 87959
+				},
+				{
+					"day": "2026-11-10",
+					"calls": 29,
+					"prompt_tokens": 1900836,
+					"completion_tokens": 13807
+				},
+				{
+					"day": "2026-11-12",
+					"calls": 17,
+					"prompt_tokens": 475075,
+					"completion_tokens": 8437
+				},
+				{
+					"day": "2026-11-14",
+					"calls": 94,
+					"prompt_tokens": 3491092,
+					"completion_tokens": 31040
+				},
+				{
+					"day": "2026-11-17",
+					"calls": 58,
+					"prompt_tokens": 2418451,
+					"completion_tokens": 21621
+				},
+				{
+					"day": "2026-11-23",
+					"calls": 289,
+					"prompt_tokens": 22500457,
+					"completion_tokens": 148087
+				},
+				{
+					"day": "2026-11-25",
+					"calls": 927,
+					"prompt_tokens": 51294455,
+					"completion_tokens": 407600
+				},
+				{
+					"day": "2026-11-26",
+					"calls": 330,
+					"prompt_tokens": 15218815,
+					"completion_tokens": 128201
+				},
+				{
+					"day": "2026-12-06",
+					"calls": 160,
+					"prompt_tokens": 10419102,
+					"completion_tokens": 63656
+				},
+				{
+					"day": "2026-12-11",
+					"calls": 253,
+					"prompt_tokens": 24847342,
+					"completion_tokens": 88183
+				}
+			],
+			"totals": {
+				"calls": 2654,
+				"prompt_tokens": 162719005,
+				"completion_tokens": 1145676
+			}
+		},
+		{
+			"id": "data-scout",
+			"kind": "project",
+			"agents": [
+				{
+					"agent_id": "bceec5c5-d15e-4106-b90d-7a4312d47fcb",
+					"agent_name": "data-scout-dev",
+					"project": "data-scout",
+					"days": {
+						"2026-11-01": {
+							"calls": 312,
+							"prompt_tokens": 18141366,
+							"completion_tokens": 180634
+						},
+						"2026-10-31": {
+							"calls": 429,
+							"prompt_tokens": 31671189,
+							"completion_tokens": 220957
+						}
+					}
+				}
+			],
+			"days": [
+				{
+					"day": "2026-10-31",
+					"calls": 429,
+					"prompt_tokens": 31671189,
+					"completion_tokens": 220957
+				},
+				{
+					"day": "2026-11-01",
+					"calls": 312,
+					"prompt_tokens": 18141366,
+					"completion_tokens": 180634
+				}
+			],
+			"totals": {
+				"calls": 741,
+				"prompt_tokens": 49812555,
+				"completion_tokens": 401591
+			}
+		},
+		{
+			"id": "replay-feed",
+			"kind": "project",
+			"agents": [
+				{
+					"agent_id": "cc56ab08-e45c-4a06-9c12-37e658005a5f",
+					"agent_name": "replay-feed-dev",
+					"project": "replay-feed",
+					"days": {
+						"2026-12-16": {
+							"calls": 53,
+							"prompt_tokens": 8490305,
+							"completion_tokens": 65411
+						},
+						"2026-12-10": {
+							"calls": 47,
+							"prompt_tokens": 2353004,
+							"completion_tokens": 22074
+						},
+						"2026-12-09": {
+							"calls": 96,
+							"prompt_tokens": 6947574,
+							"completion_tokens": 39585
+						},
+						"2026-12-08": {
+							"calls": 178,
+							"prompt_tokens": 8484134,
+							"completion_tokens": 106215
+						},
+						"2026-12-06": {
+							"calls": 195,
+							"prompt_tokens": 10397140,
+							"completion_tokens": 105980
+						}
+					}
+				}
+			],
+			"days": [
+				{
+					"day": "2026-12-06",
+					"calls": 195,
+					"prompt_tokens": 10397140,
+					"completion_tokens": 105980
+				},
+				{
+					"day": "2026-12-08",
+					"calls": 178,
+					"prompt_tokens": 8484134,
+					"completion_tokens": 106215
+				},
+				{
+					"day": "2026-12-09",
+					"calls": 96,
+					"prompt_tokens": 6947574,
+					"completion_tokens": 39585
+				},
+				{
+					"day": "2026-12-10",
+					"calls": 47,
+					"prompt_tokens": 2353004,
+					"completion_tokens": 22074
+				},
+				{
+					"day": "2026-12-16",
+					"calls": 53,
+					"prompt_tokens": 8490305,
+					"completion_tokens": 65411
+				}
+			],
+			"totals": {
+				"calls": 569,
+				"prompt_tokens": 36672157,
+				"completion_tokens": 339265
+			}
+		},
+		{
+			"id": "deepseek-balance",
+			"kind": "project",
+			"agents": [
+				{
+					"agent_id": "f4231f57-9ec2-4403-9e6a-76868816cd63",
+					"agent_name": "deepseek-balance-dev",
+					"project": "deepseek-balance",
+					"days": {
+						"2026-11-14": {
+							"calls": 75,
+							"prompt_tokens": 3792924,
+							"completion_tokens": 19986
+						},
+						"2026-11-08": {
+							"calls": 109,
+							"prompt_tokens": 5782868,
+							"completion_tokens": 62255
+						},
+						"2026-11-07": {
+							"calls": 263,
+							"prompt_tokens": 20907521,
+							"completion_tokens": 164343
+						}
+					}
+				}
+			],
+			"days": [
+				{
+					"day": "2026-11-07",
+					"calls": 263,
+					"prompt_tokens": 20907521,
+					"completion_tokens": 164343
+				},
+				{
+					"day": "2026-11-08",
+					"calls": 109,
+					"prompt_tokens": 5782868,
+					"completion_tokens": 62255
+				},
+				{
+					"day": "2026-11-14",
+					"calls": 75,
+					"prompt_tokens": 3792924,
+					"completion_tokens": 19986
+				}
+			],
+			"totals": {
+				"calls": 447,
+				"prompt_tokens": 30483313,
+				"completion_tokens": 246584
+			}
+		},
+		{
+			"id": "um790-backup",
+			"kind": "project",
+			"agents": [
+				{
+					"agent_id": "415d23bc-8e0c-4b7b-ae9e-e6a5d4837272",
+					"agent_name": "um790-backup-dev",
+					"project": "um790-backup",
+					"days": {
+						"2026-11-26": {
+							"calls": 30,
+							"prompt_tokens": 2761363,
+							"completion_tokens": 11277
+						},
+						"2026-11-03": {
+							"calls": 68,
+							"prompt_tokens": 1229983,
+							"completion_tokens": 16696
+						},
+						"2026-11-01": {
+							"calls": 199,
+							"prompt_tokens": 15076066,
+							"completion_tokens": 116658
+						},
+						"2026-10-30": {
+							"calls": 10,
+							"prompt_tokens": 334419,
+							"completion_tokens": 7731
+						}
+					}
+				}
+			],
+			"days": [
+				{
+					"day": "2026-10-30",
+					"calls": 10,
+					"prompt_tokens": 334419,
+					"completion_tokens": 7731
+				},
+				{
+					"day": "2026-11-01",
+					"calls": 199,
+					"prompt_tokens": 15076066,
+					"completion_tokens": 116658
+				},
+				{
+					"day": "2026-11-03",
+					"calls": 68,
+					"prompt_tokens": 1229983,
+					"completion_tokens": 16696
+				},
+				{
+					"day": "2026-11-26",
+					"calls": 30,
+					"prompt_tokens": 2761363,
+					"completion_tokens": 11277
+				}
+			],
+			"totals": {
+				"calls": 307,
+				"prompt_tokens": 19401831,
+				"completion_tokens": 152362
+			}
+		},
+		{
+			"id": "ui-registry",
+			"kind": "project",
+			"agents": [
+				{
+					"agent_id": "f32387ec-680d-49bc-a5fb-4fe8797e4a65",
+					"agent_name": "ui-registry-dev",
+					"project": "ui-registry",
+					"days": {
+						"2026-11-26": {
+							"calls": 206,
+							"prompt_tokens": 8342818,
+							"completion_tokens": 88137
+						},
+						"2026-11-25": {
+							"calls": 35,
+							"prompt_tokens": 1573116,
+							"completion_tokens": 13173
+						},
+						"2026-11-15": {
+							"calls": 33,
+							"prompt_tokens": 1872797,
+							"completion_tokens": 28050
+						}
+					}
+				}
+			],
+			"days": [
+				{
+					"day": "2026-11-15",
+					"calls": 33,
+					"prompt_tokens": 1872797,
+					"completion_tokens": 28050
+				},
+				{
+					"day": "2026-11-25",
+					"calls": 35,
+					"prompt_tokens": 1573116,
+					"completion_tokens": 13173
+				},
+				{
+					"day": "2026-11-26",
+					"calls": 206,
+					"prompt_tokens": 8342818,
+					"completion_tokens": 88137
+				}
+			],
+			"totals": {
+				"calls": 274,
+				"prompt_tokens": 11788731,
+				"completion_tokens": 129360
+			}
+		},
+		{
+			"id": "data-download",
+			"kind": "project",
+			"agents": [
+				{
+					"agent_id": "fd925ea7-bbad-410f-9334-34c01eac60bf",
+					"agent_name": "data-download-dev",
+					"project": "data-download",
+					"days": {
+						"2026-11-15": {
+							"calls": 12,
+							"prompt_tokens": 297730,
+							"completion_tokens": 5420
+						},
+						"2026-11-14": {
+							"calls": 157,
+							"prompt_tokens": 10518969,
+							"completion_tokens": 62239
+						},
+						"2026-11-13": {
+							"calls": 3,
+							"prompt_tokens": 70700,
+							"completion_tokens": 2516
+						},
+						"2026-11-12": {
+							"calls": 7,
+							"prompt_tokens": 151919,
+							"completion_tokens": 2693
+						}
+					}
+				}
+			],
+			"days": [
+				{
+					"day": "2026-11-12",
+					"calls": 7,
+					"prompt_tokens": 151919,
+					"completion_tokens": 2693
+				},
+				{
+					"day": "2026-11-13",
+					"calls": 3,
+					"prompt_tokens": 70700,
+					"completion_tokens": 2516
+				},
+				{
+					"day": "2026-11-14",
+					"calls": 157,
+					"prompt_tokens": 10518969,
+					"completion_tokens": 62239
+				},
+				{
+					"day": "2026-11-15",
+					"calls": 12,
+					"prompt_tokens": 297730,
+					"completion_tokens": 5420
+				}
+			],
+			"totals": {
+				"calls": 179,
+				"prompt_tokens": 11039318,
+				"completion_tokens": 72868
+			}
+		},
+		{
+			"id": "stratechery-search",
+			"kind": "project",
+			"agents": [
+				{
+					"agent_id": "db7e262e-689e-4c2b-abe8-22951ae0c87e",
+					"agent_name": "stratechery-search-dev",
+					"project": "stratechery-search",
+					"days": {
+						"2026-11-12": {
+							"calls": 6,
+							"prompt_tokens": 180400,
+							"completion_tokens": 10165
+						},
+						"2026-11-07": {
+							"calls": 148,
+							"prompt_tokens": 6615747,
+							"completion_tokens": 68563
+						}
+					}
+				}
+			],
+			"days": [
+				{
+					"day": "2026-11-07",
+					"calls": 148,
+					"prompt_tokens": 6615747,
+					"completion_tokens": 68563
+				},
+				{
+					"day": "2026-11-12",
+					"calls": 6,
+					"prompt_tokens": 180400,
+					"completion_tokens": 10165
+				}
+			],
+			"totals": {
+				"calls": 154,
+				"prompt_tokens": 6796147,
+				"completion_tokens": 78728
+			}
+		},
+		{
+			"id": "camera-viewer",
+			"kind": "project",
+			"agents": [
+				{
+					"agent_id": "347e31f5-19ba-4fb8-b68f-1589333d7cfe",
+					"agent_name": "camera-viewer-dev",
+					"project": "camera-viewer",
+					"days": {
+						"2026-12-11": {
+							"calls": 106,
+							"prompt_tokens": 6044700,
+							"completion_tokens": 41509
+						}
+					}
+				}
+			],
+			"days": [
+				{
+					"day": "2026-12-11",
+					"calls": 106,
+					"prompt_tokens": 6044700,
+					"completion_tokens": 41509
+				}
+			],
+			"totals": {
+				"calls": 106,
+				"prompt_tokens": 6044700,
+				"completion_tokens": 41509
+			}
+		},
+		{
+			"id": "galactic-unicorn",
+			"kind": "project",
+			"agents": [
+				{
+					"agent_id": "bcc7c63b-5264-453c-b38c-8e333a02c081",
+					"agent_name": "galactic-unicorn-dev",
+					"project": "galactic-unicorn",
+					"days": {
+						"2026-11-16": {
+							"calls": 21,
+							"prompt_tokens": 1011105,
+							"completion_tokens": 10759
+						},
+						"2026-11-12": {
+							"calls": 32,
+							"prompt_tokens": 1006808,
+							"completion_tokens": 10562
+						},
+						"2026-11-05": {
+							"calls": 53,
+							"prompt_tokens": 2136379,
+							"completion_tokens": 26490
+						}
+					}
+				}
+			],
+			"days": [
+				{
+					"day": "2026-11-05",
+					"calls": 53,
+					"prompt_tokens": 2136379,
+					"completion_tokens": 26490
+				},
+				{
+					"day": "2026-11-12",
+					"calls": 32,
+					"prompt_tokens": 1006808,
+					"completion_tokens": 10562
+				},
+				{
+					"day": "2026-11-16",
+					"calls": 21,
+					"prompt_tokens": 1011105,
+					"completion_tokens": 10759
+				}
+			],
+			"totals": {
+				"calls": 106,
+				"prompt_tokens": 4154292,
+				"completion_tokens": 47811
+			}
+		},
+		{
+			"id": "data-download-drivers",
+			"kind": "project",
+			"agents": [
+				{
+					"agent_id": "06e01566-ba4d-480c-a2fb-a9b6451fde29",
+					"agent_name": "data-download-drivers-dev",
+					"project": "data-download-drivers",
+					"days": {
+						"2026-11-26": {
+							"calls": 86,
+							"prompt_tokens": 3741216,
+							"completion_tokens": 35879
+						},
+						"2026-11-24": {
+							"calls": 16,
+							"prompt_tokens": 551522,
+							"completion_tokens": 11898
+						}
+					}
+				}
+			],
+			"days": [
+				{
+					"day": "2026-11-24",
+					"calls": 16,
+					"prompt_tokens": 551522,
+					"completion_tokens": 11898
+				},
+				{
+					"day": "2026-11-26",
+					"calls": 86,
+					"prompt_tokens": 3741216,
+					"completion_tokens": 35879
+				}
+			],
+			"totals": {
+				"calls": 102,
+				"prompt_tokens": 4292738,
+				"completion_tokens": 47777
+			}
+		},
+		{
+			"id": "brio-camera",
+			"kind": "project",
+			"agents": [
+				{
+					"agent_id": "71e5ef98-79ee-4d68-949c-653f1ccfc4a1",
+					"agent_name": "brio-camera-dev",
+					"project": "brio-camera",
+					"days": {
+						"2026-12-18": {
+							"calls": 1,
+							"prompt_tokens": 71730,
+							"completion_tokens": 161
+						},
+						"2026-12-13": {
+							"calls": 89,
+							"prompt_tokens": 6135269,
+							"completion_tokens": 44652
+						}
+					}
+				}
+			],
+			"days": [
+				{
+					"day": "2026-12-13",
+					"calls": 89,
+					"prompt_tokens": 6135269,
+					"completion_tokens": 44652
+				},
+				{
+					"day": "2026-12-18",
+					"calls": 1,
+					"prompt_tokens": 71730,
+					"completion_tokens": 161
+				}
+			],
+			"totals": {
+				"calls": 90,
+				"prompt_tokens": 6206999,
+				"completion_tokens": 44813
+			}
+		},
+		{
+			"id": "data-sourcing-agent",
+			"kind": "project",
+			"agents": [
+				{
+					"agent_id": "e7a98595-b316-4430-a85d-cfffad41fc50",
+					"agent_name": "data-sourcing-agent-dev",
+					"project": "data-sourcing-agent",
+					"days": {
+						"2026-11-26": {
+							"calls": 77,
+							"prompt_tokens": 2257563,
+							"completion_tokens": 24183
+						},
+						"2026-10-31": {
+							"calls": 11,
+							"prompt_tokens": 178948,
+							"completion_tokens": 2986
+						}
+					}
+				}
+			],
+			"days": [
+				{
+					"day": "2026-10-31",
+					"calls": 11,
+					"prompt_tokens": 178948,
+					"completion_tokens": 2986
+				},
+				{
+					"day": "2026-11-26",
+					"calls": 77,
+					"prompt_tokens": 2257563,
+					"completion_tokens": 24183
+				}
+			],
+			"totals": {
+				"calls": 88,
+				"prompt_tokens": 2436511,
+				"completion_tokens": 27169
+			}
+		},
+		{
+			"id": "notes-mcp",
+			"kind": "project",
+			"agents": [
+				{
+					"agent_id": "ac660f59-ce6a-4220-a261-d0c97d6eff2f",
+					"agent_name": "notes-mcp-dev",
+					"project": "notes-mcp",
+					"days": {
+						"2026-10-30": {
+							"calls": 75,
+							"prompt_tokens": 4085269,
+							"completion_tokens": 41608
+						}
+					}
+				}
+			],
+			"days": [
+				{
+					"day": "2026-10-30",
+					"calls": 75,
+					"prompt_tokens": 4085269,
+					"completion_tokens": 41608
+				}
+			],
+			"totals": {
+				"calls": 75,
+				"prompt_tokens": 4085269,
+				"completion_tokens": 41608
+			}
+		},
+		{
+			"id": "a2a-goose",
+			"kind": "project",
+			"agents": [
+				{
+					"agent_id": "2cd93078-6471-4e2b-8559-fd17ebe57f72",
+					"agent_name": "a2a-goose-dev",
+					"project": "a2a-goose",
+					"days": {
+						"2026-12-18": {
+							"calls": 13,
+							"prompt_tokens": 1099031,
+							"completion_tokens": 11204
+						},
+						"2026-12-11": {
+							"calls": 39,
+							"prompt_tokens": 1832512,
+							"completion_tokens": 30772
+						}
+					}
+				}
+			],
+			"days": [
+				{
+					"day": "2026-12-11",
+					"calls": 39,
+					"prompt_tokens": 1832512,
+					"completion_tokens": 30772
+				},
+				{
+					"day": "2026-12-18",
+					"calls": 13,
+					"prompt_tokens": 1099031,
+					"completion_tokens": 11204
+				}
+			],
+			"totals": {
+				"calls": 52,
+				"prompt_tokens": 2931543,
+				"completion_tokens": 41976
+			}
+		},
+		{
+			"id": "netwatch-dash",
+			"kind": "project",
+			"agents": [
+				{
+					"agent_id": "1d3b395c-3887-409e-96e9-3420d624821f",
+					"agent_name": "netwatch-dash-dev",
+					"project": "netwatch-dash",
+					"days": {
+						"2026-12-09": {
+							"calls": 37,
+							"prompt_tokens": 3959402,
+							"completion_tokens": 12051
+						}
+					}
+				}
+			],
+			"days": [
+				{
+					"day": "2026-12-09",
+					"calls": 37,
+					"prompt_tokens": 3959402,
+					"completion_tokens": 12051
+				}
+			],
+			"totals": {
+				"calls": 37,
+				"prompt_tokens": 3959402,
+				"completion_tokens": 12051
+			}
+		},
+		{
+			"id": "reader",
+			"kind": "project",
+			"agents": [
+				{
+					"agent_id": "bc4492c8-9102-42a6-b1a4-329a7a3fadb9",
+					"agent_name": "reader-dev",
+					"project": "reader",
+					"days": {
+						"2026-10-31": {
+							"calls": 33,
+							"prompt_tokens": 2027604,
+							"completion_tokens": 34986
+						},
+						"2026-10-24": {
+							"calls": 1,
+							"prompt_tokens": 28038,
+							"completion_tokens": 2235
+						}
+					}
+				}
+			],
+			"days": [
+				{
+					"day": "2026-10-24",
+					"calls": 1,
+					"prompt_tokens": 28038,
+					"completion_tokens": 2235
+				},
+				{
+					"day": "2026-10-31",
+					"calls": 33,
+					"prompt_tokens": 2027604,
+					"completion_tokens": 34986
+				}
+			],
+			"totals": {
+				"calls": 34,
+				"prompt_tokens": 2055642,
+				"completion_tokens": 37221
+			}
+		},
+		{
+			"id": "pshelf",
+			"kind": "project",
+			"agents": [
+				{
+					"agent_id": "b28c71fc-dbc7-43b1-bed9-db9be847e578",
+					"agent_name": "pshelf-dev",
+					"project": "pshelf",
+					"days": {
+						"2026-11-16": {
+							"calls": 19,
+							"prompt_tokens": 424105,
+							"completion_tokens": 14348
+						}
+					}
+				}
+			],
+			"days": [
+				{
+					"day": "2026-11-16",
+					"calls": 19,
+					"prompt_tokens": 424105,
+					"completion_tokens": 14348
+				}
+			],
+			"totals": {
+				"calls": 19,
+				"prompt_tokens": 424105,
+				"completion_tokens": 14348
+			}
+		}
+	]
+}

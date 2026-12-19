@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Snapshot per-project goose/agent LLM usage from Phoenix into R2.
+"""Snapshot per-project goose/agent LLM usage from Phoenix as a static JSON file.
 
 Why this exists
 ---------------
-The ftn web app is a Cloudflare Worker. Phoenix (ryzen:6006, bearer-token auth)
-and LiteLLM (ryzen:4000) are on the LAN/tailnet only, so the Worker cannot
-query them. Rather than punch a hole in the firewall or publish a bridge route,
-this script runs where the data already is — on ryzen — and writes one JSON
-document to the `wdi` R2 bucket. The Worker reads that object over its
-existing `R2_WDI` binding; no new hostname, no new credential in Cloudflare.
+Phoenix (ryzen:6006, bearer-token auth) and LiteLLM (ryzen:4000) are on the
+LAN/tailnet only, so the ftn web app (a Cloudflare Worker) cannot query them.
+This script runs on ryzen, where the data already is, and prints one JSON
+document to stdout.
 
-Run it on a schedule (dagu) and it accumulates a rolling window of history.
+The numbers are a frozen snapshot, not a live feed: the output is committed to
+the webapp as `webapp/src/lib/data/agent_usage.json`, so the site needs no new
+hostname, no credential and no runtime query. Re-run by hand when a fresh
+number is wanted, and commit the result again.
 
 What is measured
 ----------------
@@ -59,8 +60,9 @@ honest: reported (in a public project or `host` bucket), excluded by a private
 repo, unknown agent id, or unattributed (no dispatch window claims it — direct
 goose CLI use that bypasses A2A — or its timestamp could not be parsed).
 
-Python 3 standard library only: the upload is a hand-rolled SigV4 PUT to the
-R2 S3 endpoint, because the dagu container on ryzen has no boto3.
+Python 3 standard library only: no third-party package is needed to query
+Phoenix or LiteLLM. The optional R2 upload also hand-rolls SigV4, so the
+script stays dependency-free.
 
 Configuration (environment):
     PHOENIX_BASE_URL      default http://127.0.0.1:6006
@@ -71,6 +73,9 @@ Configuration (environment):
     LITELLM_BASE_URL      default http://127.0.0.1:4000
     LITELLM_MASTER_KEY    bearer for /v1/agents
     LITELLM_MASTER_KEY_FILE  read that bearer from a file instead
+    AGENT_USAGE_PRIVATE_REPOS  comma-separated private repo names to exclude;
+                          supplied from the environment so the list is not
+                          published in this repository
     R2_ENDPOINT           S3 endpoint, https://<account>.r2.cloudflarestorage.com
     R2_BUCKET             default `wdi`
     R2_ACCESS_KEY_ID
@@ -78,7 +83,10 @@ Configuration (environment):
     AGENT_USAGE_DRY_RUN   set to 1 to print instead of uploading
 
 Usage:
-    agent-usage-snapshot.py --days 30
+    AGENT_USAGE_PRIVATE_REPOS=... PHOENIX_API_KEY_FILE=... \
+    LITELLM_MASTER_KEY_FILE=... AGENT_USAGE_DRY_RUN=1 \
+        python3 scripts/agent-usage-snapshot.py --days 60 \
+        > webapp/src/lib/data/agent_usage.json
 """
 
 from __future__ import annotations
@@ -95,8 +103,11 @@ import urllib.parse
 import urllib.request
 
 # Private repos: their project agents are dropped from the snapshot entirely.
-# Everything else under the owner is public and is reported.
-PRIVATE_REPOS = {"tdarr-nas", "marketdata-requests", "openclaw-nas", "dagu-dags", "bd"}
+# Supplied by the operator (comma-separated) rather than listed here, so the
+# names are not published in this public repository.
+def private_repos() -> set[str]:
+    raw = _env("AGENT_USAGE_PRIVATE_REPOS") or ""
+    return {name.strip() for name in raw.split(",") if name.strip()}
 
 # Host agents carry no project. Kept as a separate bucket so the snapshot is
 # honest about how much traffic is host work rather than pretending it is a
@@ -303,6 +314,7 @@ def _claim(moment: dt.datetime, dispatches: list) -> tuple[str | None, bool]:
 
 
 def build_snapshot(days: int) -> dict:
+    private = private_repos()
     since = (
         dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)
     ).replace(microsecond=0).isoformat().replace("+00:00", "Z")
@@ -339,6 +351,10 @@ def build_snapshot(days: int) -> dict:
     # have none. Filtering here keeps the counts from being inflated 3x.
     chat_spans = [s for s in goose_spans if str(s.get("name", "")).startswith("chat ")]
     total_goose_calls = len(chat_spans)
+    first_call = min(
+        (iso for iso in (_to_iso(s.get("start_time")) for s in chat_spans) if iso),
+        default=None,
+    )
 
     per_agent_day: dict[tuple[str, str], dict] = {}
     unattributed_calls = 0
@@ -384,7 +400,7 @@ def build_snapshot(days: int) -> dict:
         project = project_for_agent(name, description)
         host = name in HOST_AGENTS
 
-        if project and project in PRIVATE_REPOS:
+        if project and project in private:
             excluded_calls += usage["calls"]
             continue
         if project is None and not host:
@@ -432,6 +448,7 @@ def build_snapshot(days: int) -> dict:
         .isoformat()
         .replace("+00:00", "Z"),
         "windowDays": days,
+        "firstCall": first_call,
         "since": since,
         "source": SOURCE,
         "attribution": {
@@ -452,7 +469,7 @@ def build_snapshot(days: int) -> dict:
             # agent and the narrowest window was used.
             "ambiguousCalls": ambiguous_calls,
         },
-        "excludedPrivateRepos": sorted(PRIVATE_REPOS),
+        "excludedPrivateProjects": len(private),
         "buckets": [
             {**bucket, "agents": sorted(bucket["agents"].values(), key=lambda a: a["agent_name"])}
             for bucket in sorted(buckets.values(), key=lambda b: (-b["totals"]["calls"], b["id"]))
