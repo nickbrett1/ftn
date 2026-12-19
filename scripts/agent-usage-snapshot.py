@@ -38,10 +38,15 @@ this walks `GET /v1/projects/{project}/spans` page by page and joins in
 Python. A 30-day window is ~25k `chat ...` spans and ~700 dispatch spans, i.e.
 tens of pages at 1000 rows.
 
+When dispatch windows overlap, the narrowest enclosing window wins — it is the
+most specific claim on that moment. Calls claimed by more than one distinct
+agent are counted in `attribution.ambiguousCalls` (a subset of reportedCalls)
+so any doubt is visible rather than silently resolved.
+
 Every goose call lands in exactly one of four buckets, so the arithmetic is
 honest: reported (in a public project or `host` bucket), excluded by a private
 repo, unknown agent id, or unattributed (no dispatch window — direct goose CLI
-use that bypasses A2A).
+use that bypasses A2A, or a timestamp that could not be parsed).
 
 Configuration (environment):
     PHOENIX_BASE_URL    default http://127.0.0.1:6006
@@ -85,6 +90,11 @@ SOURCE = "phoenix"
 PAGE_SIZE = 1000  # Phoenix's maximum; larger is rejected with 422.
 GOOSE_ALIAS = "goose"
 DISPATCH_SPAN_NAME = "POST /a2a/{agent_id}"
+
+# Look this far before `since` for dispatches: a dispatch that started before
+# the window can still be running inside it, and dropping it would make its
+# goose calls look unattributed. Longest observed dispatch is ~900 s.
+DISPATCH_LOOKBACK = dt.timedelta(hours=2)
 
 
 def _env(name: str, default: str | None = None) -> str | None:
@@ -201,12 +211,17 @@ def project_for_agent(name: str, description: str) -> str | None:
     """Return the project a devcontainer agent belongs to, else None.
 
     devcontainer agents are named `<project>-dev` and described "goose in the
-    devcontainer for <project>". Host agents have neither.
+    devcontainer for <project>". A `<project>-dev` agent whose description does
+    not mention the devcontainer is not assumed to be a project (it becomes an
+    unknown agent), so a stray name cannot invent a project.
     """
     if name in HOST_AGENTS or not name.endswith("-dev"):
         return None
+    lowered = description.lower()
+    if "devcontainer" not in lowered:
+        return None
     project = name[: -len("-dev")]
-    if "devcontainer for" in description.lower() and project.lower() not in description.lower():
+    if "devcontainer for" in lowered and project.lower() not in lowered:
         return None
     return project
 
@@ -221,9 +236,31 @@ def _dispatch_agent_id(span: dict) -> str | None:
     return parts[-1] if parts else None
 
 
+def _claim(moment: dt.datetime, dispatches: list) -> tuple[str | None, bool]:
+    """Find the dispatch window claiming `moment`.
+
+    Returns (agent_id, ambiguous). The narrowest enclosing window wins — it is
+    the most specific claim. `ambiguous` is True when windows of more than one
+    distinct agent enclose the moment, so the caller can expose that doubt.
+    """
+    matches = [
+        (end - start, candidate)
+        for candidate, start, end in dispatches
+        if start <= moment <= end
+    ]
+    if not matches:
+        return None, False
+    matches.sort(key=lambda pair: pair[0])
+    ambiguous = len({candidate for _, candidate in matches}) > 1
+    return matches[0][1], ambiguous
+
+
 def build_snapshot(days: int) -> dict:
     since = (
         dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)
+    ).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    dispatch_since = (
+        dt.datetime.fromisoformat(since.replace("Z", "+00:00")) - DISPATCH_LOOKBACK
     ).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
     registry = {
@@ -235,7 +272,7 @@ def build_snapshot(days: int) -> dict:
     # Dispatch windows: (agent_id, start, end). Containment against each goose
     # call is a linear scan; ~700 windows over ~25k calls is fine.
     dispatches: list[tuple[str, dt.datetime, dt.datetime]] = []
-    for span in fetch_spans(since, name=DISPATCH_SPAN_NAME):
+    for span in fetch_spans(dispatch_since, name=DISPATCH_SPAN_NAME):
         agent_id = _dispatch_agent_id(span)
         start = _to_iso(span.get("start_time"))
         end = _to_iso(span.get("end_time"))
@@ -258,6 +295,7 @@ def build_snapshot(days: int) -> dict:
 
     per_agent_day: dict[tuple[str, str], dict] = {}
     unattributed_calls = 0
+    ambiguous_calls = 0
     for span in chat_spans:
         started = _to_iso(span.get("start_time"))
         if not started:
@@ -266,14 +304,12 @@ def build_snapshot(days: int) -> dict:
         moment = dt.datetime.fromisoformat(started)
         day = moment.date().isoformat()
 
-        agent_id = None
-        for candidate, start, end in dispatches:
-            if start <= moment <= end:
-                agent_id = candidate
-                break
+        agent_id, ambiguous = _claim(moment, dispatches)
         if agent_id is None:
             unattributed_calls += 1
             continue
+        if ambiguous:
+            ambiguous_calls += 1
 
         prompt = _num(_attr(span, 'llm.token_count.prompt')) or _num(
             _attr(span, 'gen_ai.usage.input_tokens')
@@ -361,9 +397,12 @@ def build_snapshot(days: int) -> dict:
             # Calls inside a dispatch window whose agent_id is not in the
             # registry — we cannot say which project they belong to.
             "unknownAgentCalls": unknown_agent_calls,
-            # goose traffic that bypasses A2A (direct CLI use) cannot be
-            # attributed to a project. Reported rather than hidden.
+            # goose traffic that bypasses A2A (direct CLI use), or an
+            # unparsable timestamp — no dispatch window claims it.
             "unattributedCalls": unattributed_calls,
+            # Subset of reportedCalls: the moment sat inside dispatch windows of
+            # more than one agent, and the narrowest window was used.
+            "ambiguousCalls": ambiguous_calls,
         },
         "excludedPrivateRepos": sorted(PRIVATE_REPOS),
         "buckets": [
