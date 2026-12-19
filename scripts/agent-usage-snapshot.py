@@ -38,6 +38,11 @@ this walks `GET /v1/projects/{project}/spans` page by page and joins in
 Python. A 30-day window is ~25k `chat ...` spans and ~700 dispatch spans, i.e.
 tens of pages at 1000 rows.
 
+Every goose call lands in exactly one of four buckets, so the arithmetic is
+honest: reported (in a public project or `host` bucket), excluded by a private
+repo, unknown agent id, or unattributed (no dispatch window — direct goose CLI
+use that bypasses A2A).
+
 Configuration (environment):
     PHOENIX_BASE_URL    default http://127.0.0.1:6006
     PHOENIX_API_KEY     bearer for Phoenix (required when auth is on)
@@ -129,6 +134,10 @@ def _to_iso(value) -> str | None:
     text = str(value).strip()
     if not text:
         return None
+    # fromisoformat only understands a trailing Z from Python 3.11; normalise
+    # it so an older interpreter does not silently reject every timestamp.
+    if text.endswith(("Z", "z")):
+        text = text[:-1] + "+00:00"
     try:
         parsed = dt.datetime.fromisoformat(text)
     except ValueError:
@@ -197,27 +206,25 @@ def project_for_agent(name: str, description: str) -> str | None:
     if name in HOST_AGENTS or not name.endswith("-dev"):
         return None
     project = name[: -len("-dev")]
-    if "devcontainer for" in description and project not in description:
+    if "devcontainer for" in description.lower() and project.lower() not in description.lower():
         return None
     return project
 
 
 def _dispatch_agent_id(span: dict) -> str | None:
     """The agent UUID a `POST /a2a/{agent_id}` span dispatched to."""
-    target = _attr(span, 'http.target')
-    if not target:
-        url = _attr(span, 'http.url') or ''
-        target = urllib.parse.urlparse(url).path if url else None
+    target = _attr(span, 'http.target') or _attr(span, 'http.url')
     if not target:
         return None
-    parts = str(target).strip('/').split('/')
-    return parts[-1] if parts and parts[-1] else None
+    path = urllib.parse.urlparse(str(target)).path  # drops any query string
+    parts = [part for part in path.strip('/').split('/') if part]
+    return parts[-1] if parts else None
 
 
 def build_snapshot(days: int) -> dict:
     since = (
         dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)
-    ).date().isoformat() + "T00:00:00Z"
+    ).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
     registry = {
         agent["agent_id"]: agent
@@ -225,8 +232,8 @@ def build_snapshot(days: int) -> dict:
         if agent.get("agent_id")
     }
 
-    # Dispatch windows: agent_id -> [(start, end)] parsed to epochs for a fast
-    # containment test against each goose call.
+    # Dispatch windows: (agent_id, start, end). Containment against each goose
+    # call is a linear scan; ~700 windows over ~25k calls is fine.
     dispatches: list[tuple[str, dt.datetime, dt.datetime]] = []
     for span in fetch_spans(since, name=DISPATCH_SPAN_NAME):
         agent_id = _dispatch_agent_id(span)
@@ -250,11 +257,11 @@ def build_snapshot(days: int) -> dict:
     total_goose_calls = len(chat_spans)
 
     per_agent_day: dict[tuple[str, str], dict] = {}
-    unattributed = 0
+    unattributed_calls = 0
     for span in chat_spans:
         started = _to_iso(span.get("start_time"))
         if not started:
-            unattributed += 1
+            unattributed_calls += 1
             continue
         moment = dt.datetime.fromisoformat(started)
         day = moment.date().isoformat()
@@ -265,7 +272,7 @@ def build_snapshot(days: int) -> dict:
                 agent_id = candidate
                 break
         if agent_id is None:
-            unattributed += 1
+            unattributed_calls += 1
             continue
 
         prompt = _num(_attr(span, 'llm.token_count.prompt')) or _num(
@@ -283,7 +290,9 @@ def build_snapshot(days: int) -> dict:
         slot["completion_tokens"] += completion
 
     buckets: dict[str, dict] = {}
-    attributed_calls = 0
+    reported_calls = 0
+    excluded_calls = 0
+    unknown_agent_calls = 0
 
     for (agent_id, day), usage in per_agent_day.items():
         agent = registry.get(agent_id, {})
@@ -293,9 +302,11 @@ def build_snapshot(days: int) -> dict:
         host = name in HOST_AGENTS
 
         if project and project in PRIVATE_REPOS:
+            excluded_calls += usage["calls"]
             continue
         if project is None and not host:
-            continue  # unregistered agent id: cannot attribute to a project
+            unknown_agent_calls += usage["calls"]
+            continue
 
         bucket_id = project if project else "host"
         bucket = buckets.setdefault(
@@ -312,7 +323,7 @@ def build_snapshot(days: int) -> dict:
             }
         )
         agent_entry["days"][day] = dict(usage)
-        attributed_calls += usage["calls"]
+        reported_calls += usage["calls"]
 
     # Roll agents up into a per-bucket day series so a consumer does not have
     # to walk every agent to draw a chart.
@@ -343,10 +354,16 @@ def build_snapshot(days: int) -> dict:
         "attribution": {
             "method": "a2a-dispatch-window",
             "totalGooseCalls": total_goose_calls,
-            "attributedCalls": attributed_calls,
+            "reportedCalls": reported_calls,
+            # Calls whose dispatch went to a private repo's agent, dropped on
+            # purpose.
+            "excludedCalls": excluded_calls,
+            # Calls inside a dispatch window whose agent_id is not in the
+            # registry — we cannot say which project they belong to.
+            "unknownAgentCalls": unknown_agent_calls,
             # goose traffic that bypasses A2A (direct CLI use) cannot be
             # attributed to a project. Reported rather than hidden.
-            "unattributedCalls": total_goose_calls - attributed_calls,
+            "unattributedCalls": unattributed_calls,
         },
         "excludedPrivateRepos": sorted(PRIVATE_REPOS),
         "buckets": [
