@@ -16,10 +16,16 @@ import { fetchAgentUsageSnapshot } from '$lib/server/agent-usage.js';
  * {
  *   "generatedAt": "2026-12-19T16:00:00Z",
  *   "windowDays": 30,
- *   "since": "2026-11-19T00:00:00Z",
+ *   "since": "2026-11-19T16:00:00Z",
  *   "source": "phoenix",
- *   "attribution": { "method": "a2a-dispatch-window", "totalGooseCalls": 0,
- *                    "attributedCalls": 0, "unattributedCalls": 0 },
+ *   "attribution": {
+ *     "method": "a2a-dispatch-window",
+ *     "totalGooseCalls": 100,
+ *     "reportedCalls": 40,
+ *     "excludedCalls": 5,
+ *     "unknownAgentCalls": 0,
+ *     "unattributedCalls": 55
+ *   },
  *   "excludedPrivateRepos": ["bd", "dagu-dags", "marketdata-requests", ...],
  *   "buckets": [
  *     { "id": "ftn", "kind": "project",
@@ -36,9 +42,11 @@ import { fetchAgentUsageSnapshot } from '$lib/server/agent-usage.js';
  * host-level goose agents (which are not project work), sorted by call count.
  * Private repos are excluded by the snapshot script.
  *
- * `attribution.unattributedCalls` is goose traffic that bypassed A2A (direct
- * goose CLI use), so it cannot be attributed to a project — reported rather
- * than hidden.
+ * `attribution` accounts for every goose call exactly once: reportedCalls
+ * appear in `buckets`, excludedCalls went to a private repo, unknownAgentCalls
+ * had a dispatch to an agent id not in the LiteLLM registry, and
+ * unattributedCalls are goose traffic that bypassed A2A (direct CLI use) so no
+ * project can be named. The four sum to totalGooseCalls.
  */
 export async function GET(event) {
 	const unauthorized = await requireUser(event);
