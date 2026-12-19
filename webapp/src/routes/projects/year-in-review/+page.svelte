@@ -12,7 +12,7 @@
 	const accuracy = traffic.find((s) => s.value.includes('%'))?.value ?? '81%';
 	const fps = traffic.find((s) => s.value.includes('fps'))?.value ?? '13.8 fps';
 	const carsPerMin = traffic.find((s) => s.value.includes('/ min'))?.value ?? '47 / min';
-	const byHand = traffic[3]?.value ?? '58 / min';
+	const byHand = traffic.find((s) => s.label === 'Hand count')?.value ?? '58 / min';
 
 	const cards = [
 		{
@@ -177,11 +177,13 @@
 	<div class="stage">
 		{#each cards as c, i}
 			<section class="card" class:active={index === i} style="--c:{c.color}">
-				<p class="kicker">{c.kicker}</p>
-				<p class="big" class:word={c.word}>{c.big}</p>
-				<p class="line">{c.line}</p>
+				<p class="kicker rise" style="--d:0ms">{c.kicker}</p>
+				<p class="big rise" class:word={c.word} style="--d:60ms">{c.big}</p>
+				<p class="line rise" style="--d:180ms">{c.line}</p>
 				{#if c.href}
-					<a class="text-c" href={c.href} target="_blank" rel="noreferrer">{c.link}</a>
+					<a class="text-c rise" style="--d:280ms" href={c.href} target="_blank" rel="noreferrer"
+						>{c.link}</a
+					>
 				{/if}
 			</section>
 		{/each}
@@ -223,6 +225,7 @@
 	.card {
 		position: absolute;
 		inset: 0;
+		isolation: isolate;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
