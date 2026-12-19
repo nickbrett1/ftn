@@ -24,7 +24,8 @@ import { fetchAgentUsageSnapshot } from '$lib/server/agent-usage.js';
  *     "reportedCalls": 40,
  *     "excludedCalls": 5,
  *     "unknownAgentCalls": 0,
- *     "unattributedCalls": 55
+ *     "unattributedCalls": 55,
+ *     "ambiguousCalls": 3
  *   },
  *   "excludedPrivateRepos": ["bd", "dagu-dags", "marketdata-requests", ...],
  *   "buckets": [
@@ -47,6 +48,11 @@ import { fetchAgentUsageSnapshot } from '$lib/server/agent-usage.js';
  * had a dispatch to an agent id not in the LiteLLM registry, and
  * unattributedCalls are goose traffic that bypassed A2A (direct CLI use) so no
  * project can be named. The four sum to totalGooseCalls.
+ *
+ * `ambiguousCalls` is a subset of reportedCalls + excludedCalls +
+ * unknownAgentCalls: those calls sat inside overlapping dispatch windows of
+ * more than one agent, and the narrowest window was used. It is the measure of
+ * how much per-agent attribution rests on window geometry.
  */
 export async function GET(event) {
 	const unauthorized = await requireUser(event);
