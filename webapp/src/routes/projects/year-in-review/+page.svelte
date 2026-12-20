@@ -323,7 +323,12 @@
 		color: var(--c, #34d399);
 	}
 	.big {
-		margin: 0;
+		/* A 0.9 line-height leaves the descenders sticking out below the content
+		   box, and background-clip: text only paints inside the padding box — so
+		   the g and j in "genproj" lose their tails. Pad the box out to cover the
+		   overhang and pull it back with negative margins to keep the layout. */
+		margin: 0 -0.06em -0.18em;
+		padding: 0 0.06em 0.18em;
 		font-weight: 800;
 		font-size: clamp(4rem, 20vw, 13rem);
 		line-height: 0.9;
