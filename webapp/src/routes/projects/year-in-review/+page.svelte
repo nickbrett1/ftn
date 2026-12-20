@@ -7,77 +7,49 @@
 
 	// Every number comes from 2026.json — the same file the full dashboard at /2026 reads.
 	const totals = data.totals;
-	const busiestMonth = Math.max(...data.monthly.map((m) => m.created));
 	const traffic = data.traffic.steps;
 	const accuracy = traffic.find((s) => s.value.includes('%'))?.value ?? '81%';
 	const fps = traffic.find((s) => s.value.includes('fps'))?.value ?? '13.8 fps';
 	const carsPerMin = traffic.find((s) => s.value.includes('/ min'))?.value ?? '47 / min';
 	const byHand = traffic.find((s) => s.label === 'Hand count')?.value ?? '58 / min';
 
-	// The year, grouped by cluster — one colour per cluster.
+	const gh = (repo) => `https://github.com/nickbrett1/${repo}`;
+
+	// Written for someone who was not there: no inside numbers, and every big
+	// claim links to the repo or the post it came from.
 	//   green  · the year, and the crowd-pleasers
-	//   amber  · the factory and the dev tooling
-	//   sky    · the agent fleet and the machines
+	//   amber  · the factory
+	//   sky    · the agent fleet
 	//   rose   · the camera pipeline
-	//   violet · data, reading, precision and self-measurement
-	// Repos left off the cards: gaggle (abandoned), agy-telemetry, goose-recipes,
-	// parquet-peek, miniflux-feed-dedup, ui-shadcn-smoke, netwatch-dash, data-scout,
-	// dagster-tutorial.
+	//   violet · data, precision and the bill
 	const cards = [
 		{
 			kicker: 'A year in review',
 			big: String(data.year),
-			line: `${totals.reposCreated} public repos. ${totals.agents} agents. Two machines, one camera. Swipe.`,
+			line: `${totals.reposCreated} public repos. ${totals.agents} agents. One camera pointed at the West Side Highway.`,
 			color: '#34d399'
 		},
 		{
 			kicker: 'Public repositories created',
 			big: String(totals.reposCreated),
-			line: 'Twenty-eight of them came out of one generator.',
+			line: `${totals.genprojGenerated} of them came out of a single generator.`,
+			href: '/2026/all',
+			link: 'All the numbers',
 			color: '#34d399'
-		},
-		{
-			kicker: 'Repos created in one month',
-			big: String(busiestMonth),
-			line: 'August and September tied at eleven. October added nine.',
-			color: '#34d399'
-		},
-		{
-			kicker: 'Generated with genproj',
-			big: String(totals.genprojGenerated),
-			line: 'One capability catalog, twenty-eight repositories.',
-			color: '#fbbf24'
 		},
 		{
 			kicker: 'The factory',
 			big: 'genproj',
 			word: true,
-			line: 'Capability catalog to working repo: files, devcontainer, CI, secrets wiring.',
-			href: '/projects/genproj',
-			link: 'Read the post',
-			color: '#fbbf24'
-		},
-		{
-			kicker: 'The design system',
-			big: '3',
-			line: 'ui-registry publishes @nb/theme, @nb/ui and @nb/blocks as a shadcn registry.',
-			href: 'https://github.com/nickbrett1/ui-registry',
-			link: 'See the registry',
-			color: '#fbbf24'
-		},
-		{
-			kicker: 'Remote devcontainers',
-			big: 'devopen',
-			word: true,
-			line: 'One HTTP call clones, builds and opens a devcontainer. devreap shuts down the idle ones.',
-			href: 'https://github.com/nickbrett1/devopen',
+			line: 'One capability catalog writes a whole repo: files, devcontainer, CI and secrets wiring.',
+			href: gh('genproj'),
 			link: 'See the code',
 			color: '#fbbf24'
 		},
 		{
-			kicker: 'Agents on one proxy',
+			kicker: 'The agent fleet',
 			big: String(totals.agents),
-			line: `${data.fleet.hosts.length} host goose, ${data.fleet.containerCount} containers, ${data.fleet.app.length} app agent.`,
+			line: 'Four host geese, 26 container agents and one app agent — all on a single tailnet.',
 			color: '#38bdf8'
 		},
 		{
@@ -85,7 +57,7 @@
 			big: 'a2a-goose',
 			word: true,
 			line: 'One process per host. The working directory is the namespace; skills come from goose recipes.',
-			href: 'https://github.com/nickbrett1/a2a-goose',
+			href: gh('a2a-goose'),
 			link: 'See the code',
 			color: '#38bdf8'
 		},
@@ -93,29 +65,17 @@
 			kicker: 'Mission control',
 			big: 'roost',
 			word: true,
-			line: 'Agents dial out over one WebSocket. The hub is a router, not a store. Commands still to come.',
-			href: 'https://github.com/nickbrett1/roost',
+			line: 'A dashboard for the fleet: one page to watch every agent. Each agent dials out over a single WebSocket, so the hub only routes. Commands still to come.',
+			href: gh('roost'),
 			link: 'See the code',
-			color: '#38bdf8'
-		},
-		{
-			kicker: 'MCP servers shipped',
-			big: '7',
-			line: 'nas-port, nas-reach, dagu, circleci, vikunja, notes and desk-camera — all seven in one year.',
-			color: '#38bdf8'
-		},
-		{
-			kicker: 'Machines that mattered',
-			big: String(totals.machines),
-			line: 'ryzen runs the plane; tiny streams one 4K camera. Decided 13 Oct and 7 Dec.',
 			color: '#38bdf8'
 		},
 		{
 			kicker: 'The camera',
 			big: 'brio-camera',
 			word: true,
-			line: 'ustreamer on tiny. The “keeps restarting” alarm was really hd↔4k switching — restarts and switches are now counted apart.',
-			href: 'https://github.com/nickbrett1/brio-camera',
+			line: 'ustreamer on a tiny PC. The \u201ckeeps restarting\u201d alarm was really hd\u21944k switching — restarts and switches are counted apart now.',
+			href: gh('brio-camera'),
 			link: 'See the code',
 			color: '#fb7185'
 		},
@@ -123,29 +83,25 @@
 			kicker: 'The recorder',
 			big: 'traffic-capture',
 			word: true,
-			line: '4K MJPEG off the windowsill: road-band crop, 5 fps, camera-position guard, 90-day prune.',
-			href: 'https://github.com/nickbrett1/traffic-capture',
+			line: '4K MJPEG off the windowsill: road-band crop, 5 fps, a camera-position guard and a 90-day prune.',
+			href: gh('traffic-capture'),
 			link: 'See the code',
 			color: '#fb7185'
 		},
 		{
 			kicker: 'Cars counted per minute',
 			big: carsPerMin.replace(' / min', ''),
-			line: `${carsPerMin} by the detector. ${byHand} by hand.`,
-			color: '#fb7185'
-		},
-		{
-			kicker: 'Detector accuracy',
-			big: accuracy,
-			line: `YOLOv8s, CPU only, at 4K. ${fps}, 2.7× headroom.`,
+			line: `By the detector, against ${byHand} by hand — ${accuracy} accuracy at ${fps} on a CPU.`,
+			href: gh('traffic-capture'),
+			link: 'How it was counted',
 			color: '#fb7185'
 		},
 		{
 			kicker: 'The desk camera',
 			big: 'desk-camera-mcp',
 			word: true,
-			line: 'FastMCP on the Mac Studio, six tools, a 2000-frame cap, and no bearer token — the tailnet is the control.',
-			href: 'https://github.com/nickbrett1/desk-camera-mcp',
+			line: 'Six tools on the Mac Studio, a 2,000-frame cap, and no bearer token — the tailnet is the control.',
+			href: gh('desk-camera-mcp'),
 			link: 'See the code',
 			color: '#fb7185'
 		},
@@ -153,17 +109,8 @@
 			kicker: 'The library',
 			big: 'reader',
 			word: true,
-			line: 'Ingests video-game books only: SQLite plus a LanceDB index, with a prune verb that rehearses first.',
-			href: 'https://github.com/nickbrett1/reader',
-			link: 'See the code',
-			color: '#a78bfa'
-		},
-		{
-			kicker: 'The bookshelf',
-			big: 'gallery',
-			word: true,
-			line: 'Serving surface for reader: opens its data dir read-only. Hybrid vector + BM25 search, concept pages, a plate wall.',
-			href: 'https://github.com/nickbrett1/gallery',
+			line: 'Ingests video-game books into SQLite plus a LanceDB index. gallery is the search surface: hybrid vector and BM25.',
+			href: gh('reader'),
 			link: 'See the code',
 			color: '#a78bfa'
 		},
@@ -171,15 +118,9 @@
 			kicker: 'The catalogue',
 			big: 'game-catalog',
 			word: true,
-			line: 'Email to facts: the PlayStation catalogue from PSN and retailer receipts, enriched with IGDB. Dagster orchestration.',
-			href: 'https://github.com/nickbrett1/game-catalog',
+			line: 'Email to facts: a PlayStation catalogue from PSN and receipts, enriched with IGDB.',
+			href: gh('game-catalog'),
 			link: 'See the code',
-			color: '#a78bfa'
-		},
-		{
-			kicker: 'Stratechery, searchable',
-			big: '2',
-			line: 'stratechery-archive stores the issues; stratechery-search makes them findable.',
 			color: '#a78bfa'
 		},
 		{
@@ -187,7 +128,7 @@
 			big: 'replay-feed',
 			word: true,
 			line: 'Rust market-data replay paced to a clock, so a feed handler cannot tell replay from live.',
-			href: 'https://github.com/nickbrett1/replay-feed',
+			href: gh('replay-feed'),
 			link: 'See the code',
 			color: '#a78bfa'
 		},
@@ -200,16 +141,10 @@
 			color: '#a78bfa'
 		},
 		{
-			kicker: 'Self-measurement',
-			big: '3',
-			line: 'deepseek-balance for spend, github-stats for weekly diffs, circleci-stats for credits.',
-			color: '#a78bfa'
-		},
-		{
 			kicker: 'The crowd-pleaser',
 			big: 'stripe-toddler',
 			word: true,
-			line: 'Swift iPad POS for a three-year-old: Stripe Terminal M2, barcode scanner, App Attest.',
+			line: 'Swift iPad point-of-sale for a three-year-old: Stripe Terminal M2, barcode scanner, App Attest.',
 			href: '/projects/stripe-toddler',
 			link: 'Read the post',
 			color: '#34d399'
@@ -224,23 +159,11 @@
 			color: '#34d399'
 		},
 		{
-			kicker: 'Notes in the vault',
-			big: String(totals.notes),
-			line: 'notes-mcp serves nine tools and the filing convention.',
-			color: '#a78bfa'
-		},
-		{
-			kicker: 'Project posts shipped',
-			big: String(data.posts.length),
-			line: 'From a toddler POS to a market-data replay.',
-			color: '#fbbf24'
-		},
-		{
 			kicker: 'See you in 2027',
 			big: '2027',
 			line: 'The whole dashboard lives at /2026. Everything, as a list, is at /2026/all.',
-			href: '/2026/all',
-			link: 'All the numbers',
+			href: '/2026',
+			link: 'Open the deck',
 			color: '#34d399'
 		}
 	];
@@ -297,7 +220,7 @@
 	<title>2026 — swipe the year</title>
 	<meta
 		name="description"
-		content="Swipe through 2026: 46 public repos, 28 made by genproj, 31 agents, 2 machines and a camera on the West Side Highway."
+		content="Swipe through 2026: 46 public repos, 31 agents, one camera on the West Side Highway."
 	/>
 </svelte:head>
 
