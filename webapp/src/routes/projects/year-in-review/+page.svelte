@@ -51,6 +51,42 @@
 			color: '#38bdf8'
 		},
 		{
+			kicker: 'The shared state',
+			big: 'notes-mcp',
+			word: true,
+			line: `${totals.notes} notes in one Obsidian vault, behind nine MCP tools. Designs, plans, work orders and the ideas not yet built — written down so the next agent can pick them up.`,
+			links: [{ href: gh('notes-mcp'), label: 'See the code' }],
+			color: '#fbbf24'
+		},
+		{
+			kicker: 'How notes are filed',
+			big: 'inbox/',
+			word: true,
+			line: 'One tree — projects, infra, decisions, inbox — and a closed set of types. The path is derived from project + type, so nothing lands at vault root and work orders outlive a timed-out call.',
+			links: [{ href: gh('notes-mcp'), label: 'See the convention' }],
+			color: '#fbbf24'
+		},
+		{
+			kicker: 'Synced to every device',
+			big: 'LiveSync',
+			word: true,
+			line: 'The vault on ryzen replicates through CouchDB LiveSync to the Mac and the phone. The same notes the agents write, in your pocket.',
+			color: '#fbbf24'
+		},
+		{
+			kicker: 'In every project',
+			big: String(data.fleet.containerCount),
+			line: 'Container agents: every devcontainer brings up its own a2a-goose node, <repo>-dev, on the proxy. One per project, so a restart reclaims its seat instead of adding a second.',
+			links: [{ href: gh('a2a-goose'), label: 'How the fleet is wired' }],
+			color: '#38bdf8'
+		},
+		{
+			kicker: 'On every machine',
+			big: String(data.fleet.hosts.length),
+			line: 'Host geese on ryzen, tiny, the Synology NAS and the Mac Studio — one process per host, its working directories as namespaces, all behind the same proxy.',
+			color: '#38bdf8'
+		},
+		{
 			kicker: 'The enabler',
 			big: 'genproj',
 			word: true,
@@ -66,7 +102,10 @@
 			big: 'devopen',
 			word: true,
 			line: 'One HTTP call from an iPhone clones the repo, builds its devcontainer and opens VS Code. devreap closes the idle ones. 26 dev containers, one switchboard.',
-			links: [{ href: gh('devopen'), label: 'See the code' }],
+			links: [
+				{ href: gh('devopen'), label: 'devopen' },
+				{ href: gh('devreap'), label: 'devreap' }
+			],
 			color: '#fbbf24'
 		},
 		{
