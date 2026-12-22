@@ -13,61 +13,66 @@
 	const carsPerMin = traffic.find((s) => s.value.includes('/ min'))?.value ?? '47 / min';
 	const byHand = traffic.find((s) => s.label === 'Hand count')?.value ?? '58 / min';
 
-	const gh = (repo) => `https://github.com/nickbrett1/${repo}`;
+	// The pace changed in August: repos created before it vs from it onwards.
+	const beforeAug = data.monthly
+		.filter((m) => m.month < '2026-08')
+		.reduce((sum, m) => sum + m.created, 0);
+	const fromAug = totals.reposCreated - beforeAug;
 
-	// Written for someone who was not there: no inside numbers, and every big
-	// claim links to the repo or the post it came from.
+	const gh = (repo) => `https://github.com/nickbrett1/${repo}`;
+	const ext = (href) => !href.startsWith('/');
+
+	// The year as a story, not a catalogue: each card is a trend or a capability
+	// jump, and every claim links to the repo or post it came from.
 	//   green  · the year, and the crowd-pleasers
-	//   amber  · the factory
-	//   sky    · the agent fleet
-	//   rose   · the camera pipeline
-	//   violet · data, precision and the bill
+	//   amber  · the factory and how the fleet is run
+	//   sky    · the agent fleet and the two machines
+	//   rose   · the camera pipeline and the new languages
+	//   violet · the new sensors and unstructured data
 	const cards = [
 		{
 			kicker: 'A year in review',
 			big: String(data.year),
-			line: `${totals.reposCreated} public repos. ${totals.agents} agents. One camera pointed at the West Side Highway.`,
+			line: `${totals.reposCreated} public repos. ${totals.agents} agents. Two new machines. One camera pointed at the West Side Highway.`,
 			color: '#34d399'
 		},
 		{
 			kicker: 'Public repositories created',
 			big: String(totals.reposCreated),
-			line: `${totals.genprojGenerated} of them came out of a single generator.`,
-			href: '/2026/all',
-			link: 'All the numbers',
+			line: `${beforeAug} in the first seven months of the year. ${fromAug} in the last five, once the dev agents arrived.`,
+			links: [{ href: '/2026/all', label: 'All the numbers' }],
 			color: '#34d399'
-		},
-		{
-			kicker: 'The factory',
-			big: 'genproj',
-			word: true,
-			line: 'One capability catalog writes a whole repo: files, devcontainer, CI and secrets wiring.',
-			href: gh('genproj'),
-			link: 'See the code',
-			color: '#fbbf24'
 		},
 		{
 			kicker: 'The agent fleet',
 			big: String(totals.agents),
-			line: 'Four host geese, 26 container agents and one app agent — all on a single tailnet.',
+			line: 'Four host geese, 26 container agents — one per devcontainer — and one app agent. A working dev fleet, all behind one proxy and a tailnet.',
+			links: [{ href: gh('a2a-goose'), label: 'How the fleet is wired' }],
 			color: '#38bdf8'
 		},
 		{
-			kicker: 'The agents',
-			big: 'a2a-goose',
+			kicker: 'The enabler',
+			big: 'genproj',
 			word: true,
-			line: 'One process per host. The working directory is the namespace; skills come from goose recipes.',
-			href: gh('a2a-goose'),
-			link: 'See the code',
-			color: '#38bdf8'
+			line: 'A capability catalog that writes a whole repo: files, devcontainer, CI, Doppler secrets and a dev agent of its own. 28 of the 46 came from it.',
+			links: [
+				{ href: gh('genproj'), label: 'See the code' },
+				{ href: '/projects/genproj', label: 'Read the post' }
+			],
+			color: '#fbbf24'
 		},
 		{
-			kicker: 'Mission control',
-			big: 'roost',
+			kicker: 'Operating the fleet',
+			big: 'devopen',
 			word: true,
-			line: 'A dashboard for the fleet: one page to watch every agent. Each agent dials out over a single WebSocket, so the hub only routes. Commands still to come.',
-			href: gh('roost'),
-			link: 'See the code',
+			line: 'One HTTP call from an iPhone clones the repo, builds its devcontainer and opens VS Code. devreap closes the idle ones. 26 dev containers, one switchboard.',
+			links: [{ href: gh('devopen'), label: 'See the code' }],
+			color: '#fbbf24'
+		},
+		{
+			kicker: 'The machines',
+			big: String(totals.machines),
+			line: 'ryzen, a mini PC that runs the whole agent plane; tiny, a second one that exists to stream a single 4K camera.',
 			color: '#38bdf8'
 		},
 		{
@@ -75,69 +80,80 @@
 			big: 'brio-camera',
 			word: true,
 			line: 'ustreamer on a tiny PC. The \u201ckeeps restarting\u201d alarm was really hd\u21944k switching — restarts and switches are counted apart now.',
-			href: gh('brio-camera'),
-			link: 'See the code',
+			links: [{ href: gh('brio-camera'), label: 'See the code' }],
 			color: '#fb7185'
 		},
 		{
 			kicker: 'The recorder',
 			big: 'traffic-capture',
 			word: true,
-			line: '4K MJPEG off the windowsill: road-band crop, 5 fps, a camera-position guard and a 90-day prune.',
-			href: gh('traffic-capture'),
-			link: 'See the code',
+			line: '4K MJPEG off the windowsill: road-band crop, 5 fps, a guard against the camera slipping and a 90-day prune.',
+			links: [{ href: gh('traffic-capture'), label: 'See the code' }],
 			color: '#fb7185'
 		},
 		{
 			kicker: 'Cars counted per minute',
 			big: carsPerMin.replace(' / min', ''),
-			line: `By the detector, against ${byHand} by hand — ${accuracy} accuracy at ${fps} on a CPU.`,
-			href: gh('traffic-capture'),
-			link: 'How it was counted',
+			line: `Against ${byHand} by hand — ${accuracy} accuracy at ${fps}, on a CPU. A Mamba model then learns what normal looks like.`,
+			links: [{ href: gh('traffic-capture'), label: 'How it was counted' }],
 			color: '#fb7185'
 		},
 		{
-			kicker: 'The desk camera',
+			kicker: 'New languages',
+			big: 'Rust',
+			word: true,
+			line: 'Rust for the A2A node agent and a market-data replay engine; Swift for the toddler POS and the Mac camera helper. Before 2026 every repo was JavaScript or shell.',
+			links: [
+				{ href: gh('replay-feed'), label: 'replay-feed' },
+				{ href: gh('a2a-goose'), label: 'a2a-goose' }
+			],
+			color: '#fb7185'
+		},
+		{
+			kicker: 'New sensors',
 			big: 'desk-camera-mcp',
 			word: true,
-			line: 'Six tools on the Mac Studio, a 2,000-frame cap, and no bearer token — the tailnet is the control.',
-			href: gh('desk-camera-mcp'),
-			link: 'See the code',
-			color: '#fb7185'
+			line: 'A webcam clamped over the workbench, behind six MCP tools, so an agent can look at — and remember — the board it is wiring.',
+			links: [{ href: gh('desk-camera-mcp'), label: 'See the code' }],
+			color: '#a78bfa'
+		},
+		{
+			kicker: 'Unstructured data',
+			big: '1,691',
+			line: 'Ten years of Stratechery emails mirrored as raw MIME, then made searchable: full text, plus company and person facets over 47 tracked entities.',
+			links: [
+				{ href: gh('stratechery-archive'), label: 'stratechery-archive' },
+				{ href: gh('stratechery-search'), label: 'stratechery-search' }
+			],
+			color: '#a78bfa'
 		},
 		{
 			kicker: 'The library',
 			big: 'reader',
 			word: true,
-			line: 'Ingests video-game books into SQLite plus a LanceDB index. gallery is the search surface: hybrid vector and BM25.',
-			href: gh('reader'),
-			link: 'See the code',
+			line: 'Video-game books into SQLite and a LanceDB index; gallery is the search surface — hybrid vector and BM25.',
+			links: [
+				{ href: gh('reader'), label: 'reader' },
+				{ href: gh('gallery'), label: 'gallery' }
+			],
 			color: '#a78bfa'
 		},
 		{
 			kicker: 'The catalogue',
 			big: 'game-catalog',
 			word: true,
-			line: 'Email to facts: a PlayStation catalogue from PSN and receipts, enriched with IGDB.',
-			href: gh('game-catalog'),
-			link: 'See the code',
-			color: '#a78bfa'
-		},
-		{
-			kicker: 'Precision engineering',
-			big: 'replay-feed',
-			word: true,
-			line: 'Rust market-data replay paced to a clock, so a feed handler cannot tell replay from live.',
-			href: gh('replay-feed'),
-			link: 'See the code',
+			line: 'Email to facts: receipts and PSN mail become a PlayStation catalogue, enriched with IGDB.',
+			links: [{ href: gh('game-catalog'), label: 'See the code' }],
 			color: '#a78bfa'
 		},
 		{
 			kicker: 'The $44 surprise',
 			big: '$44',
-			line: 'An autonomous assistant ran up a bill in minutes. deepseek-balance exists so the next one is seen early.',
-			href: '/projects/agent-charges-surprise',
-			link: 'Read the post',
+			line: 'An autonomous assistant ran up a bill in minutes. Spend is watched now — deepseek-balance exists so the next one is seen early.',
+			links: [
+				{ href: '/projects/agent-charges-surprise', label: 'Read the post' },
+				{ href: gh('deepseek-balance'), label: 'deepseek-balance' }
+			],
 			color: '#a78bfa'
 		},
 		{
@@ -145,8 +161,7 @@
 			big: 'stripe-toddler',
 			word: true,
 			line: 'Swift iPad point-of-sale for a three-year-old: Stripe Terminal M2, barcode scanner, App Attest.',
-			href: '/projects/stripe-toddler',
-			link: 'Read the post',
+			links: [{ href: '/projects/stripe-toddler', label: 'Read the post' }],
 			color: '#34d399'
 		},
 		{
@@ -154,16 +169,17 @@
 			big: 'agent-swarm',
 			word: true,
 			line: 'Cloudflare Workers AI, Browser Rendering and the Agents SDK, driving autonomous e-commerce agents.',
-			href: '/projects/agent-swarm',
-			link: 'Read the post',
+			links: [{ href: '/projects/agent-swarm', label: 'Read the post' }],
 			color: '#34d399'
 		},
 		{
 			kicker: 'See you in 2027',
 			big: '2027',
 			line: 'The whole dashboard lives at /2026. Everything, as a list, is at /2026/all.',
-			href: '/2026',
-			link: 'Open the deck',
+			links: [
+				{ href: '/2026', label: 'Open the deck' },
+				{ href: '/2026/all', label: 'All the numbers' }
+			],
 			color: '#34d399'
 		}
 	];
@@ -220,7 +236,7 @@
 	<title>2026 — swipe the year</title>
 	<meta
 		name="description"
-		content="Swipe through 2026: 46 public repos, 31 agents, one camera on the West Side Highway."
+		content="Swipe through 2026: 46 public repos, a fleet of 31 dev agents, two new machines, one camera on the West Side Highway."
 	/>
 </svelte:head>
 
@@ -233,10 +249,17 @@
 				<p class="kicker rise" style="--d:0ms">{c.kicker}</p>
 				<p class="big rise" class:word={c.word} style="--d:60ms">{c.big}</p>
 				<p class="line rise" style="--d:180ms">{c.line}</p>
-				{#if c.href}
-					<a class="text-c rise" style="--d:280ms" href={c.href} target="_blank" rel="noreferrer"
-						>{c.link}</a
-					>
+				{#if c.links}
+					<p class="links rise" style="--d:280ms">
+						{#each c.links as l}
+							<a
+								class="text-c"
+								href={l.href}
+								target={ext(l.href) ? '_blank' : undefined}
+								rel={ext(l.href) ? 'noreferrer' : undefined}>{l.label}</a
+							>
+						{/each}
+					</p>
 				{/if}
 			</section>
 		{/each}
@@ -350,8 +373,14 @@
 		font-size: clamp(1.05rem, 2.2vw, 1.5rem);
 		color: #e4e4e7;
 	}
+	.links {
+		margin: 0.75rem 0 0;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.25rem 1.25rem;
+	}
 	.card a {
-		margin-top: 0.75rem;
 		font-weight: 600;
 		text-decoration: underline;
 	}
