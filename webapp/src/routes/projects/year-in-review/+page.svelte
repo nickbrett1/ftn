@@ -33,7 +33,7 @@
 		{
 			kicker: 'A year in review',
 			big: String(data.year),
-			line: `${totals.reposCreated} public repos. ${totals.agents} agents. Two new machines. And one camera on the windowsill, pointed at the West Side Highway — we will come to what it saw.`,
+			line: 'A year of building with coding agents: the fleet that set the pace, the machines it runs on, and everything that got built.',
 			color: '#34d399'
 		},
 		{
