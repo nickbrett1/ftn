@@ -22,31 +22,31 @@
 	const gh = (repo) => `https://github.com/nickbrett1/${repo}`;
 	const ext = (href) => !href.startsWith('/');
 
-	// The year as a story, not a catalogue: each card is a trend or a capability
-	// jump, and every claim links to the repo or post it came from.
-	//   green  · the year, and the crowd-pleasers
-	//   amber  · the factory and how the fleet is run
-	//   sky    · the agent fleet and the two machines
-	//   rose   · the camera pipeline and the new languages
-	//   violet · the new sensors and unstructured data
+	// The year as a story, not a catalogue: how the 10x happened, the environment
+	// that made it possible, and what that environment let me build.
+	//   green  · the year, the hardware turn, the close
+	//   sky    · the agent fleet and the deployment environment
+	//   amber  · the shared state, the factory, operating the fleet
+	//   rose   · the camera pipeline and Rust
+	//   violet · the sensors and the text pipelines
 	const cards = [
 		{
 			kicker: 'A year in review',
 			big: String(data.year),
-			line: `${totals.reposCreated} public repos. ${totals.agents} agents. Two new machines. One camera pointed at the West Side Highway.`,
+			line: `${totals.reposCreated} public repos. ${totals.agents} agents. Two new machines. And one camera on the windowsill, pointed at the West Side Highway — we will come to what it saw.`,
 			color: '#34d399'
 		},
 		{
-			kicker: 'Public repositories created',
+			kicker: 'The 10x year',
 			big: String(totals.reposCreated),
-			line: `${beforeAug} in the first seven months of the year. ${fromAug} in the last five, once the dev agents arrived.`,
+			line: `${beforeAug} public repos in the first seven months. ${fromAug} in the last five — ten times as many, in half the time. The rate of starting a project changed in August and has not gone back.`,
 			links: [{ href: '/2026/all', label: 'All the numbers' }],
 			color: '#34d399'
 		},
 		{
 			kicker: 'The agent fleet',
 			big: String(totals.agents),
-			line: 'Four host geese, 26 container agents — one per devcontainer — and one app agent. A working dev fleet, all behind one proxy and a tailnet.',
+			line: 'How the 10x was done: coding agents — goose, speaking A2A — one per devcontainer (not a swarm per project), four on the hosts, one app agent, all behind one proxy on the tailnet. A devcontainer brings up its own agent; a restart reclaims its seat instead of adding a second.',
 			links: [{ href: gh('a2a-goose'), label: 'How the fleet is wired' }],
 			color: '#38bdf8'
 		},
@@ -54,54 +54,15 @@
 			kicker: 'The shared state',
 			big: 'notes-mcp',
 			word: true,
-			line: `${totals.notes} notes in one Obsidian vault, behind nine MCP tools. Designs, plans, work orders and the ideas not yet built — written down so the next agent can pick them up.`,
+			line: `${totals.notes} notes in one Obsidian vault, nine MCP tools, one tree — projects, infra, decisions, inbox — with the path derived from project + type, so a work order outlives a timed-out call. LiveSync replicates it to the Mac and the phone: the notes the agents write are the notes I read.`,
 			links: [{ href: gh('notes-mcp'), label: 'See the code' }],
-			color: '#fbbf24'
-		},
-		{
-			kicker: 'How notes are filed',
-			big: 'inbox/',
-			word: true,
-			line: 'One tree — projects, infra, decisions, inbox — and a closed set of types. The path is derived from project + type, so nothing lands at vault root and work orders outlive a timed-out call.',
-			links: [{ href: gh('notes-mcp'), label: 'See the convention' }],
-			color: '#fbbf24'
-		},
-		{
-			kicker: 'Synced to every device',
-			big: 'LiveSync',
-			word: true,
-			line: 'CouchDB LiveSync replicates the vault to the Mac and the phone. The same notes the agents write, on every device Nick opens.',
-			color: '#fbbf24'
-		},
-		{
-			kicker: 'In every project',
-			big: String(data.fleet.containerCount),
-			line: 'Container agents: every devcontainer brings up its own a2a-goose node, <repo>-dev, on the proxy. One per project, so a restart reclaims its seat instead of adding a second.',
-			links: [{ href: gh('a2a-goose'), label: 'How the fleet is wired' }],
-			color: '#38bdf8'
-		},
-		{
-			kicker: 'On every machine',
-			big: String(data.fleet.hosts.length),
-			line: 'Host geese on ryzen, tiny, the Synology NAS and the Mac Studio — one process per host, its working directories as namespaces, all behind the same proxy.',
-			color: '#38bdf8'
-		},
-		{
-			kicker: 'The enabler',
-			big: 'genproj',
-			word: true,
-			line: 'A capability catalog that writes a whole repo: files, devcontainer, CI, Doppler secrets and a dev agent of its own. 28 of the 46 came from it.',
-			links: [
-				{ href: gh('genproj'), label: 'See the code' },
-				{ href: '/projects/genproj', label: 'Read the post' }
-			],
 			color: '#fbbf24'
 		},
 		{
 			kicker: 'Operating the fleet',
 			big: 'devopen',
 			word: true,
-			line: 'One HTTP call from an iPhone clones the repo, builds its devcontainer and opens VS Code. devreap closes the idle ones. 26 dev containers, one switchboard.',
+			line: 'One HTTP call from an iPhone clones the repo, builds its devcontainer and opens VS Code. devreap closes the idle ones. 26 dev containers behind one switchboard.',
 			links: [
 				{ href: gh('devopen'), label: 'devopen' },
 				{ href: gh('devreap'), label: 'devreap' }
@@ -109,16 +70,34 @@
 			color: '#fbbf24'
 		},
 		{
-			kicker: 'The machines',
+			kicker: 'The enabler',
+			big: 'genproj',
+			word: true,
+			line: 'The structure every agent starts from: a capability catalog that writes a whole repo — files, devcontainer, CI, Doppler secrets and a dev agent of its own. 28 of the 46 came out of it.',
+			links: [
+				{ href: gh('genproj'), label: 'See the code' },
+				{ href: '/projects/genproj', label: 'Read the post' }
+			],
+			color: '#fbbf24'
+		},
+		{
+			kicker: 'The deployment environment',
 			big: String(totals.machines),
-			line: 'ryzen, a mini PC that runs the whole agent plane; tiny, a second one that exists to stream a single 4K camera.',
+			line: 'A Ryzen 7 mini PC (October) and a ThinkCentre Tiny (December), folded into the Synology NAS and the Mac Studio that were already here: four hosts on one tailnet, one Docker Compose. Buildkite builds the images; Watchtower rolls them out.',
 			color: '#38bdf8'
+		},
+		{
+			kicker: 'Hardware projects',
+			big: 'hardware',
+			word: true,
+			line: 'That environment was the point: it made the things that leave the screen cheap to try — a 4K camera in the window, a webcam over the workbench, a card reader on an iPad.',
+			color: '#34d399'
 		},
 		{
 			kicker: 'The camera',
 			big: 'brio-camera',
 			word: true,
-			line: 'ustreamer on a tiny PC. The \u201ckeeps restarting\u201d alarm was really hd\u21944k switching — restarts and switches are counted apart now.',
+			line: 'A Logitech Brio on the windowsill, streamed at 4K by a whole mini PC doing nothing else. The "keeps restarting" alarm turned out to be hd↔4k switching, so restarts and switches are counted apart now.',
 			links: [{ href: gh('brio-camera'), label: 'See the code' }],
 			color: '#fb7185'
 		},
@@ -126,22 +105,38 @@
 			kicker: 'The recorder',
 			big: 'traffic-capture',
 			word: true,
-			line: '4K MJPEG off the windowsill: road-band crop, 5 fps, a guard against the camera slipping and a 90-day prune.',
+			line: 'The stream, kept: 4K MJPEG, road-band crop, 5 fps, a guard against the camera slipping and a 90-day prune. The windowsill has a memory now.',
 			links: [{ href: gh('traffic-capture'), label: 'See the code' }],
 			color: '#fb7185'
 		},
 		{
 			kicker: 'Cars counted per minute',
 			big: carsPerMin.replace(' / min', ''),
-			line: `Against ${byHand} by hand — ${accuracy} accuracy at ${fps}, on a CPU. A Mamba model then learns what normal looks like.`,
+			line: `Against ${byHand} by hand — ${accuracy} accuracy at ${fps}, on a CPU. Then a Mamba model learns what normal looks like, so the day the road changes, the pipeline knows.`,
 			links: [{ href: gh('traffic-capture'), label: 'How it was counted' }],
 			color: '#fb7185'
+		},
+		{
+			kicker: 'New sensors',
+			big: 'desk-camera-mcp',
+			word: true,
+			line: 'A webcam clamped over the workbench, behind six MCP tools, so an agent can look at — and remember — the board it is wiring. Agents wrote code all year; this gave them eyes on the bench.',
+			links: [{ href: gh('desk-camera-mcp'), label: 'See the code' }],
+			color: '#a78bfa'
+		},
+		{
+			kicker: 'The toddler POS',
+			big: 'stripe-toddler',
+			word: true,
+			line: 'Swift iPad point-of-sale for a three-year-old: Stripe Terminal M2, barcode scanner, App Attest. Hardware again — and a tour of Stripe.',
+			links: [{ href: '/projects/stripe-toddler', label: 'Read the post' }],
+			color: '#34d399'
 		},
 		{
 			kicker: 'New languages',
 			big: 'Rust',
 			word: true,
-			line: 'Rust for the A2A node agent and a market-data replay engine; Swift for the toddler POS and the Mac camera helper. Before 2026 every repo was JavaScript or shell.',
+			line: 'Rust for the A2A node agent and the market-data replay engine. It is the language for agent-driven code: the type checker and the memory model catch at compile time what a reviewer would otherwise have to. Before 2026 every repo was JavaScript or shell.',
 			links: [
 				{ href: gh('replay-feed'), label: 'replay-feed' },
 				{ href: gh('a2a-goose'), label: 'a2a-goose' }
@@ -149,17 +144,9 @@
 			color: '#fb7185'
 		},
 		{
-			kicker: 'New sensors',
-			big: 'desk-camera-mcp',
-			word: true,
-			line: 'A webcam clamped over the workbench, behind six MCP tools, so an agent can look at — and remember — the board it is wiring.',
-			links: [{ href: gh('desk-camera-mcp'), label: 'See the code' }],
-			color: '#a78bfa'
-		},
-		{
 			kicker: 'Unstructured data',
 			big: '1,691',
-			line: 'Ten years of Stratechery emails mirrored as raw MIME, then made searchable: full text, plus company and person facets over 47 tracked entities.',
+			line: 'Ten years of Stratechery emails mirrored as raw MIME, then made searchable: full text, plus company and person facets over 47 tracked entities. The first pipeline that starts from a pile of text instead of an API.',
 			links: [
 				{ href: gh('stratechery-archive'), label: 'stratechery-archive' },
 				{ href: gh('stratechery-search'), label: 'stratechery-search' }
@@ -167,28 +154,17 @@
 			color: '#a78bfa'
 		},
 		{
-			kicker: 'The library',
-			big: 'reader',
-			word: true,
-			line: 'Video-game books into SQLite and a LanceDB index; gallery is the search surface — hybrid vector and BM25.',
-			links: [
-				{ href: gh('reader'), label: 'reader' },
-				{ href: gh('gallery'), label: 'gallery' }
-			],
-			color: '#a78bfa'
-		},
-		{
 			kicker: 'The catalogue',
 			big: 'game-catalog',
 			word: true,
-			line: 'Email to facts: receipts and PSN mail become a PlayStation catalogue, enriched with IGDB.',
+			line: 'The same idea, pointed at receipts: PSN mail and retailer receipts become a PlayStation catalogue, enriched from IGDB, orchestrated with Dagster. Email to facts, in a container on the NAS.',
 			links: [{ href: gh('game-catalog'), label: 'See the code' }],
 			color: '#a78bfa'
 		},
 		{
 			kicker: 'The $44 surprise',
 			big: '$44',
-			line: 'An autonomous assistant ran up a bill in minutes. Spend is watched now — deepseek-balance exists so the next one is seen early.',
+			line: 'An autonomous assistant ran up a bill in minutes. Spend is measured now: deepseek-balance reads the balance as the source of truth, keeps a spike-aware history and answers agents over MCP — so the next one is seen early.',
 			links: [
 				{ href: '/projects/agent-charges-surprise', label: 'Read the post' },
 				{ href: gh('deepseek-balance'), label: 'deepseek-balance' }
@@ -196,25 +172,9 @@
 			color: '#a78bfa'
 		},
 		{
-			kicker: 'The crowd-pleaser',
-			big: 'stripe-toddler',
-			word: true,
-			line: 'Swift iPad point-of-sale for a three-year-old: Stripe Terminal M2, barcode scanner, App Attest.',
-			links: [{ href: '/projects/stripe-toddler', label: 'Read the post' }],
-			color: '#34d399'
-		},
-		{
-			kicker: 'The first swing',
-			big: 'agent-swarm',
-			word: true,
-			line: 'Cloudflare Workers AI, Browser Rendering and the Agents SDK, driving autonomous e-commerce agents.',
-			links: [{ href: '/projects/agent-swarm', label: 'Read the post' }],
-			color: '#34d399'
-		},
-		{
 			kicker: 'See you in 2027',
 			big: '2027',
-			line: 'The whole dashboard lives at /2026. Everything, as a list, is at /2026/all.',
+			line: `${carsPerMin.replace(' / min', '')} cars a minute, counted from a windowsill. The point of 2026 was to make next year's projects cheap to try — so in 2027, keep building. Everything, as a list, is at /2026/all.`,
 			links: [
 				{ href: '/2026', label: 'Open the deck' },
 				{ href: '/2026/all', label: 'All the numbers' }
