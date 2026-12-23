@@ -106,6 +106,20 @@
 				</p>
 			</div>
 		</Card>
+		<Card onclick={() => (globalThis.location.href = '/projects/agent-dev-architecture')}>
+			<div class="flex flex-col grow">
+				<div class="flex flex-row">
+					<span class="text-xl font-bold leading-none pt-2 grow"
+						>Agent Development Architecture</span
+					>
+					<RobotSolid class="size-10" aria-label="Agent Development Architecture Project" />
+				</div>
+				<p class="grow pt-5">
+					An interactive map of my agentic development environment: the frontends I use, MCPHub,
+					LiteLLM, dev containers and the machines behind them.
+				</p>
+			</div>
+		</Card>
 		<Card onclick={() => (globalThis.location.href = '/projects/dbt-duckdb')}>
 			<div class="flex flex-col grow">
 				<div class="flex flex-row">
