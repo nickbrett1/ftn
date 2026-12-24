@@ -8,7 +8,7 @@
 	<title>Agent Development Architecture</title>
 	<meta
 		name="description"
-		content="How I leverage agents in my development environment: an interactive diagram of the frontend, coordination layer and servers behind my agentic workflow."
+		content="How I leverage agents in my development environment: an interactive diagram of the human ↔ agent interface, the agent fabric (tools, models, agents, memory & protocol), control loops and substrate behind my agentic workflow."
 	/>
 </svelte:head>
 
@@ -20,17 +20,24 @@
 		<div class="max-w-4xl mx-auto mb-10 text-center text-gray-300 space-y-5">
 			<p class="text-lg">
 				This is the environment I use every day to design, build and run software with agents. It is
-				the machinery behind the articles on this site: the things I touch to drive the agents, the
-				coordination layer that discovers and connects them, and the servers that actually run them.
+				the machinery behind the articles on this site: how I express intent, the fabric that turns
+				intent into action, and the loops that create and keep the whole thing alive.
 			</p>
 			<p>
-				I think of it in three layers. The <strong class="text-emerald-400">frontend</strong> is
-				where I talk to the system, whether from OpenWebUI, my phone or a foot pedal at my desk. The
-				<strong class="text-emerald-400">coordination layer</strong>
-				turns my tools into MCP groups, uses embeddings-based tool search to pick the right one for a
-				request, routes every model call through one proxy and keeps a live directory of agents. The
-				<strong class="text-emerald-400">backend</strong> is the small fleet of machines that keep it
-				all running.
+				I think of it as one stack. At the top is the
+				<strong class="text-emerald-400">human ↔ agent interface</strong> — where I express intent,
+				whether from OpenWebUI, my phone or a foot pedal at my desk. Beneath it is the
+				<strong class="text-emerald-400">agent fabric</strong>, split into four planes: Tools (what
+				an agent can do), Models (what answers), Agents (who does the work) and Memory &amp;
+				protocol (what agents know and how work is handed over).
+			</p>
+			<p>
+				Around the fabric sit the
+				<strong class="text-emerald-400">control loops</strong> — the spec-first lifecycle, cost
+				&amp; observability, and run &amp; recover — which are arguably the most architectural part:
+				they create new projects and agents and feed back into the fabric. Everything rests on a
+				<strong class="text-emerald-400">substrate</strong>: Tailscale for the network, and a small
+				fleet of Docker hosts that is deliberately interchangeable.
 			</p>
 			<p class="text-sm text-gray-400 italic">
 				Click any component below to see what it does and how it fits. Purple stars mark boxes that

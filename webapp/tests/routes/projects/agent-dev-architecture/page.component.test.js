@@ -21,9 +21,12 @@ describe('Agent Dev Architecture Page', () => {
 		expect(screen.getByText('Agent Development Architecture')).toBeInTheDocument();
 	});
 
-	it('explains the three layers', () => {
+	it('explains the superstructure', () => {
 		render(Page);
-		expect(screen.getByText(/I think of it in three layers/i)).toBeInTheDocument();
+		expect(screen.getByText(/I think of it as one stack/i)).toBeInTheDocument();
+		expect(
+			screen.getByText(/they create new projects and agents and feed back into the fabric/i)
+		).toBeInTheDocument();
 	});
 
 	it('links to related articles', () => {

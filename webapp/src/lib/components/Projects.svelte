@@ -115,8 +115,8 @@
 					<RobotSolid class="size-10" aria-label="Agent Development Architecture Project" />
 				</div>
 				<p class="grow pt-5">
-					An interactive map of my agentic development environment: the frontends I use, MCPHub,
-					LiteLLM, dev containers and the machines behind them.
+					An interactive map of my agentic development environment: the human ↔ agent interface, the
+					agent fabric (tools, models, agents, memory), control loops and the substrate beneath.
 				</p>
 			</div>
 		</Card>
