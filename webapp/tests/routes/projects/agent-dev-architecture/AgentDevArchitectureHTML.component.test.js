@@ -51,6 +51,21 @@ describe('AgentDevArchitectureHTML', () => {
 		expect(litellmButton).toHaveAttribute('aria-pressed', 'false');
 	});
 
+	it('explains embeddings-based tool search', async () => {
+		render(AgentDevArchitectureHTML);
+
+		const toolSearchButton = within(layer('Coordination / middleware'))
+			.getByText('Tool search (embeddings)')
+			.closest('button');
+		await fireEvent.click(toolSearchButton);
+
+		expect(screen.getByText(/search_tools\(query, count\) and call_tool/i)).toBeInTheDocument();
+		expect(screen.getByText(/Cohere Embed v5 \(pro\) via LiteLLM/i)).toBeInTheDocument();
+		expect(
+			screen.getByText(/search_tools \/ call_tool · cohere\/embed-v5\.0/i)
+		).toBeInTheDocument();
+	});
+
 	it('renders project links with badges and descriptions', async () => {
 		render(AgentDevArchitectureHTML);
 

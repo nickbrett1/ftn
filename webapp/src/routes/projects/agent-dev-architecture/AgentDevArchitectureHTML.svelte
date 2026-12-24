@@ -5,7 +5,7 @@
 	let selectedItem = $state.raw(null);
 
 	const data = {
-		flow: ['You', 'OpenWebUI', 'MCPHub', 'LiteLLM', 'Dev-container agent'],
+		flow: ['You', 'OpenWebUI', 'Tool search', 'MCPHub', 'LiteLLM', 'Dev-container agent'],
 		layers: [
 			{
 				id: 'frontend',
@@ -17,11 +17,13 @@
 						id: 'openwebui',
 						category: 'Frontend',
 						title: 'OpenWebUI',
-						tagline: 'Main driver',
-						summary: 'Chat UI whose “models” are really MCP tool groups.',
+						tagline: 'Main driver · semantic tool search',
+						summary:
+							'Chat UI whose “models” are MCP tool groups, with embeddings-based tool search.',
 						description:
-							"My daily driver. The 'models' in the dropdown are really different collections of MCP tools for different tasks: a 'media' model for querying my movie and game library, a 'data' group for downloading and analysing datasets, and so on. Every group also carries a tool to list and call the available agents, so any conversation can escalate into a deeper agent workflow. SearXNG gives the models structured web search and open-terminal gives them a code sandbox.",
-						examples: 'OpenWebUI · SearXNG · open-terminal',
+							"My daily driver. The 'models' in the dropdown are different collections of MCP tools for different tasks: a 'media' model for querying my movie and game library, a 'data' group for downloading and analysing datasets, and so on. There is also an 'all' preset that can reach every group's tools (~400 in total), so not knowing which domain a task belongs to is no longer a dead end. Native tool search finds the right tool: large tool specs are deferred into an <available_tools> manifest and retrieved with search_tools + call_tool, ranked by embeddings (Cohere Embed v5 via LiteLLM) rather than exact-keyword BM25. Every group also carries the a2a tools to list and call agents, so any conversation can escalate into a deeper agent workflow. SearXNG gives the models structured web search and open-terminal gives them a code sandbox.",
+						examples:
+							'OpenWebUI · tool search (embeddings) · Cohere Embed v5 · SearXNG · open-terminal',
 						icon: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
 						links: [
 							{
@@ -76,10 +78,10 @@
 						category: 'Middleware',
 						title: 'MCPHub',
 						tagline: 'Tool gateway',
-						summary: 'Exposes MCP tools and groups them into categories.',
+						summary: 'Exposes MCP tools, groups them by domain, and offers an `all` union.',
 						description:
-							"MCPhub exposes all of my MCP tools over the tailnet and groups them into categories: the same categories that appear as selectable 'models' in OpenWebUI (dev, data, media, ops, design, llm-cost and more). Clients are simply handed a group URL, so adding a tool or changing what a group contains is a configuration change rather than a client rebuild.",
-						examples: '15 groups · streamable HTTP · access control',
+							"MCPhub exposes all of my MCP tools over the tailnet and groups them into categories: the same categories that appear as selectable 'models' in OpenWebUI (core, dev, data, media, ops, design, llm-cost and more). Clients are simply handed a group URL, so adding a tool or changing what a group contains is a configuration change rather than a client rebuild. An `all` group is the union of every domain group with the existing allowlists (doppler and vikunja excluded): 30 servers and ~400 tools behind one endpoint. The a2a server is collapsed to just list_agents and ask_agent in every group, removing ~31 redundant per-agent tool specs from each.",
+						examples: 'groups + all (~400 tools) · a2a collapsed to 2 · streamable HTTP',
 						icon: 'M12 2v6 M12 16v6 M4.9 4.9l4.2 4.2 M14.9 14.9l4.2 4.2 M2 12h6 M16 12h6 M4.9 19.1l4.2-4.2 M14.9 9.1l4.2-4.2 M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
 						links: []
 					},
@@ -88,10 +90,10 @@
 						category: 'Middleware',
 						title: 'LiteLLM',
 						tagline: 'LLM gateway & agent registry',
-						summary: 'Routes every LLM call and registers every agent.',
+						summary: 'Routes every LLM and embedding call, and registers every agent.',
 						description:
-							'All of my LLM calls go through LiteLLM so I can track usage, attribute cost and switch models easily. I lean on DeepSeek models for their cost-to-performance. LiteLLM is also the agent registry: a dev container agent registers its card URL with the proxy, and that registry is what the a2a MCP discovers and calls.',
-						examples: 'DeepSeek · model routing · /v1/agents',
+							'All of my LLM calls go through LiteLLM so I can track usage, attribute cost and switch models easily. I lean on DeepSeek models for their cost-to-performance. It also serves the Cohere Embed v5 embeddings that OpenWebUI uses to rank MCP tools in tool search (2048-dim, ~120 ms per query). LiteLLM is also the agent registry: a dev container agent registers its card URL with the proxy, and that registry is what the a2a MCP discovers and calls.',
+						examples: 'DeepSeek · model routing · Cohere Embed v5 · /v1/agents',
 						icon: 'M6 3v6a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3v6 M4 3h4 M16 21h4 M3 12h3 M18 12h3',
 						links: [
 							{
@@ -101,6 +103,19 @@
 								description: 'The proxy that routes model calls and keeps the agent registry.'
 							}
 						]
+					},
+					{
+						id: 'tool-search',
+						category: 'Middleware',
+						title: 'Tool search (embeddings)',
+						tagline: 'Finding the right MCP tool',
+						summary: 'Defers large tool specs and retrieves the right one by embedding similarity.',
+						description:
+							'OpenWebUI native tool search, switched on and ranked with embeddings. Tools whose spec is over the defer threshold (400 chars) are moved out of the provider tools array into an available-tools manifest; the model gets two always-eager meta-tools, search_tools(query, count) and call_tool(calls), and search_tools returns the full argument schema. Ranking uses Cohere Embed v5 (pro) via LiteLLM instead of BM25, so paraphrased requests find the right tool: “how much memory is the box using” resolves to dozzle container stats, “search the web for a url” to fetch, and “screenshot” to the camera tool. A small always-loaded core (notes, fetch, a2a) stays eager. Warm-up embeds ~297 tool specs in a few seconds; vector search is ~120 ms per query, cached in-process.',
+						examples:
+							'deferred manifest · search_tools / call_tool · cohere/embed-v5.0 · always_loaded core',
+						icon: 'M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16z M21 21l-4.35-4.35 M11 7v8 M7 11h8',
+						links: []
 					},
 					{
 						id: 'devopen',
@@ -121,7 +136,7 @@
 						tagline: 'Agent directory',
 						summary: 'list_agents / ask_agent for the whole fleet, exposed through MCPHub.',
 						description:
-							'An MCP server exposing list_agents and ask_agent, registered in MCPHub so every front-end group can discover the fleet. It proxies LiteLLM’s registry. The same agents are also synced into OpenWebUI as “models”, so I can start a conversation with any registered agent from the dropdown. Around 30 agents are live: one per dev container plus the long-lived goose agents on my machines.',
+							'An MCP server exposing just two tools, list_agents and ask_agent, registered in MCPHub so every front-end group can discover the fleet. The 31 per-agent wrappers were collapsed into the generic ask_agent in every group, saving ~30 redundant tool specs per group. It proxies LiteLLM’s registry. The same agents are also synced into OpenWebUI as “models”, so I can start a conversation with any registered agent from the dropdown. Around 30 agents are live: one per dev container plus the long-lived goose agents on my machines.',
 						examples: 'list_agents · ask_agent · ~30 agents',
 						icon: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M23 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75',
 						links: []

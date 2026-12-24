@@ -27,8 +27,8 @@
 				I think of it in three layers. The <strong class="text-emerald-400">frontend</strong> is
 				where I talk to the system, whether from OpenWebUI, my phone or a foot pedal at my desk. The
 				<strong class="text-emerald-400">coordination layer</strong>
-				turns my tools into MCP groups, routes every model call through one proxy and keeps a live directory
-				of agents. The
+				turns my tools into MCP groups, uses embeddings-based tool search to pick the right one for a
+				request, routes every model call through one proxy and keeps a live directory of agents. The
 				<strong class="text-emerald-400">backend</strong> is the small fleet of machines that keep it
 				all running.
 			</p>
