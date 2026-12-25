@@ -268,5 +268,10 @@ generates `.circleci/config.yml` for *generated* projects, and is unaffected.
   `main` builds).
 * **Lighthouse (S8)** has not been exercised end-to-end — it needs a landing-page
   change on `main`. Watch `CHROME_PATH` against the pinned image.
-* **Pin maintenance:** if `webapp`'s `playwright` moves past chromium-1243, update
-  the image digest **and** `CHROME_PATH`.
+* **Pin maintenance:** the image digest and `CHROME_PATH` move with `webapp`'s
+  Playwright version. Currently `playwright` 1.66.1 → image
+  `mcr.microsoft.com/playwright:v1.66.1-jammy@sha256:5998689d…` and
+  `CHROME_PATH=/ms-playwright/chromium-1260/chrome-linux64/chrome`. If `playwright`
+  is moved again, bump the image digest **and** `CHROME_PATH` together — and do it
+  in the same commit as the bump that needs it, or `main` breaks (it would need
+  the old chromium revision the new image no longer ships).
