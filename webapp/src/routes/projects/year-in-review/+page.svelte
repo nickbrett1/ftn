@@ -55,7 +55,7 @@
 		{
 			kicker: 'The agent fleet',
 			big: String(totals.agents),
-			line: 'How the 10x was done: goose agents speaking A2A — one per devcontainer (not a swarm per project), four on the hosts, one app agent, all behind one proxy on the tailnet. A devcontainer brings up its own agent; a restart reclaims its seat instead of adding a second.',
+			line: `${totals.agents} goose agents speaking A2A, behind one proxy on the tailnet: one per devcontainer (not a swarm per project), four on the hosts, one app agent. A devcontainer brings up its own agent; a restart reclaims its seat instead of adding a second. This is how the 10x was done.`,
 			links: [
 				{ href: gh('a2a-goose'), label: 'How the fleet is wired' },
 				{ href: '/projects/agent-dev-architecture', label: 'See the architecture' }
