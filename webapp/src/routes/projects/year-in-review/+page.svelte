@@ -128,9 +128,10 @@
 			color: '#34d399'
 		},
 		{
-			kicker: 'New languages',
-			big: '2',
-			line: 'Two Rust repos this year: the A2A node agent and the market-data replay engine. It is the language for agent-driven code: the type checker and the memory model catch at compile time what a reviewer would otherwise have to. Before 2026 every repo was JavaScript or shell.',
+			kicker: 'A new language',
+			big: '27k',
+			word: true,
+			line: 'Rust, the one new language this year — roughly 27,000 lines across the A2A node agent (a2a-goose) and the market-data replay engine (replay-feed). It is the language for agent-driven code: the type checker and the memory model catch at compile time what a reviewer would otherwise have to. Before 2026 every repo was JavaScript or shell.',
 			links: [
 				{ href: gh('replay-feed'), label: 'replay-feed' },
 				{ href: gh('a2a-goose'), label: 'a2a-goose' }
