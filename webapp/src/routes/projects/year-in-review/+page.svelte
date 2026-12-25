@@ -64,25 +64,22 @@
 		},
 		{
 			kicker: 'The tool & model fabric',
-			big: 'MCPHub',
-			word: true,
-			line: 'One gateway for ~400 MCP tools, one for every model call: MCPHub groups tools by domain, LiteLLM routes DeepSeek chat and Cohere embeddings and holds the agent registry. OpenWebUI’s tool search embeds the deferred specs, so a model asks for the right tool instead of carrying every schema.',
+			big: '400',
+			line: 'MCPHub groups ~400 MCP tools from 30 servers into domain groups — core, dev, data, media, ops, design, llm-cost and an all union — behind one endpoint. LiteLLM routes every model call: DeepSeek chat, Cohere embeddings, the agent registry. OpenWebUI’s tool search embeds the deferred specs, so a model asks for the right tool instead of carrying every schema.',
 			links: [{ href: '/projects/agent-dev-architecture', label: 'See the architecture' }],
 			color: '#38bdf8'
 		},
 		{
 			kicker: 'The shared state',
-			big: 'notes-mcp',
-			word: true,
-			line: `The memory and protocol plane: ${totals.notes} notes in one Obsidian vault, nine MCP tools, one tree — projects, infra, decisions, inbox — with the path derived from project + type, so a work order outlives a timed-out call. LiveSync replicates it to the Mac and the phone: the notes the agents write are the notes I read.`,
+			big: String(totals.notes),
+			line: 'notes-mcp is the memory and protocol plane: one Obsidian vault, nine MCP tools, one tree — projects, infra, decisions, inbox — with the path derived from project + type, so a work order outlives a timed-out call. LiveSync replicates it to the Mac and the phone: the notes the agents write are the notes I read.',
 			links: [{ href: gh('notes-mcp'), label: 'See the code' }],
 			color: '#fbbf24'
 		},
 		{
 			kicker: 'Operating the fleet',
-			big: 'devopen',
-			word: true,
-			line: 'One HTTP call from an iPhone clones the repo, builds its devcontainer and opens VS Code — its goose agent boots and registers with LiteLLM automatically. devreap closes the idle ones. 26 dev containers behind one switchboard.',
+			big: '26',
+			line: 'devopen: one HTTP call from an iPhone clones the repo, builds its devcontainer and opens VS Code — its goose agent boots and registers with LiteLLM automatically. devreap closes the idle ones. 26 dev containers behind one switchboard.',
 			links: [
 				{ href: gh('devopen'), label: 'devopen' },
 				{ href: gh('devreap'), label: 'devreap' }
@@ -91,9 +88,8 @@
 		},
 		{
 			kicker: 'The enabler',
-			big: 'genproj',
-			word: true,
-			line: 'The structure every agent starts from: a capability catalog that writes a whole repo — files, devcontainer, CI, Doppler secrets and a dev agent of its own — then goose recipes drive it through design, plan and execute. 28 of the 46 came out of it.',
+			big: String(totals.genprojGenerated),
+			line: 'genproj is the structure every agent starts from: a capability catalog that writes a whole repo — files, devcontainer, CI, Doppler secrets and a dev agent of its own — then goose recipes drive it through design, plan and execute. 28 of the 46 came out of it.',
 			links: [
 				{ href: gh('genproj'), label: 'See the code' },
 				{ href: '/projects/genproj', label: 'Read the post' }
