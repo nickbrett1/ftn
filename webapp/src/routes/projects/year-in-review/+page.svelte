@@ -38,8 +38,9 @@
 		},
 		{
 			kicker: 'The 10x year',
-			big: String(totals.reposCreated),
-			line: `${beforeAug} public repos in the first seven months. ${fromAug} in the last five — ten times as many, in half the time. The rate of starting a project changed in August and has not gone back.`,
+			big: '10x',
+			word: true,
+			line: `From ${beforeAug} public repos started in the first seven months to ${fromAug} in the last five — ten times as many, in half the time, ${totals.reposCreated} in all. The number is not the point; the step change in August is, and it has not gone back.`,
 			links: [{ href: '/2026/all', label: 'All the numbers' }],
 			color: '#34d399'
 		},
