@@ -46,7 +46,7 @@
 		},
 		{
 			kicker: 'The deploy tooling',
-			big: '1 / 70 min',
+			big: 'every 70 min',
 			word: true,
 			line: 'A main-branch Buildkite build every 70 minutes since 11 September, when the first pipeline went live — 2,157 in 105 days, about 20 a day, out of 3,356 builds across 43 pipelines. The commits came faster too: 7,600 on public repos, ~30 a day since September vs ~10 a day in January–May. Every merge deploys itself — the gain is how much ships without tending servers.',
 			links: [{ href: '/projects/agent-dev-architecture', label: 'See the architecture' }],
