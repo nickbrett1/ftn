@@ -122,8 +122,8 @@
 		},
 		{
 			kicker: 'The toddler POS',
-			big: '3',
-			line: 'stripe-toddler: a Swift iPad point-of-sale for a three-year-old — Stripe Terminal M2, barcode scanner, App Attest. Hardware again — and a tour of Stripe.',
+			big: '6',
+			line: 'stripe-toddler: six steps from scan to fireworks, for a demanding three-year-old customer — a Swift iPad app with a Tera Mini barcode scanner and Stripe Reader M2, talking to a Rust worker via App Attest. Hardware again — and a tour of Stripe.',
 			links: [{ href: '/projects/stripe-toddler', label: 'Read the post' }],
 			color: '#34d399'
 		},
