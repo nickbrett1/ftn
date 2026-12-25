@@ -33,7 +33,7 @@
 		{
 			kicker: 'A year in review',
 			big: String(data.year),
-			line: 'A year of building with coding agents: the fleet that set the pace, the machines it runs on, and everything that got built.',
+			line: 'How the year worked: a step change in what got built, a wider spread of projects than ever, and the agent-driven tooling that made it all possible.',
 			color: '#34d399'
 		},
 		{
