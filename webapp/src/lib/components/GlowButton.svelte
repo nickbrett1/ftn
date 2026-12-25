@@ -6,9 +6,9 @@
 	const bubble = createBubbler();
 </script>
 
-<button onclick={bubble('click')} class="glowing-btn text-green-300"
-	><span class="glowing-txt">HEL<span class="faulty-letter">L</span>O</span></button
->
+<button onclick={bubble('click')} class="glowing-btn text-green-300">
+	<span class="glowing-txt">HEL<span class="faulty-letter">L</span>O</span>
+</button>
 
 <style>
 	/* Same as text-green-300 */

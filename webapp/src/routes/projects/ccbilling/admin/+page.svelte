@@ -94,9 +94,9 @@
 	<div class="max-w-4xl mx-auto">
 		<div class="flex items-center justify-between mb-8">
 			<h1 class="text-3xl font-bold">Admin Tools</h1>
-			<Button href="/projects/ccbilling" variant="secondary" size="lg"
-				>Back to Billing Cycles</Button
-			>
+			<Button href="/projects/ccbilling" variant="secondary" size="lg">
+				Back to Billing Cycles
+			</Button>
 		</div>
 
 		<!-- Database Normalization Section -->

@@ -276,9 +276,9 @@
 			<h1 class="text-4xl font-bold">{budget?.name || 'Loading...'}</h1>
 		</div>
 		<div>
-			<Button href="/projects/ccbilling/budgets" variant="secondary" size="lg"
-				>Back to Budgets</Button
-			>
+			<Button href="/projects/ccbilling/budgets" variant="secondary" size="lg">
+				Back to Budgets
+			</Button>
 		</div>
 	</div>
 
@@ -287,9 +287,9 @@
 		<h2 class="text-xl font-semibold text-white mb-4">Budget Information</h2>
 		<div class="space-y-4">
 			<div>
-				<label for="budget-name-edit" class="block text-sm font-medium text-gray-300 mb-2"
-					>Budget Name</label
-				>
+				<label for="budget-name-edit" class="block text-sm font-medium text-gray-300 mb-2">
+					Budget Name
+				</label>
 				<input
 					id="budget-name-edit"
 					value={editName}

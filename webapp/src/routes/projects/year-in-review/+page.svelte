@@ -261,8 +261,10 @@
 								class="text-c"
 								href={l.href}
 								target={ext(l.href) ? '_blank' : undefined}
-								rel={ext(l.href) ? 'noreferrer' : undefined}>{l.label}</a
+								rel={ext(l.href) ? 'noreferrer' : undefined}
 							>
+								{l.label}
+							</a>
 						{/each}
 					</p>
 				{/if}

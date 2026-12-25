@@ -326,8 +326,9 @@
 						<label
 							for="workerHost"
 							class="block text-xs font-semibold uppercase tracking-wider text-slate-400"
-							>Worker WebSocket Host</label
 						>
+							Worker WebSocket Host
+						</label>
 						<input
 							type="text"
 							id="workerHost"
@@ -338,9 +339,9 @@
 
 					<!-- Persona Selection -->
 					<div class="space-y-3">
-						<span class="block text-xs font-semibold uppercase tracking-wider text-slate-400"
-							>Buyer Persona</span
-						>
+						<span class="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+							Buyer Persona
+						</span>
 						<div class="flex flex-col gap-2">
 							{#each personas as p}
 								<button
@@ -357,9 +358,9 @@
 						</div>
 						<!-- Custom Input -->
 						<div class="space-y-1.5">
-							<span class="text-[10px] text-slate-500 uppercase tracking-wider"
-								>Or enter custom persona</span
-							>
+							<span class="text-[10px] text-slate-500 uppercase tracking-wider">
+								Or enter custom persona
+							</span>
 							<input
 								type="text"
 								bind:value={persona}
@@ -372,9 +373,9 @@
 					<!-- Status and Trigger -->
 					<div class="pt-4 border-t border-slate-800/60 space-y-4">
 						<div class="flex items-center justify-between">
-							<span class="text-xs text-slate-400 uppercase tracking-wider font-semibold"
-								>Agent Status</span
-							>
+							<span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">
+								Agent Status
+							</span>
 							<span
 								class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border uppercase tracking-wider transition-all duration-200 {getStatusClass(
 									status
@@ -479,10 +480,9 @@
 							<div class="bg-slate-950/50 border border-slate-800/60 rounded-xl p-4 space-y-3">
 								<div class="flex justify-between items-center text-xs">
 									<span class="text-slate-400">Concurrent Sessions</span>
-									<span class="text-slate-200 font-mono"
-										>{limits.browser.activeSessionsCount} / {limits.browser
-											.maxConcurrentSessions}</span
-									>
+									<span class="text-slate-200 font-mono">
+										{limits.browser.activeSessionsCount} / {limits.browser.maxConcurrentSessions}
+									</span>
 								</div>
 								<div
 									class="flex justify-between items-center text-xs border-t border-slate-800/60 pt-3"
@@ -490,35 +490,36 @@
 									<span
 										class="text-slate-400 cursor-help border-b border-dotted border-slate-500"
 										data-tippy-content="Number of new browser sessions that can be started within the current minute."
-										>Remaining Browser Starts / Min</span
 									>
-									<span class="text-slate-200 font-mono"
-										>{limits.browser.allowedBrowserAcquisitions}</span
-									>
+										Remaining Browser Starts / Min
+									</span>
+									<span class="text-slate-200 font-mono">
+										{limits.browser.allowedBrowserAcquisitions}
+									</span>
 								</div>
 								{#if limits.browser.timeUntilNextAllowedBrowserAcquisition > 0 || limits.browser.timeUntilNextAcquisition > 0}
 									<div
 										class="flex justify-between items-center text-xs border-t border-slate-800/60 pt-3"
 									>
 										<span class="text-slate-400">Time Until Next Acq.</span>
-										<span class="text-slate-200 font-mono"
-											>{formatSeconds(
+										<span class="text-slate-200 font-mono">
+											{formatSeconds(
 												limits.browser.timeUntilNextAllowedBrowserAcquisition ||
 													limits.browser.timeUntilNextAcquisition
-											)}</span
-										>
+											)}
+										</span>
 									</div>
 								{/if}
 								<div
 									class="flex justify-between items-center text-xs border-t border-slate-800/60 pt-3"
 								>
 									<span class="text-slate-400">Browser Time Used</span>
-									<span class="text-slate-200 font-mono"
-										>{formatSeconds(limits.browser.usedBrowserTimeSeconds)} / {limits.browser
+									<span class="text-slate-200 font-mono">
+										{formatSeconds(limits.browser.usedBrowserTimeSeconds)} / {limits.browser
 											.browserTimeSecondsLimit
 											? formatSeconds(limits.browser.browserTimeSecondsLimit)
-											: 'N/A'}</span
-									>
+											: 'N/A'}
+									</span>
 								</div>
 								{#if limits.browser.browserTimeSecondsIncluded !== undefined && limits.browser.browserTimeSecondsIncluded !== null}
 									<div class="flex flex-col border-t border-slate-800/60 pt-3 gap-1.5">
@@ -526,16 +527,17 @@
 											<span
 												class="text-slate-400 cursor-help border-b border-dotted border-slate-500"
 												data-tippy-content="Amount of browser execution time included in the current billing cycle at no charge."
-												>Included Time (No Charge)</span
 											>
-											<span class="text-slate-200 font-mono"
-												>{formatSeconds(
+												Included Time (No Charge)
+											</span>
+											<span class="text-slate-200 font-mono">
+												{formatSeconds(
 													Math.min(
 														limits.browser.usedBrowserTimeSeconds,
 														limits.browser.browserTimeSecondsIncluded
 													)
-												)} / {formatSeconds(limits.browser.browserTimeSecondsIncluded)}</span
-											>
+												)} / {formatSeconds(limits.browser.browserTimeSecondsIncluded)}
+											</span>
 										</div>
 										<div
 											class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden border border-slate-800/40"
@@ -560,14 +562,15 @@
 											<span
 												class="text-amber-400 cursor-help border-b border-dotted border-amber-500/50 font-medium"
 												data-tippy-content="Browser usage time exceeding the free included tier, subject to additional charges."
-												>Billable Time Used</span
 											>
-											<span class="text-amber-400 font-mono font-medium"
-												>+{formatSeconds(
+												Billable Time Used
+											</span>
+											<span class="text-amber-400 font-mono font-medium">
+												+{formatSeconds(
 													limits.browser.usedBrowserTimeSeconds -
 														limits.browser.browserTimeSecondsIncluded
-												)}</span
-											>
+												)}
+											</span>
 										</div>
 									{/if}
 								{/if}
@@ -576,11 +579,11 @@
 										class="flex justify-between items-center text-xs border-t border-slate-800/60 pt-3"
 									>
 										<span class="text-slate-400">Time Until Reset</span>
-										<span class="text-rose-400 font-mono"
-											>{limits.browser.timeUntilBrowserTimeReset > 0
+										<span class="text-rose-400 font-mono">
+											{limits.browser.timeUntilBrowserTimeReset > 0
 												? formatSeconds(limits.browser.timeUntilBrowserTimeReset)
-												: 'Unknown'}</span
-										>
+												: 'Unknown'}
+										</span>
 									</div>
 								{/if}
 								{#if limits.primary_llm?.model}
@@ -588,9 +591,9 @@
 										class="flex justify-between items-center text-xs border-t border-slate-800/60 pt-3"
 									>
 										<span class="text-slate-400">Primary AI Model</span>
-										<span class="text-indigo-300 font-mono text-[10px] truncate ml-2"
-											>{limits.primary_llm.model}</span
-										>
+										<span class="text-indigo-300 font-mono text-[10px] truncate ml-2">
+											{limits.primary_llm.model}
+										</span>
 									</div>
 								{/if}
 								{#if limits.secondary_llm?.model}
@@ -598,9 +601,9 @@
 										class="flex justify-between items-center text-xs border-t border-slate-800/60 pt-3"
 									>
 										<span class="text-slate-400">Secondary AI Model</span>
-										<span class="text-indigo-300 font-mono text-[10px] truncate ml-2"
-											>{limits.secondary_llm.model}</span
-										>
+										<span class="text-indigo-300 font-mono text-[10px] truncate ml-2">
+											{limits.secondary_llm.model}
+										</span>
 									</div>
 								{/if}
 							</div>
@@ -719,9 +722,9 @@
 									d="M12 6v6m0 0v6m0-6h6m-6 0H6"
 								/>
 							</svg>
-							<span
-								>Terminal is currently idle.<br />Select a persona and engage the swarm to start.</span
-							>
+							<span>
+								Terminal is currently idle.<br />Select a persona and engage the swarm to start.
+							</span>
 						</div>
 					{/if}
 

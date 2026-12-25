@@ -88,9 +88,9 @@
 														{#if allocation !== '__unallocated__' && budgetNameToIcon.get(allocation)}
 															<span aria-hidden="true">{budgetNameToIcon.get(allocation)}</span>
 														{/if}
-														<span
-															>{allocation === '__unallocated__' ? 'Unallocated' : allocation}</span
-														>
+														<span>
+															{allocation === '__unallocated__' ? 'Unallocated' : allocation}
+														</span>
 													</span>
 													<span class="text-white tabular-nums">{formatCurrency(total)}</span>
 												</div>
@@ -98,9 +98,9 @@
 											{#if getTotalsForCycle(cycle.id).length > 0}
 												<div class="flex justify-between gap-4 pt-2 mt-2 border-t border-gray-600">
 													<span class="text-gray-200 font-medium">Total</span>
-													<span class="text-white font-semibold tabular-nums"
-														>{formatCurrency(getCycleTotalAmount(cycle.id))}</span
-													>
+													<span class="text-white font-semibold tabular-nums">
+														{formatCurrency(getCycleTotalAmount(cycle.id))}
+													</span>
 												</div>
 											{/if}
 										</div>
@@ -124,15 +124,15 @@
 		{/if}
 
 		<div class="flex flex-wrap gap-4">
-			<Button href="/projects/ccbilling/new" variant="success" size="lg"
-				>Create New Billing Cycle</Button
-			>
-			<Button href="/projects/ccbilling/cards" variant="secondary" size="lg"
-				>Manage Credit Cards</Button
-			>
-			<Button href="/projects/ccbilling/budgets" variant="secondary" size="lg"
-				>Manage Budgets</Button
-			>
+			<Button href="/projects/ccbilling/new" variant="success" size="lg">
+				Create New Billing Cycle
+			</Button>
+			<Button href="/projects/ccbilling/cards" variant="secondary" size="lg">
+				Manage Credit Cards
+			</Button>
+			<Button href="/projects/ccbilling/budgets" variant="secondary" size="lg">
+				Manage Budgets
+			</Button>
 			<Button href="/projects/ccbilling/admin" variant="secondary" size="lg">Admin Tools</Button>
 		</div>
 	</div>

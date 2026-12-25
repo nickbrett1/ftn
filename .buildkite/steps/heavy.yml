@@ -2,11 +2,11 @@
 # trivial (the port of CircleCI's `build_test_deploy` workflow).
 
 # Pinned by DIGEST (S1 / §3.1). The floating `:jammy` tag is stale (Node 20.16,
-# Playwright 1.47) and CANNOT build this vite 7 app; the `v1.63.0-jammy` tag is
-# what Phase 0 verified (Node 24.20.0, npm 11.19.0, chromium-1243, arm64).
-# `webapp`'s playwright resolves to 1.63.0, matching the baked browser, so no
+# Playwright 1.47) and CANNOT build this vite 7 app; the `v1.66.1-jammy` tag is
+# what this branch verified (Node 24.20.0, npm 11.19.0, chromium-1260).
+# `webapp`'s playwright resolves to 1.66.1, matching the baked browser, so no
 # browser download is needed.
-#   mcr.microsoft.com/playwright:v1.63.0-jammy@sha256:167d0506cfbe3c294fb214b2d11737326eeee028aa611fa1ba538e5057675847
+#   mcr.microsoft.com/playwright:v1.66.1-jammy@sha256:5998689d6e9096a1dcf8340e960a35fe4369b933bc0746d0e1ec83348e084673
 
 # NOTE on `environment:` lists — they are NAME-ONLY, deliberately:
 #   * the value resolves from the JOB env at container start (`docker run --env NAME`);
@@ -47,7 +47,7 @@ steps:
     # The two agents (spawn=2) are therefore free to run builds concurrently.
     plugins:
       - docker#v5.13.0:
-          image: "mcr.microsoft.com/playwright:v1.63.0-jammy@sha256:167d0506cfbe3c294fb214b2d11737326eeee028aa611fa1ba538e5057675847"
+          image: "mcr.microsoft.com/playwright:v1.66.1-jammy@sha256:5998689d6e9096a1dcf8340e960a35fe4369b933bc0746d0e1ec83348e084673"
           workdir: /workdir
           environment:
             - DOPPLER_TOKEN
@@ -94,7 +94,7 @@ steps:
     # for no reason. Deploy now depends on BOTH build and code_test.
     plugins:
       - docker#v5.13.0:
-          image: "mcr.microsoft.com/playwright:v1.63.0-jammy@sha256:167d0506cfbe3c294fb214b2d11737326eeee028aa611fa1ba538e5057675847"
+          image: "mcr.microsoft.com/playwright:v1.66.1-jammy@sha256:5998689d6e9096a1dcf8340e960a35fe4369b933bc0746d0e1ec83348e084673"
           workdir: /workdir
           environment:
             - DOPPLER_TOKEN

@@ -254,9 +254,9 @@
 				<span class="2xl:mb-0 flex-shrink-0 2xl:rotate-180">
 					{@render icon(data.governance.icon, '')}
 				</span>
-				<span class="font-bold text-emerald-100 uppercase tracking-widest text-sm 2xl:rotate-180"
-					>Data Governance</span
-				>
+				<span class="font-bold text-emerald-100 uppercase tracking-widest text-sm 2xl:rotate-180">
+					Data Governance
+				</span>
 			</button>
 		</div>
 
@@ -448,8 +448,9 @@
 									{#each data.store.dwh.engine.items as engItem}
 										<span
 											class="px-2 py-1 bg-zinc-800 text-xs rounded text-zinc-300 border border-zinc-700"
-											>{engItem}</span
 										>
+											{engItem}
+										</span>
 									{/each}
 								</div>
 							</button>
@@ -553,13 +554,15 @@
 									{#if link.type === 'project'}
 										<span
 											class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold uppercase border border-emerald-500/30"
-											>My Project</span
 										>
+											My Project
+										</span>
 									{:else}
 										<span
 											class="px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300 text-[10px] font-bold uppercase border border-blue-500/30"
-											>Reference</span
 										>
+											Reference
+										</span>
 									{/if}
 									<a
 										href={link.url}

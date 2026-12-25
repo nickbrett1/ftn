@@ -23,9 +23,9 @@
 			<h1 class="text-4xl md:text-5xl font-bold tracking-tight">2026, as a list.</h1>
 			<p class="text-zinc-400 max-w-2xl">
 				Everything in the year-in-review deck, as plain text. No animation, no JavaScript.
-				<a class="text-amber-100 underline decoration-amber-100/30" href="/2026"
-					>Back to the deck →</a
-				>
+				<a class="text-amber-100 underline decoration-amber-100/30" href="/2026">
+					Back to the deck →
+				</a>
 			</p>
 		</header>
 
@@ -65,8 +65,10 @@
 							class="font-mono text-sm text-amber-100 hover:underline shrink-0 sm:w-56"
 							href={r.url}
 							target="_blank"
-							rel="noreferrer">{r.name}</a
+							rel="noreferrer"
 						>
+							{r.name}
+						</a>
 						<span class="text-xs text-zinc-500 font-mono shrink-0 sm:w-20">{r.createdAt}</span>
 						<span class="text-sm text-zinc-400 flex-1">{r.description}</span>
 						{#if r.post}
@@ -100,8 +102,10 @@
 						</dl>
 						<p class="mt-3 text-xs text-zinc-400 flex flex-wrap gap-1.5">
 							{#each m.runs as r}<span
-									class="font-mono border border-zinc-700 rounded-full px-2 py-0.5">{r}</span
-								>{/each}
+									class="font-mono border border-zinc-700 rounded-full px-2 py-0.5"
+								>
+									{r}
+								</span>{/each}
 						</p>
 					</div>
 				{/each}
@@ -118,9 +122,9 @@
 							<a class="hover:underline" href={h.href} target="_blank" rel="noreferrer">{h.name}</a>
 						</h3>
 						<p class="text-sm text-zinc-400">{h.blurb}</p>
-						{#if h.post}<a class="text-xs text-amber-100 hover:underline" href={h.post}
-								>{h.postTitle} →</a
-							>{/if}
+						{#if h.post}<a class="text-xs text-amber-100 hover:underline" href={h.post}>
+								{h.postTitle} →
+							</a>{/if}
 					</li>
 				{/each}
 			</ul>
@@ -144,8 +148,10 @@
 					class="text-amber-100 hover:underline"
 					href={data.traffic.href}
 					target="_blank"
-					rel="noreferrer">{data.traffic.repo} →</a
+					rel="noreferrer"
 				>
+					{data.traffic.repo} →
+				</a>
 			</p>
 		</section>
 
@@ -169,8 +175,10 @@
 						<span class="font-mono text-zinc-500 w-24 shrink-0">{t.date}</span>
 						<span>{t.title}</span>
 						{#if t.kind === 'host'}<span
-								class="text-[10px] uppercase tracking-wide text-emerald-400">host</span
-							>{/if}
+								class="text-[10px] uppercase tracking-wide text-emerald-400"
+							>
+								host
+							</span>{/if}
 					</li>
 				{/each}
 			</ol>

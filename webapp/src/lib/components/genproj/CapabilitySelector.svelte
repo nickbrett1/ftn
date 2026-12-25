@@ -705,9 +705,9 @@
 													handleProjectConfigurationChange(field, next);
 												}}
 											/>
-											<span class="ml-1.5 text-gray-300 text-xs"
-												>{optionLabel(property, option)}</span
-											>
+											<span class="ml-1.5 text-gray-300 text-xs">
+												{optionLabel(property, option)}
+											</span>
 											{#if hasOptionLabel(property, option)}
 												<span class="ml-1.5 text-gray-500 text-[10px] font-mono">{option}</span>
 											{/if}
@@ -749,9 +749,9 @@
 					class="text-2xl font-bold text-white mb-6 flex items-center border-b border-gray-700 pb-2"
 				>
 					<span class="mr-2">{getCategoryLabel(categoryId)}</span>
-					<span class="text-sm font-normal text-gray-500 ml-auto"
-						>{capabilityGroups[categoryId].length} options</span
-					>
+					<span class="text-sm font-normal text-gray-500 ml-auto">
+						{capabilityGroups[categoryId].length} options
+					</span>
 				</h2>
 
 				<div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
@@ -940,13 +940,13 @@
 																		handleConfigurationChange(capability.id, field, newArray);
 																	}}
 																/>
-																<span class="ml-1.5 text-gray-300 text-xs"
-																	>{optionLabel(property, option)}</span
-																>
+																<span class="ml-1.5 text-gray-300 text-xs">
+																	{optionLabel(property, option)}
+																</span>
 																{#if hasOptionLabel(property, option)}
-																	<span class="ml-1.5 text-gray-500 text-[10px] font-mono"
-																		>{option}</span
-																	>
+																	<span class="ml-1.5 text-gray-500 text-[10px] font-mono">
+																		{option}
+																	</span>
 																{/if}
 															</label>
 														{/each}
@@ -987,9 +987,9 @@
 																		e.target.checked
 																	)}
 															/>
-															<span class="ml-2 text-sm text-gray-300"
-																>Enable {formatLabel(field)}</span
-															>
+															<span class="ml-2 text-sm text-gray-300">
+																Enable {formatLabel(field)}
+															</span>
 														</div>
 														{#if configuration[capability.id]?.[field]?.enabled ?? property.properties.enabled.default}
 															<input
