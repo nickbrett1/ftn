@@ -149,12 +149,13 @@
 			color: '#a78bfa'
 		},
 		{
-			kicker: 'The $44 surprise',
-			big: '$44',
-			line: 'An autonomous assistant ran up a bill in minutes. The cost loop is measured now: Phoenix traces, deepseek-balance reconciles spend against the balance, flags context bloat from too many tool specs and answers agents over MCP — so the next one is seen early.',
+			kicker: 'The cost loop',
+			big: '<$1 / day',
+			word: true,
+			line: 'What all of this costs: generally under a dollar a day. deepseek-balance reconciles spend against the DeepSeek account balance every five minutes — a daily heartbeat, spike detection and Phoenix-backed diagnosis, over MCP. Three habits keep it there: context kept tight (tool specs deferred to embeddings search, notes kept external), off-peak hours leaned on, and a model chosen for cost-to-value. When an autonomous assistant once ran up $44 in minutes, it was this loop that caught it.',
 			links: [
-				{ href: '/projects/agent-charges-surprise', label: 'Read the post' },
-				{ href: gh('deepseek-balance'), label: 'deepseek-balance' }
+				{ href: gh('deepseek-balance'), label: 'deepseek-balance' },
+				{ href: '/projects/agent-charges-surprise', label: 'The $44 post' }
 			],
 			color: '#a78bfa'
 		},
