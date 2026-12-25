@@ -9,7 +9,6 @@
 	const totals = data.totals;
 	const traffic = data.traffic.steps;
 	const accuracy = traffic.find((s) => s.value.includes('%'))?.value ?? '81%';
-	const fps = traffic.find((s) => s.value.includes('fps'))?.value ?? '13.8 fps';
 	const carsPerMin = traffic.find((s) => s.value.includes('/ min'))?.value ?? '47 / min';
 	const byHand = traffic.find((s) => s.label === 'Hand count')?.value ?? '58 / min';
 
@@ -40,7 +39,7 @@
 			kicker: 'The 10x year',
 			big: '10x',
 			word: true,
-			line: `From ${beforeAug} public repos started in the first seven months to ${fromAug} in the last five — ten times as many, in half the time, ${totals.reposCreated} in all. The step change came in August and has not gone back.`,
+			line: `From ${beforeAug} repos started in the first seven months to ${fromAug} in the last five — ten times as many, in half the time, ${totals.reposCreated} in all. The change came in August and it held.`,
 			links: [{ href: '/2026/all', label: 'All the numbers' }],
 			color: '#34d399'
 		},
@@ -48,14 +47,14 @@
 			kicker: 'The deploy tooling',
 			big: 'every 70 min',
 			word: true,
-			line: 'A main-branch Buildkite build every 70 minutes, around the clock, since 11 September when the first pipeline went live — 2,157 in 105 days, about 20 a day, night and day, out of 3,356 builds across 43 pipelines. The commits came faster too: 7,600 on public repos, ~30 a day since September vs ~10 a day in January–May. Every merge deploys itself — the gain is how much ships without tending servers.',
+			line: 'A main-branch build has run every 70 minutes, around the clock, since the first Buildkite pipeline went live on 11 September: 2,157 deploys in 105 days, out of 3,356 builds across 43 pipelines. Commits sped up too, from about 10 a day in January–May to about 30 since September. Every merge ships itself.',
 			links: [{ href: '/projects/agent-dev-architecture', label: 'See the architecture' }],
 			color: '#38bdf8'
 		},
 		{
 			kicker: 'The agent fleet',
 			big: String(totals.agents),
-			line: `${totals.agents} goose agents speaking A2A, behind one proxy on the tailnet: one per devcontainer (not a swarm per project), four on the hosts, one app agent. A devcontainer brings up its own agent; a restart reclaims its seat instead of adding a second. This is how the 10x was done.`,
+			line: `One goose agent per devcontainer, plus four on the hosts and one app agent — ${totals.agents} in total, all reachable through one proxy. A container starts its own agent, and a restart reuses it instead of adding another. This is how the 10x was done.`,
 			links: [
 				{ href: gh('a2a-goose'), label: 'How the fleet is wired' },
 				{ href: '/projects/agent-dev-architecture', label: 'See the architecture' }
@@ -65,21 +64,21 @@
 		{
 			kicker: 'The tool & model fabric',
 			big: '400',
-			line: 'MCPHub groups ~400 MCP tools from 30 servers into domain groups — core, dev, data, media, ops, design, llm-cost and an all union — behind one endpoint. LiteLLM routes every model call: DeepSeek chat, Cohere embeddings, the agent registry. OpenWebUI’s tool search embeds the deferred specs, so a model asks for the right tool instead of carrying every schema.',
+			line: 'MCPHub puts 400 tools from 30 servers behind one endpoint, grouped so a chat only sees the tools it needs. LiteLLM routes every model call and keeps the list of agents. OpenWebUI searches tool descriptions by meaning, so the model asks for a tool instead of receiving all 400 up front.',
 			links: [{ href: '/projects/agent-dev-architecture', label: 'See the architecture' }],
 			color: '#38bdf8'
 		},
 		{
 			kicker: 'The shared state',
 			big: String(totals.notes),
-			line: `${totals.notes} notes in one Obsidian vault, behind notes-mcp's nine tools: one tree — projects, infra, decisions, inbox — with the path derived from project + type, so a work order outlives a timed-out call. LiveSync replicates it to the Mac and the phone: the notes the agents write are the notes I read. The memory and protocol plane of the whole setup.`,
+			line: `${totals.notes} notes in one Obsidian vault that agents read and write through nine tools. A note's path comes from its project and type, so work survives a timeout, and LiveSync copies it to the Mac and the phone. It is the memory the whole setup shares.`,
 			links: [{ href: gh('notes-mcp'), label: 'See the code' }],
 			color: '#fbbf24'
 		},
 		{
 			kicker: 'Operating the fleet',
 			big: '26',
-			line: 'devopen: one HTTP call from an iPhone clones the repo, builds its devcontainer and opens VS Code — its goose agent boots and registers with LiteLLM automatically. devreap closes the idle ones. 26 dev containers behind one switchboard.',
+			line: 'One call from an iPhone clones a repo, builds its devcontainer and opens VS Code, with the agent registering itself automatically. devreap shuts the idle ones down. 26 dev containers, one switchboard.',
 			links: [
 				{ href: gh('devopen'), label: 'devopen' },
 				{ href: gh('devreap'), label: 'devreap' }
@@ -89,7 +88,7 @@
 		{
 			kicker: 'The enabler',
 			big: '37',
-			line: `genproj's catalog exposes 37 capabilities across 12 categories — devcontainers for Node, Python, Java, Rust and shell; frameworks from SvelteKit to Dagster and Pydantic AI; Buildkite or CircleCI; Cloudflare, GCP or container deploys; secrets, linting, monitoring, MicroPython, Xcode. Pick a few and it writes the whole repo — files, devcontainer, CI, Doppler secrets and a dev agent of its own — then goose recipes drive it through design, plan and execute. ${totals.genprojGenerated} of the ${totals.reposCreated} came out of it.`,
+			line: `genproj offers 37 building blocks across 12 categories — devcontainers, frameworks, CI, hosting, secrets, linting and more. Pick the ones you want and it writes the repo, including CI, secrets and a dev agent; goose recipes then take it through design, plan and execution. ${totals.genprojGenerated} of the ${totals.reposCreated} repos came from it.`,
 			links: [
 				{ href: gh('genproj'), label: 'See the code' },
 				{ href: '/projects/genproj', label: 'Read the post' }
@@ -99,14 +98,14 @@
 		{
 			kicker: 'Hardware projects',
 			big: '3',
-			line: 'The spread went beyond code: the same setup made three things that leave the screen cheap to try — a 4K camera in the window, a webcam over the workbench, a card reader on an iPad.',
+			line: 'The same setup made three projects with hardware cheap to try: a 4K camera in the window, a webcam over the workbench and a card reader on an iPad.',
 			color: '#34d399'
 		},
 		{
 			kicker: 'Capturing traffic',
 			big: '4K',
 			word: true,
-			line: `brio-camera and traffic-capture: a Logitech Brio on the windowsill, streamed at 4K, cropped to the road band at 5 fps and kept on a rolling 90 days — with a guard against the camera slipping. The point is a continuous, clean history of traffic movement to train a model on — one that learns what normal looks like on this road and predicts what comes next. It already counts ${carsPerMin.replace(' / min', '')} cars a minute against ${byHand.replace(' / min', '')} by hand — ${accuracy} accuracy at ${fps}, on a CPU — and next a Mamba model learns the deviation from normal. The "keeps restarting" alarm turned out to be hd↔4k switching, so restarts and switches are counted apart now.`,
+			line: `Two projects watch the road outside the window. The camera streams 4K at 5 frames a second, keeps a rolling 90 days and guards against slipping; the counter gets ${carsPerMin.replace(' / min', '')} cars a minute at ${accuracy} accuracy, against ${byHand.replace(' / min', '')} counted by hand. The aim is a model that learns what normal looks like and predicts what comes next.`,
 			links: [
 				{ href: gh('brio-camera'), label: 'brio-camera' },
 				{ href: gh('traffic-capture'), label: 'traffic-capture' }
@@ -116,14 +115,14 @@
 		{
 			kicker: 'New sensors',
 			big: '6',
-			line: 'desk-camera-mcp: a webcam clamped over the workbench, behind six MCP tools, so an agent can look at — and remember — the board it is wiring. Agents wrote code all year; this gave them eyes on the bench.',
+			line: 'desk-camera-mcp puts a webcam over the workbench behind six tools, so an agent can look at the board it is wiring and remember what it saw.',
 			links: [{ href: gh('desk-camera-mcp'), label: 'See the code' }],
 			color: '#a78bfa'
 		},
 		{
 			kicker: 'The toddler POS',
 			big: '6',
-			line: 'stripe-toddler: six steps from scan to fireworks, for a demanding three-year-old customer — a Swift iPad app with a Tera Mini barcode scanner and Stripe Reader M2, talking to a Rust worker via App Attest. Hardware again — and a tour of Stripe.',
+			line: 'stripe-toddler: a six-step point-of-sale for a three-year-old, with a Swift iPad app, barcode scanner and Stripe card reader, backed by a Rust worker. Hardware again — and a tour of Stripe.',
 			links: [{ href: '/projects/stripe-toddler', label: 'Read the post' }],
 			color: '#34d399'
 		},
@@ -131,7 +130,7 @@
 			kicker: 'A new language',
 			big: '27k',
 			word: true,
-			line: 'Rust, the one new language this year — roughly 27,000 lines across the A2A node agent (a2a-goose) and the market-data replay engine (replay-feed). It is the language for agent-driven code: the type checker and the memory model catch at compile time what a reviewer would otherwise have to. Before 2026 every repo was JavaScript or shell.',
+			line: 'Rust was the one new language this year, about 27,000 lines across the A2A node agent and the replay engine. The compiler catches mistakes a reviewer would otherwise have to find, which is why it suits agent-written code. Before 2026, every repo was JavaScript or shell.',
 			links: [
 				{ href: gh('replay-feed'), label: 'replay-feed' },
 				{ href: gh('a2a-goose'), label: 'a2a-goose' }
@@ -141,7 +140,7 @@
 		{
 			kicker: 'Unstructured data',
 			big: '1,691',
-			line: '1,691 Stratechery emails spanning ten years, mirrored as raw MIME and made searchable: full text, plus company and person facets over 47 tracked entities. The first pipeline that starts from a pile of text instead of an API.',
+			line: '1,691 Stratechery emails from ten years, kept as raw MIME and made searchable by full text, company and person. It was the first pipeline that started from a pile of text rather than an API.',
 			links: [
 				{ href: gh('stratechery-archive'), label: 'stratechery-archive' },
 				{ href: gh('stratechery-search'), label: 'stratechery-search' }
@@ -152,7 +151,7 @@
 			kicker: 'The cost loop',
 			big: '<$1 / day',
 			word: true,
-			line: 'What all of this costs: generally under a dollar a day. deepseek-balance reconciles spend against the DeepSeek account balance every five minutes — a daily heartbeat, spike detection and Phoenix-backed diagnosis, over MCP. Three habits keep it there: context kept tight (tool specs deferred to embeddings search, notes kept external), off-peak hours leaned on, and a model chosen for cost-to-value. When an autonomous assistant once ran up $44 in minutes, it was this loop that caught it.',
+			line: 'Most days this costs less than a dollar. deepseek-balance checks the DeepSeek balance every five minutes and flags unusual spend, with Phoenix tracing to explain it. Three habits keep the bill down: tight context, off-peak hours, and DeepSeek’s price-to-quality. It caught a $44 runaway assistant once.',
 			links: [
 				{ href: gh('deepseek-balance'), label: 'deepseek-balance' },
 				{ href: '/projects/agent-charges-surprise', label: 'The $44 post' }
