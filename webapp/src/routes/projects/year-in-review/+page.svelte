@@ -141,7 +141,7 @@
 		{
 			kicker: 'Unstructured data',
 			big: '1,691',
-			line: 'Ten years of Stratechery emails mirrored as raw MIME, then made searchable: full text, plus company and person facets over 47 tracked entities. The first pipeline that starts from a pile of text instead of an API.',
+			line: '1,691 Stratechery emails spanning ten years, mirrored as raw MIME and made searchable: full text, plus company and person facets over 47 tracked entities. The first pipeline that starts from a pile of text instead of an API.',
 			links: [
 				{ href: gh('stratechery-archive'), label: 'stratechery-archive' },
 				{ href: gh('stratechery-search'), label: 'stratechery-search' }
