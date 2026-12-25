@@ -30,7 +30,7 @@ steps:
           download:
             - "webapp/.svelte-kit/**"
       - docker#v5.13.0:
-          image: "mcr.microsoft.com/playwright:v1.63.0-jammy@sha256:167d0506cfbe3c294fb214b2d11737326eeee028aa611fa1ba538e5057675847"
+          image: "mcr.microsoft.com/playwright:v1.66.1-jammy@sha256:5998689d6e9096a1dcf8340e960a35fe4369b933bc0746d0e1ec83348e084673"
           workdir: /workdir
           environment:
             - DOPPLER_TOKEN
@@ -54,7 +54,7 @@ steps:
       # Stable and nothing browser-shaped on PATH (CircleCI's orb installed
       # Chrome). Point Lighthouse at the Playwright-baked Chromium instead of
       # porting `install-chrome`. `.lighthouserc.cjs` already passes --no-sandbox.
-      CHROME_PATH: /ms-playwright/chromium-1243/chrome-linux64/chrome
+      CHROME_PATH: /ms-playwright/chromium-1260/chrome-linux64/chrome
       SENTRY_ORG: nick-brett
       SENTRY_PROJECT: bem-backend
       SENTRY_ENVIRONMENT: staging
