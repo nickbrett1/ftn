@@ -28,10 +28,11 @@ steps:
     plugins:
       - artifacts#v1.9.4:
           download:
-            # Wrangler only uploads the worker + assets in `.svelte-kit/cloudflare`
-            # (see wrangler.template.jsonc); `.svelte-kit/output` is the raw
-            # SvelteKit output and is only needed by the Lighthouse preview step.
-            - "webapp/.svelte-kit/cloudflare/**"
+            # Must be the whole `.svelte-kit` tree: `_worker.js` imports
+            # `../output/server/index.js` and `../cloudflare-tmp/manifest.js`, so
+            # downloading only `.svelte-kit/cloudflare/**` breaks the wrangler
+            # bundle (build #576).
+            - "webapp/.svelte-kit/**"
             - "webapp/static/pdf.worker.min.mjs"
       - docker#v5.13.0:
           image: "mcr.microsoft.com/playwright:v1.63.0-jammy@sha256:167d0506cfbe3c294fb214b2d11737326eeee028aa611fa1ba538e5057675847"

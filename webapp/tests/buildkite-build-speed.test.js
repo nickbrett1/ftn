@@ -44,10 +44,12 @@ describe('build speed', () => {
 		}
 	});
 
-	it('downloads only the cloudflare build output for deploy', () => {
+	it('downloads the whole .svelte-kit tree for deploy', () => {
+		// `_worker.js` imports ../output/server/index.js and
+		// ../cloudflare-tmp/manifest.js, so trimming the download breaks wrangler
+		// (build #576).
 		for (const yml of [productionYml, previewYml]) {
-			expect(yml).toContain('webapp/.svelte-kit/cloudflare/**');
-			expect(yml).not.toContain('"webapp/.svelte-kit/**"');
+			expect(yml).toContain('"webapp/.svelte-kit/**"');
 		}
 	});
 
