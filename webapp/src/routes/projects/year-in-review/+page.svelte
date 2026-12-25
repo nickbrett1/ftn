@@ -162,7 +162,7 @@
 		{
 			kicker: 'See you in 2027',
 			big: '2027',
-			line: `${carsPerMin.replace(' / min', '')} cars a minute, counted from a windowsill. The point of 2026 was to make next year's projects cheap to try — so in 2027, keep building. Everything, as a list, is at /2026/all.`,
+			line: 'The point of 2026 was to make next year’s projects cheap to try — cheaper to start, cheaper to run, cheaper to keep running. So in 2027, keep building. Everything, as a list, is at /2026/all.',
 			links: [
 				{ href: '/2026', label: 'Open the deck' },
 				{ href: '/2026/all', label: 'All the numbers' }
