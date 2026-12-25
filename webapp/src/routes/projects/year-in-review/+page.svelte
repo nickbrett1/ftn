@@ -44,6 +44,14 @@
 			color: '#34d399'
 		},
 		{
+			kicker: 'The deployment environment',
+			big: '1 / 70 min',
+			word: true,
+			line: 'A main-branch Buildkite build every 70 minutes since 11 September, when the first pipeline went live — 2,157 in 105 days, about 20 a day, out of 3,356 builds across 43 pipelines. The commits came faster too: 7,600 on public repos, ~30 a day since September vs ~10 a day in January–May. One Ryzen 7 mini PC runs the gateway; everything is a container on the tailnet, with Watchtower rolling images out.',
+			links: [{ href: '/projects/agent-dev-architecture', label: 'See the architecture' }],
+			color: '#38bdf8'
+		},
+		{
 			kicker: 'The agent fleet',
 			big: String(totals.agents),
 			line: 'How the 10x was done: goose agents speaking A2A — one per devcontainer (not a swarm per project), four on the hosts, one app agent, all behind one proxy on the tailnet. A devcontainer brings up its own agent; a restart reclaims its seat instead of adding a second.',
@@ -90,13 +98,6 @@
 				{ href: '/projects/genproj', label: 'Read the post' }
 			],
 			color: '#fbbf24'
-		},
-		{
-			kicker: 'The deployment environment',
-			big: '2,157',
-			line: 'Buildkite builds on main since 11 September, when the first pipeline went live — about 20 a day, or one every 70 minutes. That is 3,356 builds in total across 43 pipelines, from 7,600 commits on public repos. One Ryzen 7 mini PC runs the gateway; everything is a container on the tailnet, with Watchtower rolling images out.',
-			links: [{ href: '/projects/agent-dev-architecture', label: 'See the architecture' }],
-			color: '#38bdf8'
 		},
 		{
 			kicker: 'Hardware projects',
