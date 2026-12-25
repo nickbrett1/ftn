@@ -40,7 +40,7 @@
 			kicker: 'The 10x year',
 			big: '10x',
 			word: true,
-			line: `From ${beforeAug} public repos started in the first seven months to ${fromAug} in the last five — ten times as many, in half the time, ${totals.reposCreated} in all. The number is not the point; the step change in August is, and it has not gone back.`,
+			line: `From ${beforeAug} public repos started in the first seven months to ${fromAug} in the last five — ten times as many, in half the time, ${totals.reposCreated} in all. The step change came in August and has not gone back.`,
 			links: [{ href: '/2026/all', label: 'All the numbers' }],
 			color: '#34d399'
 		},
