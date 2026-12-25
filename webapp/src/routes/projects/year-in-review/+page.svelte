@@ -72,7 +72,7 @@
 		{
 			kicker: 'The shared state',
 			big: String(totals.notes),
-			line: 'notes-mcp is the memory and protocol plane: one Obsidian vault, nine MCP tools, one tree — projects, infra, decisions, inbox — with the path derived from project + type, so a work order outlives a timed-out call. LiveSync replicates it to the Mac and the phone: the notes the agents write are the notes I read.',
+			line: `${totals.notes} notes in one Obsidian vault, behind notes-mcp's nine tools: one tree — projects, infra, decisions, inbox — with the path derived from project + type, so a work order outlives a timed-out call. LiveSync replicates it to the Mac and the phone: the notes the agents write are the notes I read. The memory and protocol plane of the whole setup.`,
 			links: [{ href: gh('notes-mcp'), label: 'See the code' }],
 			color: '#fbbf24'
 		},
@@ -261,8 +261,10 @@
 								class="text-c"
 								href={l.href}
 								target={ext(l.href) ? '_blank' : undefined}
-								rel={ext(l.href) ? 'noreferrer' : undefined}>{l.label}</a
+								rel={ext(l.href) ? 'noreferrer' : undefined}
 							>
+								{l.label}
+							</a>
 						{/each}
 					</p>
 				{/if}
