@@ -149,14 +149,6 @@
 			color: '#a78bfa'
 		},
 		{
-			kicker: 'The catalogue',
-			big: 'game-catalog',
-			word: true,
-			line: 'The same idea, pointed at receipts: PSN mail and retailer receipts become a PlayStation catalogue, enriched from IGDB, orchestrated with Dagster. Email to facts, in a container on the NAS.',
-			links: [{ href: gh('game-catalog'), label: 'See the code' }],
-			color: '#a78bfa'
-		},
-		{
 			kicker: 'The $44 surprise',
 			big: '$44',
 			line: 'An autonomous assistant ran up a bill in minutes. The cost loop is measured now: Phoenix traces, deepseek-balance reconciles spend against the balance, flags context bloat from too many tool specs and answers agents over MCP — so the next one is seen early.',
