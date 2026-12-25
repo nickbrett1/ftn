@@ -46,15 +46,26 @@
 		{
 			kicker: 'The agent fleet',
 			big: String(totals.agents),
-			line: 'How the 10x was done: coding agents — goose, speaking A2A — one per devcontainer (not a swarm per project), four on the hosts, one app agent, all behind one proxy on the tailnet. A devcontainer brings up its own agent; a restart reclaims its seat instead of adding a second.',
-			links: [{ href: gh('a2a-goose'), label: 'How the fleet is wired' }],
+			line: 'How the 10x was done: goose agents speaking A2A — one per devcontainer (not a swarm per project), four on the hosts, one app agent, all behind one proxy on the tailnet. A devcontainer brings up its own agent; a restart reclaims its seat instead of adding a second.',
+			links: [
+				{ href: gh('a2a-goose'), label: 'How the fleet is wired' },
+				{ href: '/projects/agent-dev-architecture', label: 'See the architecture' }
+			],
+			color: '#38bdf8'
+		},
+		{
+			kicker: 'The tool & model fabric',
+			big: 'MCPHub',
+			word: true,
+			line: 'One gateway for ~400 MCP tools, one for every model call: MCPHub groups tools by domain, LiteLLM routes DeepSeek chat and Cohere embeddings and holds the agent registry. OpenWebUI’s tool search embeds the deferred specs, so a model asks for the right tool instead of carrying every schema.',
+			links: [{ href: '/projects/agent-dev-architecture', label: 'See the architecture' }],
 			color: '#38bdf8'
 		},
 		{
 			kicker: 'The shared state',
 			big: 'notes-mcp',
 			word: true,
-			line: `${totals.notes} notes in one Obsidian vault, nine MCP tools, one tree — projects, infra, decisions, inbox — with the path derived from project + type, so a work order outlives a timed-out call. LiveSync replicates it to the Mac and the phone: the notes the agents write are the notes I read.`,
+			line: `The memory and protocol plane: ${totals.notes} notes in one Obsidian vault, nine MCP tools, one tree — projects, infra, decisions, inbox — with the path derived from project + type, so a work order outlives a timed-out call. LiveSync replicates it to the Mac and the phone: the notes the agents write are the notes I read.`,
 			links: [{ href: gh('notes-mcp'), label: 'See the code' }],
 			color: '#fbbf24'
 		},
@@ -62,7 +73,7 @@
 			kicker: 'Operating the fleet',
 			big: 'devopen',
 			word: true,
-			line: 'One HTTP call from an iPhone clones the repo, builds its devcontainer and opens VS Code. devreap closes the idle ones. 26 dev containers behind one switchboard.',
+			line: 'One HTTP call from an iPhone clones the repo, builds its devcontainer and opens VS Code — its goose agent boots and registers with LiteLLM automatically. devreap closes the idle ones. 26 dev containers behind one switchboard.',
 			links: [
 				{ href: gh('devopen'), label: 'devopen' },
 				{ href: gh('devreap'), label: 'devreap' }
@@ -73,7 +84,7 @@
 			kicker: 'The enabler',
 			big: 'genproj',
 			word: true,
-			line: 'The structure every agent starts from: a capability catalog that writes a whole repo — files, devcontainer, CI, Doppler secrets and a dev agent of its own. 28 of the 46 came out of it.',
+			line: 'The structure every agent starts from: a capability catalog that writes a whole repo — files, devcontainer, CI, Doppler secrets and a dev agent of its own — then goose recipes drive it through design, plan and execute. 28 of the 46 came out of it.',
 			links: [
 				{ href: gh('genproj'), label: 'See the code' },
 				{ href: '/projects/genproj', label: 'Read the post' }
@@ -83,7 +94,7 @@
 		{
 			kicker: 'The deployment environment',
 			big: String(totals.machines),
-			line: 'A Ryzen 7 mini PC (October) and a ThinkCentre Tiny (December), folded into the Synology NAS and the Mac Studio that were already here: four hosts on one tailnet, one Docker Compose. Buildkite builds the images; Watchtower rolls them out.',
+			line: 'The substrate: a Ryzen 7 mini PC (October) and a ThinkCentre Tiny (December), folded into the Synology NAS and the Mac Studio that were already here — four hosts, one tailnet, one Docker Compose. Every component is a container on the tailnet; the hosts are deliberately interchangeable. Buildkite builds the images; Watchtower rolls them out.',
 			color: '#38bdf8'
 		},
 		{
@@ -164,7 +175,7 @@
 		{
 			kicker: 'The $44 surprise',
 			big: '$44',
-			line: 'An autonomous assistant ran up a bill in minutes. Spend is measured now: deepseek-balance reads the balance as the source of truth, keeps a spike-aware history and answers agents over MCP — so the next one is seen early.',
+			line: 'An autonomous assistant ran up a bill in minutes. The cost loop is measured now: Phoenix traces, deepseek-balance reconciles spend against the balance, flags context bloat from too many tool specs and answers agents over MCP — so the next one is seen early.',
 			links: [
 				{ href: '/projects/agent-charges-surprise', label: 'Read the post' },
 				{ href: gh('deepseek-balance'), label: 'deepseek-balance' }
