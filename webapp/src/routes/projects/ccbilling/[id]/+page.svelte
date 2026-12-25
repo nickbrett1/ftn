@@ -1037,8 +1037,10 @@
 					<p class="text-gray-300 mb-2">
 						Are you sure you want to delete "<span
 							class="block min-w-0 max-w-full overflow-hidden text-ellipsis whitespace-nowrap"
-							title={statementToDelete.filename}>{statementToDelete.filename}</span
-						>"?
+							title={statementToDelete.filename}
+						>
+							{statementToDelete.filename}
+						</span>"?
 					</p>
 					<p class="text-gray-400 text-sm mb-6">
 						This will also delete all associated charges. This action cannot be undone.
@@ -1389,9 +1391,9 @@
 					<!-- Credit Card Filter and Sort Options -->
 					<div class="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-3">
 						<div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
-							<label for="card-filter" class="text-gray-300 text-sm font-medium"
-								>Filter by card:</label
-							>
+							<label for="card-filter" class="text-gray-300 text-sm font-medium">
+								Filter by card:
+							</label>
 							<div class="flex items-center gap-2">
 								<select
 									id="card-filter"
@@ -1415,9 +1417,9 @@
 						</div>
 
 						<div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
-							<label for="budget-filter" class="text-gray-300 text-sm font-medium"
-								>Filter by budget:</label
-							>
+							<label for="budget-filter" class="text-gray-300 text-sm font-medium">
+								Filter by budget:
+							</label>
 							<div class="flex items-center gap-2">
 								<select
 									id="budget-filter"
@@ -1440,9 +1442,9 @@
 						</div>
 
 						<div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
-							<label for="auto-association-filter" class="text-gray-300 text-sm font-medium"
-								>Filter by auto-association:</label
-							>
+							<label for="auto-association-filter" class="text-gray-300 text-sm font-medium">
+								Filter by auto-association:
+							</label>
 							<div class="flex items-center gap-2">
 								<select
 									id="auto-association-filter"
@@ -1864,16 +1866,16 @@
 								</div>
 								{#if merchantInfoData.merchantDetails}
 									<div class="text-gray-300 text-sm">
-										Merchant details: <span class="text-white"
-											>{merchantInfoData.merchantDetails}</span
-										>
+										Merchant details: <span class="text-white">
+											{merchantInfoData.merchantDetails}
+										</span>
 									</div>
 								{/if}
 								{#if merchantInfoData.fullStatementText}
 									<div class="text-gray-300 text-sm">
-										Full unprocessed name / Raw text: <span class="text-white"
-											>{merchantInfoData.fullStatementText}</span
-										>
+										Full unprocessed name / Raw text: <span class="text-white">
+											{merchantInfoData.fullStatementText}
+										</span>
 									</div>
 								{/if}
 								{#if merchantInfoData.text}
@@ -2030,9 +2032,9 @@
 									localData.budgets
 								)}
 							</span>
-							<span class="text-gray-300 text-sm"
-								>{allocation === '__unallocated__' ? 'Unallocated' : allocation}:</span
-							>
+							<span class="text-gray-300 text-sm">
+								{allocation === '__unallocated__' ? 'Unallocated' : allocation}:
+							</span>
 							<span class="text-white font-medium {total < 0 ? 'text-red-400' : ''}">
 								{total < 0 ? '-' : ''}${Math.abs(total).toFixed(2)}
 							</span>

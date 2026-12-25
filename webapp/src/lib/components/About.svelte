@@ -6,24 +6,27 @@
 	<p
 		class="mb-16 pr-4 md:pr-12 lg:pr-24 text-2xl font-medium leading-tight tracking-tight text-white md:text-3xl lg:w-1/2"
 	>
-		Then let me introduce myself. My name is <span class="text-green-400 font-bold">Nick Brett</span
-		>. Based in New York, I'm a builder, a product manager and an expert in leading teams to harness
-		the data that drives markets.
+		Then let me introduce myself. My name is <span class="text-green-400 font-bold">
+			Nick Brett
+		</span>. Based in New York, I'm a builder, a product manager and an expert in leading teams to
+		harness the data that drives markets.
 	</p>
 	<div class="gap-24 text-pretty md:columns-2">
 		<p class="text-sm leading-normal text-white sm:text-base">
 			Over nearly 20 years, I've <a
 				class="link-yellow underline underline-offset-2"
-				href="#experience">worked in most of the key functions for fintech data</a
-			>, from managing global data partner relationships at Bloomberg LP, to building the data
+				href="#experience"
+			>
+				worked in most of the key functions for fintech data
+			</a>, from managing global data partner relationships at Bloomberg LP, to building the data
 			systems that power the investment of over $60B AUM at Two Sigma. I've managed worldwide
 			organizations, with teams from Tokyo to New York, Dubai to Sydney; and taken high impact
 			individual contributor roles to be a hands-on leader for new initiatives. For most of my
 			career I've worked as an Engineer, but for several years I ran a Product Management team, and
 			today I look to marry all the skills needed to
-			<strong class="font-extrabold text-green-400"
-				>build the right data products in the right way.</strong
-			>
+			<strong class="font-extrabold text-green-400">
+				build the right data products in the right way.
+			</strong>
 		</p>
 		<p class="mt-8 text-sm leading-normal text-white sm:text-base">
 			I've learned a lot over that time about the systems, products, processes and people necessary
@@ -35,20 +38,22 @@
 		</p>
 		<p class="mt-8 text-sm leading-normal text-white sm:text-base">
 			Currently I'm at
-			<a class="link-yellow underline underline-offset-2" href="https://www.twosigma.com"
-				>Two Sigma</a
-			> in the Trading Engineering department responsible for a team of Trading Engineers and Quantitative
+			<a class="link-yellow underline underline-offset-2" href="https://www.twosigma.com">
+				Two Sigma
+			</a> in the Trading Engineering department responsible for a team of Trading Engineers and Quantitative
 			Software Engineers that partner with multiple Two Sigma quant teams to produce short-horizon forecasts
 			and features from the more than 144 Petabytes of data that the firm stores.
 		</p>
 		<p class="mt-8 text-sm leading-normal text-white sm:text-base">
 			Here you'll find details on personal projects, including <a
 				class="link-yellow underline underline-offset-2"
-				href="https://github.com/nickbrett1">code</a
-			>, a resume and links to my articles.
-			<a class="link-yellow underline underline-offset-2" href="#contact"
-				>Do reach out if you'd like to talk.</a
+				href="https://github.com/nickbrett1"
 			>
+				code
+			</a>, a resume and links to my articles.
+			<a class="link-yellow underline underline-offset-2" href="#contact">
+				Do reach out if you'd like to talk.
+			</a>
 		</p>
 	</div>
 </div>

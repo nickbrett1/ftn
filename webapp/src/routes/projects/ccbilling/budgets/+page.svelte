@@ -124,9 +124,9 @@
 			<h2 class="text-xl font-semibold text-white mb-4">Add New Budget</h2>
 			<div class="space-y-4">
 				<div>
-					<label for="new-budget-name" class="block text-sm font-medium text-gray-300 mb-2"
-						>Budget Name</label
-					>
+					<label for="new-budget-name" class="block text-sm font-medium text-gray-300 mb-2">
+						Budget Name
+					</label>
 					<input
 						id="new-budget-name"
 						value={newBudgetName}

@@ -45,8 +45,9 @@
 							<span class="text-2xl mb-1">✨</span>
 							<span
 								class="font-bold text-sm bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400"
-								>Gemini 3</span
 							>
+								Gemini 3
+							</span>
 						</div>
 					</div>
 				</div>
@@ -63,14 +64,16 @@
 			</div>
 
 			<p class="text-lg">
-				However, newer models like Gemini 3 claim to have strong <strong
-					><a
+				However, newer models like Gemini 3 claim to have strong <strong>
+					<a
 						href="https://cloud.google.com/use-cases/multimodal-ai"
 						class="text-emerald-400 hover:text-emerald-300 underline"
 						target="_blank"
-						rel="noopener noreferrer">multi-modal capabilities</a
-					></strong
-				>.
+						rel="noopener noreferrer"
+					>
+						multi-modal capabilities
+					</a>
+				</strong>.
 			</p>
 
 			<!-- Visual Workflow Diagram -->
@@ -113,8 +116,9 @@
 							<span class="text-2xl mb-1">✨</span>
 							<span
 								class="font-bold text-sm bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400"
-								>Gemini 3</span
 							>
+								Gemini 3
+							</span>
 						</div>
 					</div>
 				</div>
@@ -138,8 +142,9 @@
 					target="_blank"
 					rel="noopener noreferrer"
 					class="text-emerald-400 hover:text-emerald-300 underline"
-					><em>Architecting Data and Machine Learning Platforms</em></a
-				>, and asked Gemini to generate the code for an equivalent interactive diagram.
+				>
+					<em>Architecting Data and Machine Learning Platforms</em>
+				</a>, and asked Gemini to generate the code for an equivalent interactive diagram.
 			</p>
 			<p>
 				The result below was quite good and highlights how Gemini 3 can interpret visual spatial
@@ -155,14 +160,14 @@
 			<div class="flex flex-col gap-4 w-full">
 				<div class="bg-zinc-800/50 rounded-xl p-6 border border-zinc-700 shadow-xl">
 					<h2 class="text-xl font-bold text-emerald-400 mb-4 flex items-center gap-2">
-						<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-							><path
+						<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path
 								stroke-linecap="round"
 								stroke-linejoin="round"
 								stroke-width="2"
 								d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2-2v12a2 2 0 002 2z"
-							></path></svg
-						>
+							></path>
+						</svg>
 						The Input: Original Image
 					</h2>
 					<div class="relative rounded-lg overflow-hidden border border-zinc-600 bg-black">
@@ -173,9 +178,9 @@
 						/>
 					</div>
 					<p class="text-sm text-gray-400 mt-4 italic">
-						A photo of a diagram from the book <em
-							>Architecting Data and Machine Learning Platform</em
-						> provided as the reference material.
+						A photo of a diagram from the book <em>
+							Architecting Data and Machine Learning Platform
+						</em> provided as the reference material.
 					</p>
 				</div>
 			</div>
@@ -185,14 +190,14 @@
 				<div class="bg-zinc-800/50 rounded-xl p-1 border border-zinc-700 shadow-xl overflow-hidden">
 					<div class="p-5 pb-0">
 						<h2 class="text-xl font-bold text-emerald-400 mb-4 flex items-center gap-2">
-							<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-								><path
+							<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path
 									stroke-linecap="round"
 									stroke-linejoin="round"
 									stroke-width="2"
 									d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
-								></path></svg
-							>
+								></path>
+							</svg>
 							The Output: Generated Code
 						</h2>
 						<p class="text-sm text-gray-400 mb-4 italic">

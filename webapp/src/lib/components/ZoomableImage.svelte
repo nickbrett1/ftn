@@ -54,8 +54,9 @@
 	onclick={handleDialogClick}
 	onclose={() => (zoomed = false)}
 >
-	<button type="button" class="zoom-close" onclick={close} aria-label="Close zoomed image">✕</button
-	>
+	<button type="button" class="zoom-close" onclick={close} aria-label="Close zoomed image">
+		✕
+	</button>
 	<button
 		type="button"
 		class="zoom-stage"

@@ -58,17 +58,21 @@
 				Related reading:
 				<a
 					href="/projects/building-with-ai"
-					class="text-emerald-400 hover:text-emerald-300 underline">Building with AI Agents</a
+					class="text-emerald-400 hover:text-emerald-300 underline"
 				>
+					Building with AI Agents
+				</a>
 				·
-				<a href="/projects/speckit-dev" class="text-emerald-400 hover:text-emerald-300 underline"
-					>Vibe Coding with Spec Kit</a
-				>
+				<a href="/projects/speckit-dev" class="text-emerald-400 hover:text-emerald-300 underline">
+					Vibe Coding with Spec Kit
+				</a>
 				·
 				<a
 					href="/projects/agent-charges-surprise"
-					class="text-emerald-400 hover:text-emerald-300 underline">Runaway AI Agents</a
+					class="text-emerald-400 hover:text-emerald-300 underline"
 				>
+					Runaway AI Agents
+				</a>
 			</p>
 		</div>
 	</main>

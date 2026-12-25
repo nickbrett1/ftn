@@ -348,9 +348,9 @@
 						</ul>
 						<p class="factory-stat">
 							<span class="big-num">{data.totals.genprojGenerated}</span>
-							<span class="factory-stat-n"
-								>of {data.totals.reposCreated} repos created this year carry genproj output.</span
-							>
+							<span class="factory-stat-n">
+								of {data.totals.reposCreated} repos created this year carry genproj output.
+							</span>
 						</p>
 					</div>
 				</div>
@@ -532,8 +532,10 @@
 					class="ctl"
 					onclick={() => go(index - 1)}
 					disabled={index === 0}
-					aria-label="Previous scene">←</button
+					aria-label="Previous scene"
 				>
+					←
+				</button>
 				<button class="ctl ctl-play" onclick={togglePlay} aria-label={playing ? 'Pause' : 'Play'}>
 					{playing ? 'Pause' : 'Play'}
 				</button>
@@ -541,8 +543,10 @@
 					class="ctl"
 					onclick={() => go(index + 1)}
 					disabled={index === lastScene}
-					aria-label="Next scene">→</button
+					aria-label="Next scene"
 				>
+					→
+				</button>
 				<span class="ctl-title">{scenes[index].title}</span>
 				<span class="ctl-count">
 					{String(index + 1).padStart(2, '0')} / {String(scenes.length).padStart(2, '0')}

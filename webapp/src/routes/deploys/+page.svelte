@@ -273,17 +273,17 @@
 
 								{#if deployment.workerInfo?.gitBranch}
 									<p class="text-gray-400 mb-2">
-										🌿 Branch: <span class="font-mono text-sm"
-											>{deployment.workerInfo.gitBranch}</span
-										>
+										🌿 Branch: <span class="font-mono text-sm">
+											{deployment.workerInfo.gitBranch}
+										</span>
 									</p>
 								{/if}
 
 								{#if deployment.workerInfo?.gitCommit}
 									<p class="text-gray-400 mb-2">
-										🔢 Commit: <span class="font-mono text-sm"
-											>{deployment.workerInfo.gitCommit}</span
-										>
+										🔢 Commit: <span class="font-mono text-sm">
+											{deployment.workerInfo.gitCommit}
+										</span>
 									</p>
 								{/if}
 

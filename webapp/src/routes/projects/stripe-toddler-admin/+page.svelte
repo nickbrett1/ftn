@@ -576,17 +576,18 @@
 										<span>Edit Inventory Item</span>
 										<span
 											class="text-xs px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 font-mono"
-											>{newItemBarcode}</span
 										>
+											{newItemBarcode}
+										</span>
 									{:else}
 										<span>Add New Inventory Item</span>
 									{/if}
 								</h2>
 								<p class="text-xs text-zinc-400">
 									{#if isEditing}
-										Updating existing item record for barcode <span class="font-mono text-white"
-											>{newItemBarcode}</span
-										>.
+										Updating existing item record for barcode <span class="font-mono text-white">
+											{newItemBarcode}
+										</span>.
 									{:else}
 										Associate an item image, price, and auto-generate a barcode string.
 									{/if}
@@ -615,8 +616,9 @@
 								<label
 									for="item-name"
 									class="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-2"
-									>Item Name</label
 								>
+									Item Name
+								</label>
 								<input
 									id="item-name"
 									type="text"
@@ -632,8 +634,9 @@
 								<label
 									for="item-price"
 									class="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-2"
-									>Price (USD Integer)</label
 								>
+									Price (USD Integer)
+								</label>
 								<div class="relative">
 									<span class="absolute left-4 top-3 text-zinc-400 text-sm font-bold">$</span>
 									<input
@@ -654,8 +657,9 @@
 									<label
 										for="image-file"
 										class="block text-xs font-bold text-zinc-300 uppercase tracking-wider"
-										>Item Image</label
 									>
+										Item Image
+									</label>
 
 									<button
 										type="button"
@@ -835,8 +839,9 @@
 								<label
 									for="barcode-string"
 									class="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-2"
-									>Generated Barcode String</label
 								>
+									Generated Barcode String
+								</label>
 								<input
 									id="barcode-string"
 									type="text"
@@ -945,9 +950,9 @@
 								</div>
 
 								<div class="flex items-center gap-2">
-									<span class="font-bold text-zinc-400 uppercase tracking-wider"
-										>Print selection:</span
-									>
+									<span class="font-bold text-zinc-400 uppercase tracking-wider">
+										Print selection:
+									</span>
 									<button
 										onclick={() => (printSelectionMode = 'session')}
 										class="px-3 py-1.5 rounded-lg font-semibold transition-all {printSelectionMode ===
@@ -978,9 +983,9 @@
 								</div>
 
 								<div class="flex items-center gap-2" title="Reuse partially used Avery sheets">
-									<span class="font-bold text-zinc-400 uppercase tracking-wider"
-										>Start at sticker:</span
-									>
+									<span class="font-bold text-zinc-400 uppercase tracking-wider">
+										Start at sticker:
+									</span>
 									<input
 										id="print-start-position"
 										type="number"
@@ -1037,15 +1042,17 @@
 													>
 														<span
 															class="text-[11px] font-extrabold leading-tight line-clamp-2 break-words text-black"
-															>{item.name}</span
 														>
-														<span class="text-green-700 font-bold text-[11px] shrink-0"
-															>${(item.price_cents / 100).toFixed(0)}</span
-														>
+															{item.name}
+														</span>
+														<span class="text-green-700 font-bold text-[11px] shrink-0">
+															${(item.price_cents / 100).toFixed(0)}
+														</span>
 														<span
 															class="text-[8px] font-mono font-bold tracking-tight text-gray-700 truncate w-full"
-															>{item.barcode}</span
 														>
+															{item.barcode}
+														</span>
 													</div>
 												</div>
 											{:else}
@@ -1065,18 +1072,18 @@
 														class="w-full flex items-center justify-between text-[11px] font-extrabold border-b border-gray-200 pb-1"
 													>
 														<span class="truncate pr-1 text-black font-rounded">{item.name}</span>
-														<span class="text-green-700 font-bold shrink-0"
-															>${(item.price_cents / 100).toFixed(0)}</span
-														>
+														<span class="text-green-700 font-bold shrink-0">
+															${(item.price_cents / 100).toFixed(0)}
+														</span>
 													</div>
 
 													<div class="w-full my-1 flex justify-center">
 														<BarcodeSvg code={item.barcode} height={40} showText={false} bare />
 													</div>
 
-													<span class="text-[9px] font-mono font-bold tracking-tight text-gray-700"
-														>{item.barcode}</span
-													>
+													<span class="text-[9px] font-mono font-bold tracking-tight text-gray-700">
+														{item.barcode}
+													</span>
 												</div>
 											{/if}
 										{/each}
@@ -1285,12 +1292,12 @@
 								{:else}
 									{#each transactions as t}
 										<tr class="hover:bg-zinc-950/50">
-											<td class="p-3 font-mono text-zinc-400"
-												>{new Date(t.created_at * 1000).toLocaleString()}</td
-											>
-											<td class="p-3 font-mono text-zinc-300 font-semibold"
-												>{t.transaction_id.substring(0, 8)}...</td
-											>
+											<td class="p-3 font-mono text-zinc-400">
+												{new Date(t.created_at * 1000).toLocaleString()}
+											</td>
+											<td class="p-3 font-mono text-zinc-300 font-semibold">
+												{t.transaction_id.substring(0, 8)}...
+											</td>
 											<td class="p-3 font-mono text-blue-400">{t.payment_intent_id}</td>
 											<td class="p-3">
 												<span
@@ -1309,9 +1316,9 @@
 													{/each}
 												</div>
 											</td>
-											<td class="p-3 text-right font-bold text-green-400 font-mono text-sm"
-												>${(t.amount_cents / 100).toFixed(2)}</td
-											>
+											<td class="p-3 text-right font-bold text-green-400 font-mono text-sm">
+												${(t.amount_cents / 100).toFixed(2)}
+											</td>
 										</tr>
 									{/each}
 								{/if}

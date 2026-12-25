@@ -18,8 +18,10 @@
 				<a
 					href="https://stripe.com/docs/testing#cards"
 					target="_blank"
-					class="underline hover:text-white">Stripe Test Card numbers</a
-				> for checkout.
+					class="underline hover:text-white"
+				>
+					Stripe Test Card numbers
+				</a> for checkout.
 			</p>
 		</div>
 	</div>

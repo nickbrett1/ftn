@@ -428,8 +428,9 @@
 		<h3 class="text-sm font-bold text-amber-100 uppercase tracking-wider">
 			<span
 				class="inline-flex items-center justify-center w-5 h-5 mr-2 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[11px]"
-				>{number}</span
 			>
+				{number}
+			</span>
 			{title}
 		</h3>
 		<p class="text-xs text-zinc-400">{subtitle}</p>
@@ -541,8 +542,9 @@
 					<h4 class="text-lg font-bold text-emerald-400">{selectedItem.title}</h4>
 					<span
 						class="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 text-[10px] font-bold uppercase border border-zinc-700"
-						>{selectedItem.category}</span
 					>
+						{selectedItem.category}
+					</span>
 				</div>
 				<p class="text-zinc-300 text-sm md:text-base">{selectedItem.description}</p>
 
@@ -562,13 +564,15 @@
 									{#if link.type === 'project'}
 										<span
 											class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold uppercase border border-emerald-500/30"
-											>My Project</span
 										>
+											My Project
+										</span>
 									{:else}
 										<span
 											class="px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300 text-[10px] font-bold uppercase border border-blue-500/30"
-											>Reference</span
 										>
+											Reference
+										</span>
 									{/if}
 									<a
 										href={link.url}

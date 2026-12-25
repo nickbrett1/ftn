@@ -616,9 +616,9 @@
 					<!-- Project Name -->
 					<div>
 						<label for="project-name" class="block text-sm font-medium text-gray-300 mb-2">
-							Project Name <span class="text-xs text-gray-400"
-								>(optional for preview, required for generation)</span
-							>
+							Project Name <span class="text-xs text-gray-400">
+								(optional for preview, required for generation)
+							</span>
 						</label>
 						<input
 							id="project-name"
