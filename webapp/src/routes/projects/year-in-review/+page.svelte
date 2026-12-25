@@ -44,10 +44,10 @@
 			color: '#34d399'
 		},
 		{
-			kicker: 'The deployment environment',
+			kicker: 'The deploy tooling',
 			big: '1 / 70 min',
 			word: true,
-			line: 'A main-branch Buildkite build every 70 minutes since 11 September, when the first pipeline went live — 2,157 in 105 days, about 20 a day, out of 3,356 builds across 43 pipelines. The commits came faster too: 7,600 on public repos, ~30 a day since September vs ~10 a day in January–May. One Ryzen 7 mini PC runs the gateway; everything is a container on the tailnet, with Watchtower rolling images out.',
+			line: 'A main-branch Buildkite build every 70 minutes since 11 September, when the first pipeline went live — 2,157 in 105 days, about 20 a day, out of 3,356 builds across 43 pipelines. The commits came faster too: 7,600 on public repos, ~30 a day since September vs ~10 a day in January–May. Every merge deploys itself — the gain is how much ships without tending servers.',
 			links: [{ href: '/projects/agent-dev-architecture', label: 'See the architecture' }],
 			color: '#38bdf8'
 		},
@@ -103,14 +103,14 @@
 			kicker: 'Hardware projects',
 			big: 'hardware',
 			word: true,
-			line: 'That environment was the point: it made the things that leave the screen cheap to try — a 4K camera in the window, a webcam over the workbench, a card reader on an iPad.',
+			line: 'The spread went beyond code: the same setup made things that leave the screen cheap to try — a 4K camera in the window, a webcam over the workbench, a card reader on an iPad.',
 			color: '#34d399'
 		},
 		{
 			kicker: 'The camera',
 			big: 'brio-camera',
 			word: true,
-			line: 'A Logitech Brio on the windowsill, streamed at 4K by a whole mini PC doing nothing else. The "keeps restarting" alarm turned out to be hd↔4k switching, so restarts and switches are counted apart now.',
+			line: 'A Logitech Brio on the windowsill, streamed at 4K. The "keeps restarting" alarm turned out to be hd↔4k switching, so restarts and switches are counted apart now.',
 			links: [{ href: gh('brio-camera'), label: 'See the code' }],
 			color: '#fb7185'
 		},
@@ -248,7 +248,7 @@
 	<title>2026 — swipe the year</title>
 	<meta
 		name="description"
-		content="Swipe through 2026: 46 public repos, a fleet of 31 dev agents, two new machines, one camera on the West Side Highway."
+		content="Swipe through 2026: 46 public repos, a fleet of 31 dev agents, a deploy every 70 minutes, and a wider spread of projects than ever."
 	/>
 </svelte:head>
 
