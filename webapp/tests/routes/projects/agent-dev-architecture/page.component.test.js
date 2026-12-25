@@ -23,10 +23,12 @@ describe('Agent Dev Architecture Page', () => {
 
 	it('explains the superstructure', () => {
 		render(Page);
-		expect(screen.getByText(/I think of it as one stack/i)).toBeInTheDocument();
 		expect(
-			screen.getByText(/they create new projects and agents and feed back into the fabric/i)
+			screen.getByText(
+				'The environment I use every day to design, build and run software with agents.'
+			)
 		).toBeInTheDocument();
+		expect(screen.getByText(/turns it into work/i)).toBeInTheDocument();
 	});
 
 	it('links to related articles', () => {

@@ -413,11 +413,8 @@
 			<div class="min-w-0">
 				<div class="font-bold leading-tight">{item.title}</div>
 				{#if item.tagline}
-					<div class="text-[11px] uppercase tracking-wider text-amber-200/80 mt-1">
-						{item.tagline}
-					</div>
+					<div class="text-xs text-amber-200/80 mt-1">{item.tagline}</div>
 				{/if}
-				<p class="text-xs text-zinc-400 mt-2">{item.summary}</p>
 			</div>
 		</div>
 	</button>
@@ -459,11 +456,7 @@
 
 	<!-- 01 Intent: human ↔ agent interface -->
 	<section aria-label="Human ↔ agent interface">
-		{@render sectionHeader(
-			'01',
-			'Human ↔ agent interface',
-			'Where I express intent and pick up work'
-		)}
+		{@render sectionHeader('01', 'Human ↔ agent interface', 'How I express intent')}
 		<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
 			{#each data.intent as item (item.id)}
 				{@render featureCard(item)}
@@ -477,7 +470,7 @@
 
 	<!-- 02 Agent fabric: four planes -->
 	<section aria-label="Agent fabric">
-		{@render sectionHeader('02', 'Agent fabric', 'Four planes that turn intent into work')}
+		{@render sectionHeader('02', 'Agent fabric', 'Tools, models, agents and memory')}
 		<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
 			{#each data.planes as plane (plane.id)}
 				<section
@@ -504,25 +497,17 @@
 
 	<!-- 03 Control loops -->
 	<section aria-label="Control loops">
-		{@render sectionHeader(
-			'03',
-			'Control loops',
-			'What keeps the architecture healthy and lets it evolve'
-		)}
+		{@render sectionHeader('03', 'Control loops', 'What builds and maintains it')}
 		<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 			{#each data.loops as item (item.id)}
 				{@render featureCard(item)}
 			{/each}
 		</div>
-		<p class="text-center text-[11px] text-zinc-500 mt-3">
-			↻ These loops feed back into the agent fabric above: new projects become containers and
-			agents, costs shape model and tool choices, and operations keep the fleet current.
-		</p>
 	</section>
 
 	<!-- 04 Substrate -->
 	<section aria-label="Substrate" class="mt-6 pt-5 border-t border-dashed border-zinc-700">
-		{@render sectionHeader('04', 'Substrate', 'Every layer above assumes it')}
+		{@render sectionHeader('04', 'Substrate', 'The network and hosts underneath')}
 		<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 			{#each data.substrate as item (item.id)}
 				{@render featureCard(item)}

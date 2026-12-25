@@ -17,31 +17,19 @@
 	<main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 relative">
 		<h1 class="text-3xl font-bold text-white text-center my-8">Agent Development Architecture</h1>
 
-		<div class="max-w-4xl mx-auto mb-10 text-center text-gray-300 space-y-5">
+		<div class="max-w-3xl mx-auto mb-10 text-center text-gray-300 space-y-3">
 			<p class="text-lg">
-				This is the environment I use every day to design, build and run software with agents. It is
-				the machinery behind the articles on this site: how I express intent, the fabric that turns
-				intent into action, and the loops that create and keep the whole thing alive.
+				The environment I use every day to design, build and run software with agents.
 			</p>
 			<p>
-				I think of it as one stack. At the top is the
-				<strong class="text-emerald-400">human ↔ agent interface</strong> — where I express intent,
-				whether from OpenWebUI, my phone or a foot pedal at my desk. Beneath it is the
-				<strong class="text-emerald-400">agent fabric</strong>, split into four planes: Tools (what
-				an agent can do), Models (what answers), Agents (who does the work) and Memory &amp;
-				protocol (what agents know and how work is handed over).
-			</p>
-			<p>
-				Around the fabric sit the
-				<strong class="text-emerald-400">control loops</strong> — the spec-first lifecycle, cost
-				&amp; observability, and run &amp; recover — which are arguably the most architectural part:
-				they create new projects and agents and feed back into the fabric. Everything rests on a
-				<strong class="text-emerald-400">substrate</strong>: Tailscale for the network, and a small
-				fleet of Docker hosts that is deliberately interchangeable.
+				Intent enters through the <strong class="text-emerald-400">human ↔ agent interface</strong>.
+				An <strong class="text-emerald-400">agent fabric</strong> of tools, models, agents and
+				memory turns it into work. <strong class="text-emerald-400">Control loops</strong> create
+				and maintain it, on a <strong class="text-emerald-400">substrate</strong> of Tailscale and a small
+				Docker fleet.
 			</p>
 			<p class="text-sm text-gray-400 italic">
-				Click any component below to see what it does and how it fits. Purple stars mark boxes that
-				link to related projects.
+				Click any box for details. Purple stars mark related projects.
 			</p>
 		</div>
 
