@@ -93,8 +93,9 @@
 		},
 		{
 			kicker: 'The deployment environment',
-			big: String(totals.machines),
-			line: 'The substrate: a Ryzen 7 mini PC (October) and a ThinkCentre Tiny (December), folded into the Synology NAS and the Mac Studio that were already here — four hosts, one tailnet, one Docker Compose. Every component is a container on the tailnet; the hosts are deliberately interchangeable. Buildkite builds the images; Watchtower rolls them out.',
+			big: '2,157',
+			line: 'Buildkite builds on main since 11 September, when the first pipeline went live — about 20 a day, or one every 70 minutes. That is 3,356 builds in total across 43 pipelines, from 7,600 commits on public repos. One Ryzen 7 mini PC runs the gateway; everything is a container on the tailnet, with Watchtower rolling images out.',
+			links: [{ href: '/projects/agent-dev-architecture', label: 'See the architecture' }],
 			color: '#38bdf8'
 		},
 		{
