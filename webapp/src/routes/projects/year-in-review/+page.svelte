@@ -88,8 +88,8 @@
 		},
 		{
 			kicker: 'The enabler',
-			big: String(totals.genprojGenerated),
-			line: 'genproj is the structure every agent starts from: a capability catalog that writes a whole repo — files, devcontainer, CI, Doppler secrets and a dev agent of its own — then goose recipes drive it through design, plan and execute. 28 of the 46 came out of it.',
+			big: '37',
+			line: `genproj's catalog exposes 37 capabilities across 12 categories — devcontainers for Node, Python, Java, Rust and shell; frameworks from SvelteKit to Dagster and Pydantic AI; Buildkite or CircleCI; Cloudflare, GCP or container deploys; secrets, linting, monitoring, MicroPython, Xcode. Pick a few and it writes the whole repo — files, devcontainer, CI, Doppler secrets and a dev agent of its own — then goose recipes drive it through design, plan and execute. ${totals.genprojGenerated} of the ${totals.reposCreated} came out of it.`,
 			links: [
 				{ href: gh('genproj'), label: 'See the code' },
 				{ href: '/projects/genproj', label: 'Read the post' }
