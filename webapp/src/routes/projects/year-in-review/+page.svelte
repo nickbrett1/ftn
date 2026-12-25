@@ -98,24 +98,23 @@
 		},
 		{
 			kicker: 'Hardware projects',
-			big: 'hardware',
-			word: true,
-			line: 'The spread went beyond code: the same setup made things that leave the screen cheap to try — a 4K camera in the window, a webcam over the workbench, a card reader on an iPad.',
+			big: '3',
+			line: 'The spread went beyond code: the same setup made three things that leave the screen cheap to try — a 4K camera in the window, a webcam over the workbench, a card reader on an iPad.',
 			color: '#34d399'
 		},
 		{
 			kicker: 'The camera',
-			big: 'brio-camera',
+			big: '4K',
 			word: true,
-			line: 'A Logitech Brio on the windowsill, streamed at 4K. The "keeps restarting" alarm turned out to be hd↔4k switching, so restarts and switches are counted apart now.',
+			line: 'brio-camera: a Logitech Brio on the windowsill, streamed at 4K. The "keeps restarting" alarm turned out to be hd↔4k switching, so restarts and switches are counted apart now.',
 			links: [{ href: gh('brio-camera'), label: 'See the code' }],
 			color: '#fb7185'
 		},
 		{
 			kicker: 'The recorder',
-			big: 'traffic-capture',
+			big: '90 days',
 			word: true,
-			line: 'The stream, kept: 4K MJPEG, road-band crop, 5 fps, a guard against the camera slipping and a 90-day prune. The windowsill has a memory now.',
+			line: 'traffic-capture keeps the stream: 4K MJPEG, road-band crop, 5 fps, a guard against the camera slipping and a 90-day prune. The windowsill has a memory now.',
 			links: [{ href: gh('traffic-capture'), label: 'See the code' }],
 			color: '#fb7185'
 		},
@@ -128,25 +127,22 @@
 		},
 		{
 			kicker: 'New sensors',
-			big: 'desk-camera-mcp',
-			word: true,
-			line: 'A webcam clamped over the workbench, behind six MCP tools, so an agent can look at — and remember — the board it is wiring. Agents wrote code all year; this gave them eyes on the bench.',
+			big: '6',
+			line: 'desk-camera-mcp: a webcam clamped over the workbench, behind six MCP tools, so an agent can look at — and remember — the board it is wiring. Agents wrote code all year; this gave them eyes on the bench.',
 			links: [{ href: gh('desk-camera-mcp'), label: 'See the code' }],
 			color: '#a78bfa'
 		},
 		{
 			kicker: 'The toddler POS',
-			big: 'stripe-toddler',
-			word: true,
-			line: 'Swift iPad point-of-sale for a three-year-old: Stripe Terminal M2, barcode scanner, App Attest. Hardware again — and a tour of Stripe.',
+			big: '3',
+			line: 'stripe-toddler: a Swift iPad point-of-sale for a three-year-old — Stripe Terminal M2, barcode scanner, App Attest. Hardware again — and a tour of Stripe.',
 			links: [{ href: '/projects/stripe-toddler', label: 'Read the post' }],
 			color: '#34d399'
 		},
 		{
 			kicker: 'New languages',
-			big: 'Rust',
-			word: true,
-			line: 'Rust for the A2A node agent and the market-data replay engine. It is the language for agent-driven code: the type checker and the memory model catch at compile time what a reviewer would otherwise have to. Before 2026 every repo was JavaScript or shell.',
+			big: '2',
+			line: 'Two Rust repos this year: the A2A node agent and the market-data replay engine. It is the language for agent-driven code: the type checker and the memory model catch at compile time what a reviewer would otherwise have to. Before 2026 every repo was JavaScript or shell.',
 			links: [
 				{ href: gh('replay-feed'), label: 'replay-feed' },
 				{ href: gh('a2a-goose'), label: 'a2a-goose' }
