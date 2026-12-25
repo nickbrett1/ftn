@@ -39,7 +39,7 @@
 			kicker: 'The 10x year',
 			big: '10x',
 			word: true,
-			line: `From ${beforeAug} repos started in the first seven months to ${fromAug} in the last five — ten times as many, in half the time, ${totals.reposCreated} in all. The jump came in August, the month goose recipes and devopen landed: spec-first workflows and one-command dev containers. It held.`,
+			line: `From ${beforeAug} repos started in the first seven months to ${fromAug} in the last five — ten times as many, in half the time, ${totals.reposCreated} in all. The jump came in August, with the first working release of the agent fabric: a new project could spin up its own dev container with its tools and its own agent already wired in. It held.`,
 			links: [{ href: '/2026/all', label: 'All the numbers' }],
 			color: '#34d399'
 		},
