@@ -103,19 +103,14 @@
 			color: '#34d399'
 		},
 		{
-			kicker: 'The camera',
+			kicker: 'Capturing traffic',
 			big: '4K',
 			word: true,
-			line: 'brio-camera: a Logitech Brio on the windowsill, streamed at 4K. The point is to capture traffic movement continuously, so there is a clean history to train a model on — one that learns what normal looks like on this road and predicts what comes next. The "keeps restarting" alarm turned out to be hd↔4k switching, so restarts and switches are counted apart now.',
-			links: [{ href: gh('brio-camera'), label: 'See the code' }],
-			color: '#fb7185'
-		},
-		{
-			kicker: 'The recorder',
-			big: '90 days',
-			word: true,
-			line: 'traffic-capture keeps the stream: 4K MJPEG, road-band crop, 5 fps, a guard against the camera slipping and a 90-day prune. The windowsill has a memory now — weeks of movement to learn from.',
-			links: [{ href: gh('traffic-capture'), label: 'See the code' }],
+			line: 'brio-camera and traffic-capture: a Logitech Brio on the windowsill, streamed at 4K, cropped to the road band at 5 fps and kept on a rolling 90 days — with a guard against the camera slipping. The point is a continuous, clean history of traffic movement to train a model on: one that learns what normal looks like on this road and predicts what comes next. The "keeps restarting" alarm turned out to be hd↔4k switching, so restarts and switches are counted apart now.',
+			links: [
+				{ href: gh('brio-camera'), label: 'brio-camera' },
+				{ href: gh('traffic-capture'), label: 'traffic-capture' }
+			],
 			color: '#fb7185'
 		},
 		{
