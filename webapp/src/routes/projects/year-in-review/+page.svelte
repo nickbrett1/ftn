@@ -106,18 +106,11 @@
 			kicker: 'Capturing traffic',
 			big: '4K',
 			word: true,
-			line: 'brio-camera and traffic-capture: a Logitech Brio on the windowsill, streamed at 4K, cropped to the road band at 5 fps and kept on a rolling 90 days — with a guard against the camera slipping. The point is a continuous, clean history of traffic movement to train a model on: one that learns what normal looks like on this road and predicts what comes next. The "keeps restarting" alarm turned out to be hd↔4k switching, so restarts and switches are counted apart now.',
+			line: `brio-camera and traffic-capture: a Logitech Brio on the windowsill, streamed at 4K, cropped to the road band at 5 fps and kept on a rolling 90 days — with a guard against the camera slipping. The point is a continuous, clean history of traffic movement to train a model on — one that learns what normal looks like on this road and predicts what comes next. It already counts ${carsPerMin.replace(' / min', '')} cars a minute against ${byHand.replace(' / min', '')} by hand — ${accuracy} accuracy at ${fps}, on a CPU — and next a Mamba model learns the deviation from normal. The "keeps restarting" alarm turned out to be hd↔4k switching, so restarts and switches are counted apart now.`,
 			links: [
 				{ href: gh('brio-camera'), label: 'brio-camera' },
 				{ href: gh('traffic-capture'), label: 'traffic-capture' }
 			],
-			color: '#fb7185'
-		},
-		{
-			kicker: 'Cars counted per minute',
-			big: carsPerMin.replace(' / min', ''),
-			line: `Against ${byHand} by hand — ${accuracy} accuracy at ${fps}, on a CPU. Then a Mamba model learns what normal looks like, so the day the road changes, the pipeline knows.`,
-			links: [{ href: gh('traffic-capture'), label: 'How it was counted' }],
 			color: '#fb7185'
 		},
 		{
