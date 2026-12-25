@@ -8,6 +8,14 @@
 # Runs from the repo root.
 set -euo pipefail
 
+# Buildkite's Build step sets LOCKFILE_DRIFT_CHECK from bootstrap.sh ("false"
+# when the diff did not touch package.json / package-lock.json). Anything else
+# — including unset, as in local runs — performs the full check.
+if [[ "${LOCKFILE_DRIFT_CHECK:-true}" != "true" ]]; then
+	echo "SKIP: dependency manifests unchanged — lockfile drift check not needed."
+	exit 0
+fi
+
 cd "$(dirname "${BASH_SOURCE[0]}")/../../webapp"
 
 cp package-lock.json /tmp/lock.orig

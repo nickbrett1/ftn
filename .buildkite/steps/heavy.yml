@@ -53,11 +53,16 @@ steps:
             - DOPPLER_TOKEN
             - DOPPLER_PROJECT
             - DOPPLER_ENVIRONMENT
+            - LOCKFILE_DRIFT_CHECK
           volumes:
             - "ftn-npm-cache:/root/.npm"
     env:
       DOPPLER_PROJECT: webapp
       DOPPLER_ENVIRONMENT: stg
+      # Substituted by bootstrap.sh: "true" only when the diff touched
+      # package.json / package-lock.json (or there is no common history), so a
+      # route-only change does not spend ~35s re-resolving the lockfile.
+      LOCKFILE_DRIFT_CHECK: "__LOCKFILE_CHECK__"
     # NOTE: unlike CircleCI's `run:` steps, the docker plugin runs all of these
     # in ONE shell, so a bare `cd webapp` would persist. Subshells keep each
     # command's working directory isolated.
@@ -83,8 +88,10 @@ steps:
   - label: ":test_tube: Code test"
     key: code_test
     agents: *agent-queue
-    depends_on:
-      - build
+    # Deliberately parallel with Build: this step never consumes the build
+    # artifacts (it installs its own node_modules and runs lint + vitest). The
+    # old `depends_on: [build]` serialised a ~1m05s step behind the ~2m55s build
+    # for no reason. Deploy now depends on BOTH build and code_test.
     plugins:
       - docker#v5.13.0:
           image: "mcr.microsoft.com/playwright:v1.63.0-jammy@sha256:167d0506cfbe3c294fb214b2d11737326eeee028aa611fa1ba538e5057675847"

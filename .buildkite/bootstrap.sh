@@ -93,7 +93,19 @@ fi
 # ggshield scans merge-base..HEAD; if we had no merge base, scan the last commit.
 scan_base="${base_revision:-HEAD~1}"
 
+# Lockfile drift check re-resolves package-lock.json with npm (~35s) and only
+# proves something useful when the dependency manifests actually changed. Skip
+# it on route-only diffs; run it whenever package.json/package-lock.json moved,
+# and as a safety net when there is no common history.
+lockfile_check=false
+if [[ "$changed_files" == "__NO_COMMON_HISTORY__" ]]; then
+	lockfile_check=true
+elif printf '%s\n' "$changed_files" | grep -E '^(webapp/)?package(-lock)?\.json$' >/dev/null; then
+	lockfile_check=true
+fi
+
 sed -e "s|__BASE_REVISION__|${scan_base}|g" \
+	-e "s|__LOCKFILE_CHECK__|${lockfile_check}|g" \
 	"$BUILDKITE_DIR/steps/heavy.yml" |
 	buildkite-agent pipeline upload
 
