@@ -35,7 +35,13 @@
 			kicker: 'The 10x year',
 			big: '10x',
 			word: true,
-			line: `From ${beforeAug} repos started in the first seven months to ${fromAug} in the last five — ten times as many, in half the time, ${totals.reposCreated} in all. The jump came in August, with the first working release of the agent fabric: a new project could spin up its own dev container with its tools and its own agent already wired in.`,
+			line: `From ${beforeAug} repos started in the first seven months to ${fromAug} in the last five — ten times as many, in half the time, ${totals.reposCreated} in all.`,
+			items: [
+				{ label: 'January–July', text: `${beforeAug} repos started in seven months` },
+				{ label: 'August–December', text: `${fromAug} repos started in five months` }
+			],
+			outro:
+				'The jump came in August, with the first working release of the agent fabric: a new project could spin up its own dev container with its tools and its own agent already wired in.',
 			links: [{ href: '/projects/agent-dev-architecture', label: 'The architecture' }],
 			color: '#34d399'
 		},
@@ -43,7 +49,17 @@
 			kicker: 'The deploy tooling',
 			big: 'every 70 min',
 			word: true,
-			line: 'A main-branch build has run every 70 minutes, around the clock, since the first Buildkite pipeline went live on 11 September: 2,157 deploys in 105 days, out of 3,356 builds across 43 pipelines. Commits sped up too, from about 10 a day in January–May to about 30 since September. Every merge ships itself.',
+			line: 'A main-branch build has run every 70 minutes, around the clock, since the first Buildkite pipeline went live on 11 September. Every merge ships itself.',
+			items: [
+				{
+					label: '2,157 deploys',
+					text: 'in 105 days, out of 3,356 builds across 43 pipelines'
+				},
+				{
+					label: '10 → 30 commits a day',
+					text: 'about 10 a day in January–May, about 30 since September'
+				}
+			],
 			links: [{ href: '/projects/agent-dev-architecture#control-loops', label: 'How it runs' }],
 			color: '#38bdf8'
 		},
@@ -74,7 +90,21 @@
 		{
 			kicker: 'The tool & model fabric',
 			big: '400',
-			line: 'MCPHub puts 400 tools from 30 servers behind one endpoint, grouped into sets for common workflows — core, dev, data, ops and more — so a chat is handed only the groups I choose. LiteLLM routes every model call and acts as the registry of available agents. OpenWebUI searches tool descriptions by meaning, so the model asks for a tool rather than receiving all 400 up front.',
+			line: 'Three pieces sit between the model and the work:',
+			items: [
+				{
+					label: 'MCPHub',
+					text: '400 tools from 30 servers behind one endpoint, grouped into sets for common workflows (core, dev, data, ops and more) so a chat is handed only the groups I choose'
+				},
+				{
+					label: 'LiteLLM',
+					text: 'routes every model call and acts as the registry of available agents'
+				},
+				{
+					label: 'OpenWebUI',
+					text: 'searches tool descriptions by meaning, so the model asks for a tool rather than receiving all 400 up front'
+				}
+			],
 			links: [{ href: '/projects/agent-dev-architecture#control-loops', label: 'How it runs' }],
 			color: '#38bdf8'
 		},
@@ -88,7 +118,19 @@
 		{
 			kicker: 'The enabler',
 			big: '37',
-			line: `genproj offers 37 building blocks across 12 categories — devcontainers, frameworks, CI, hosting, secrets, linting and more. Pick the ones you want and it writes the repo, including CI, secrets and a dev agent; goose recipes then take it through design, plan and execution. ${totals.genprojGenerated} of the ${totals.reposCreated} repos came from it.`,
+			line: 'genproj offers 37 building blocks across 12 categories — devcontainers, frameworks, CI, hosting, secrets, linting and more:',
+			items: [
+				{ label: 'Pick', text: 'the building blocks the project needs' },
+				{
+					label: 'Generate',
+					text: 'it writes the repo, including CI, secrets and a dev agent'
+				},
+				{
+					label: 'Run',
+					text: 'goose recipes take it through design, plan and execution'
+				}
+			],
+			outro: `${totals.genprojGenerated} of the ${totals.reposCreated} repos came from it.`,
 			links: [
 				{ href: gh('genproj'), label: 'See the code' },
 				{ href: '/projects/genproj', label: 'Read the post' }
@@ -99,7 +141,18 @@
 			kicker: 'Operating the fleet',
 			big: '2m 25s',
 			word: true,
-			line: 'Measured end to end: from one call on my phone to a running project took 2 minutes 25 seconds on a first build, and 4.6 seconds to reopen a stopped one. devopen clones the repo, builds the dev container and opens VS Code, with the agent registering itself; genproj already wrote the container, tooling and agent, so there is no setup to do. devreap shuts idle ones down; 26 sit behind one switchboard.',
+			line: 'Measured end to end: one call on my phone to a running project. genproj already wrote the container, tooling and agent, so there is no setup to do:',
+			items: [
+				{
+					label: 'First build — 2m 25s',
+					text: 'devopen clones the repo, builds the dev container and opens VS Code, with the agent registering itself'
+				},
+				{ label: 'Reopen — 4.6 s', text: 'a stopped container comes back' },
+				{
+					label: 'Shutdown — devreap',
+					text: 'shuts idle ones down; 26 sit behind one switchboard'
+				}
+			],
 			links: [
 				{ href: gh('devopen'), label: 'devopen' },
 				{ href: gh('devreap'), label: 'devreap' }
@@ -109,14 +162,38 @@
 		{
 			kicker: 'Hardware projects',
 			big: '3',
-			line: 'The same setup made three projects with hardware cheap to try: a 4K camera in the window to capture traffic for a prediction model, a webcam over the workbench so an agent can help with soldering, and a card reader on an iPad for a three-year-old’s toy shop.',
+			line: 'The same setup made three projects with hardware cheap to try:',
+			items: [
+				{
+					label: 'Traffic camera',
+					text: 'a 4K camera in the window, capturing traffic to train a prediction model'
+				},
+				{
+					label: 'Soldering webcam',
+					text: 'a webcam over the workbench so an agent can help with soldering'
+				},
+				{
+					label: 'Toddler toy shop',
+					text: 'a card reader on an iPad for a three-year-old’s shop'
+				}
+			],
 			links: [{ href: '/projects/stripe-toddler', label: 'Read the toddler POS post' }],
 			color: '#34d399'
 		},
 		{
 			kicker: 'A new interface',
 			big: '2',
-			line: 'A camera and a microphone pointed at the workbench give the setup two new senses. I can talk to an agent while soldering and it can see the circuit board I am working on — the camera is exposed as MCP tools an agent can call, and the voice runs through the same chat. It is a different way to work: hands on the board, agent in the room.',
+			line: 'A camera and a microphone pointed at the workbench give the setup two new senses — hands on the board, agent in the room:',
+			items: [
+				{
+					label: 'Microphone',
+					text: 'talk to an agent while soldering, through the same chat'
+				},
+				{
+					label: 'Camera',
+					text: 'the agent can see the circuit board I am working on; the camera is exposed as MCP tools an agent can call'
+				}
+			],
 			links: [{ href: gh('desk-camera-mcp'), label: 'See the code' }],
 			color: '#a78bfa'
 		},
@@ -134,7 +211,13 @@
 		{
 			kicker: 'Unstructured data',
 			big: '1,691',
-			line: '1,691 Stratechery emails from ten years, kept as raw MIME and turned into something searchable. The point was learning the techniques: BM25 keyword ranking, embeddings for vector search, and facets over companies and people. The agent setup made new approaches quick to try.',
+			line: '1,691 Stratechery emails from ten years, kept as raw MIME and turned into something searchable. The point was learning the techniques:',
+			items: [
+				{ label: 'BM25', text: 'keyword ranking' },
+				{ label: 'Embeddings', text: 'vector search' },
+				{ label: 'Facets', text: 'over companies and people' }
+			],
+			outro: 'The agent setup made new approaches quick to try.',
 			links: [
 				{ href: 'https://stratechery.com', label: 'stratechery.com' },
 				{ href: gh('stratechery-archive'), label: 'stratechery-archive' },
@@ -146,7 +229,17 @@
 			kicker: 'The cost loop',
 			big: '<$1 / day',
 			word: true,
-			line: 'Most days this costs less than a dollar. After an autonomous assistant ran up $44 in minutes, I built the cost loop — a monitor plus the habits that keep spend low — so that could not happen quietly again: deepseek-balance checks the DeepSeek balance every five minutes, flags unusual spend and uses Phoenix traces to explain it. Three habits do the rest: tight context, off-peak hours, and DeepSeek’s price-to-quality.',
+			line: 'Most days this costs less than a dollar. After an autonomous assistant ran up $44 in minutes, I built the cost loop so it could not happen quietly again:',
+			items: [
+				{
+					label: 'Monitor',
+					text: 'deepseek-balance checks the DeepSeek balance every five minutes, flags unusual spend and uses Phoenix traces to explain it'
+				},
+				{
+					label: 'Three habits',
+					text: 'tight context, off-peak hours, and DeepSeek’s price-to-quality'
+				}
+			],
 			links: [
 				{ href: '/projects/agent-dev-architecture#control-loops', label: 'The control loops' },
 				{ href: gh('deepseek-balance'), label: 'deepseek-balance' },
@@ -237,8 +330,11 @@
 						{/each}
 					</ul>
 				{/if}
+				{#if c.outro}
+					<p class="line outro rise" style="--d:270ms">{c.outro}</p>
+				{/if}
 				{#if c.links}
-					<p class="links rise" style="--d:280ms">
+					<p class="links rise" style="--d:330ms">
 						{#each c.links as l}
 							<a
 								class="text-c"
@@ -363,7 +459,7 @@
 	}
 	.classes {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
 		gap: 0.9rem 1.5rem;
 		max-width: 42rem;
 		margin: 0.5rem 0 0;
@@ -391,6 +487,11 @@
 			grid-template-columns: 1fr;
 			gap: 0.6rem;
 		}
+	}
+	.outro {
+		margin-top: 0.6rem;
+		font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+		color: #c4c4cc;
 	}
 	.links {
 		margin: 0.75rem 0 0;
