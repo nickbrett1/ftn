@@ -75,6 +75,16 @@
 			color: '#fbbf24'
 		},
 		{
+			kicker: 'The enabler',
+			big: '37',
+			line: `genproj offers 37 building blocks across 12 categories — devcontainers, frameworks, CI, hosting, secrets, linting and more. Pick the ones you want and it writes the repo, including CI, secrets and a dev agent; goose recipes then take it through design, plan and execution. ${totals.genprojGenerated} of the ${totals.reposCreated} repos came from it.`,
+			links: [
+				{ href: gh('genproj'), label: 'See the code' },
+				{ href: '/projects/genproj', label: 'Read the post' }
+			],
+			color: '#fbbf24'
+		},
+		{
 			kicker: 'Operating the fleet',
 			big: '2m 25s',
 			word: true,
@@ -82,16 +92,6 @@
 			links: [
 				{ href: gh('devopen'), label: 'devopen' },
 				{ href: gh('devreap'), label: 'devreap' }
-			],
-			color: '#fbbf24'
-		},
-		{
-			kicker: 'The enabler',
-			big: '37',
-			line: `genproj offers 37 building blocks across 12 categories — devcontainers, frameworks, CI, hosting, secrets, linting and more. Pick the ones you want and it writes the repo, including CI, secrets and a dev agent; goose recipes then take it through design, plan and execution. ${totals.genprojGenerated} of the ${totals.reposCreated} repos came from it.`,
-			links: [
-				{ href: gh('genproj'), label: 'See the code' },
-				{ href: '/projects/genproj', label: 'Read the post' }
 			],
 			color: '#fbbf24'
 		},
