@@ -74,7 +74,7 @@
 		{
 			kicker: 'The tool & model fabric',
 			big: '400',
-			line: 'MCPHub puts 400 tools from 30 servers behind one endpoint, grouped so a chat only sees the tools it needs. LiteLLM routes every model call and keeps the list of agents. OpenWebUI searches tool descriptions by meaning, so the model asks for a tool instead of receiving all 400 up front.',
+			line: 'MCPHub puts 400 tools from 30 servers behind one endpoint, grouped into sets for common workflows — core, dev, data, ops and more — so a chat is handed only the groups I choose. LiteLLM routes every model call and acts as the registry of available agents. OpenWebUI searches tool descriptions by meaning, so the model asks for a tool rather than receiving all 400 up front.',
 			links: [{ href: '/projects/agent-dev-architecture#control-loops', label: 'How it runs' }],
 			color: '#38bdf8'
 		},
