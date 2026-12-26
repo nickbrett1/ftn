@@ -18,9 +18,7 @@
 		<h1 class="text-3xl font-bold text-white text-center my-8">Agent Development Architecture</h1>
 
 		<div class="max-w-3xl mx-auto mb-10 text-center text-gray-300 space-y-3">
-			<p class="text-lg">
-				The environment I use every day to design, build and run software with agents.
-			</p>
+			<p class="text-lg">The environment I use to design, build and run software with agents.</p>
 			<p>
 				Intent enters through the <strong class="text-emerald-400">human ↔ agent interface</strong>.
 				An <strong class="text-emerald-400">agent fabric</strong> of tools, models, agents and
@@ -46,17 +44,21 @@
 				Related reading:
 				<a
 					href="/projects/building-with-ai"
-					class="text-emerald-400 hover:text-emerald-300 underline">Building with AI Agents</a
+					class="text-emerald-400 hover:text-emerald-300 underline"
 				>
+					Building with AI Agents
+				</a>
 				·
-				<a href="/projects/speckit-dev" class="text-emerald-400 hover:text-emerald-300 underline"
-					>Vibe Coding with Spec Kit</a
-				>
+				<a href="/projects/speckit-dev" class="text-emerald-400 hover:text-emerald-300 underline">
+					Vibe Coding with Spec Kit
+				</a>
 				·
 				<a
 					href="/projects/agent-charges-surprise"
-					class="text-emerald-400 hover:text-emerald-300 underline">Runaway AI Agents</a
+					class="text-emerald-400 hover:text-emerald-300 underline"
 				>
+					Runaway AI Agents
+				</a>
 			</p>
 		</div>
 	</main>

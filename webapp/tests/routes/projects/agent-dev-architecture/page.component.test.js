@@ -24,9 +24,7 @@ describe('Agent Dev Architecture Page', () => {
 	it('explains the superstructure', () => {
 		render(Page);
 		expect(
-			screen.getByText(
-				'The environment I use every day to design, build and run software with agents.'
-			)
+			screen.getByText('The environment I use to design, build and run software with agents.')
 		).toBeInTheDocument();
 		expect(screen.getByText(/turns it into work/i)).toBeInTheDocument();
 	});
