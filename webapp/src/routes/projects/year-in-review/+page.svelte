@@ -28,7 +28,7 @@
 		{
 			kicker: 'A year in review',
 			big: String(data.year),
-			line: 'The short version of 2026: a tenfold jump in new projects, the agent tooling and fleet that made that pace possible, and the range of things it was used to build.',
+			line: 'The short version of 2026: a tenfold jump in new side projects, the agent tooling and fleet that made that pace possible, and the range of things it was used to build.',
 			color: '#34d399'
 		},
 		{
