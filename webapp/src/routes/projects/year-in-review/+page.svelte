@@ -49,7 +49,7 @@
 			kicker: 'The deploy tooling',
 			big: 'every 70 min',
 			word: true,
-			line: 'A main-branch build has run every 70 minutes, around the clock, since the first Buildkite pipeline went live on 11 September. Every merge ships itself.',
+			line: 'On average, a main-branch build has run every 70 minutes, around the clock, since the first Buildkite pipeline went live on 11 September. Every merge ships itself.',
 			items: [
 				{
 					label: '2,157 deploys',
@@ -320,7 +320,7 @@
 	<title>2026 — swipe the year</title>
 	<meta
 		name="description"
-		content="Swipe through 2026: 46 public repos, a fleet of 31 dev agents, a deploy every 70 minutes, and a wider spread of projects than ever."
+		content="Swipe through 2026: 46 public repos, a fleet of 31 dev agents, a deploy about every 70 minutes, and a wider spread of projects than ever."
 	/>
 </svelte:head>
 
