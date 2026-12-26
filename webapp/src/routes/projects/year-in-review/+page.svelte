@@ -146,7 +146,7 @@
 		{
 			kicker: 'See you in 2027',
 			big: '2027',
-			line: '2026 left me with a platform that helped me build more, learn more and have more fun. Here’s to more of that in 2027. Everything, as a list, is at /2026/all.',
+			line: '2026 left me with a platform that helped me build more, learn more and have more fun. Here’s to more of that in 2027.',
 			links: [
 				{ href: '/2026', label: 'Open the deck' },
 				{ href: '/2026/all', label: 'All the numbers' }
