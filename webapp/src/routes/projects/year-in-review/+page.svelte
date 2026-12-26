@@ -145,7 +145,7 @@
 			links: [
 				{ href: 'https://github.com/block/goose', label: 'goose' },
 				{ href: gh('genproj'), label: 'See the code' },
-				{ href: '/projects/genproj', label: 'Read the post' }
+				{ href: '/projects/genproj', label: 'Try the genproj demo' }
 			],
 			color: '#fbbf24'
 		},
