@@ -177,7 +177,7 @@
 						tagline: 'The agent runtime',
 						summary: 'One long-lived goose per dev container and per host.',
 						description:
-							'Goose is the agent runtime. Each dev container hosts a scoped agent (e.g. ftn-dev, data-scout-dev) with its own turn ceiling, and long-lived goose agents also run on ryzen, the NAS, Mac Studio and tiny. Tools arrive through MCPHub, and subagents plus recipes come from the goose recipes repo (design-project, generate-plan, scaffold-project, execute-plan, validate-spec).',
+							'Goose is the agent runtime. Each dev container hosts a scoped agent (e.g. ftn-dev, data-scout-dev) with its own turn ceiling, and long-lived goose agents also run on the hosts. Tools arrive through MCPHub, and subagents plus recipes come from the goose recipes repo (design-project, generate-plan, scaffold-project, execute-plan, validate-spec).',
 						examples: 'goose · A2A protocol · per-container & per-host agents',
 						icon: 'M12 2a2 2 0 0 1 2 2v1h2a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h2V4a2 2 0 0 1 2-2z M9 11h.01 M15 11h.01 M9 15h6',
 						links: []
@@ -294,7 +294,7 @@
 				tagline: 'Buildkite + Watchtower + Dagu/restic',
 				summary: 'CI builds, automatic image updates and scheduled backups.',
 				description:
-					'Buildkite builds and deploys my projects (including this site); Watchtower auto-updates container images with opt-in labels; Dagu schedules backups, container-watch and watchdogs, and restic snapshots container state to the NAS (with backup-dash). Together they keep the agent fleet current and make the infra stack rebuildable.',
+					'Buildkite builds and deploys my projects (including this site); Watchtower auto-updates container images with opt-in labels; Dagu schedules backups, container-watch and watchdogs, and restic snapshots container state (with backup-dash). Together they keep the agent fleet current and make the infra stack rebuildable.',
 				examples: 'Buildkite · Watchtower · Dagu · restic · backup-dash',
 				icon: 'M21 12a9 9 0 1 1-3-6.7 M21 3v6h-6',
 				links: []
@@ -327,8 +327,8 @@
 				tagline: 'Docker, on a few small machines',
 				summary: 'Every component is a container; the hosts are deliberately interchangeable.',
 				description:
-					'Everything runs as a Docker container across a small fleet. A low-power N150 mini PC is the target home for connectivity services (OpenWebUI, LiteLLM, MCPHub, Phoenix; the migration off ryzen is in progress as of Dec 2026). ryzen (UM790 Pro, 65GB) runs project code, Buildkite and experimental containers; the Synology NAS holds restic backups and large datasets; Mac Studio and tiny add desktop/dev containers and the camera/radio rig. The hosts matter less than the contract: every component is a container on the tailnet.',
-				examples: 'Docker · N150 infra box · ryzen UM790 · NAS · Mac Studio · tiny',
+					'Everything runs as a Docker container across a small fleet. Which host runs a thing is deliberately unimportant — connectivity services, project code, CI and backups can move between machines without changing the contract. What matters is that every component is a container on the tailnet, so the agentic layer talks to it the same way wherever it lives.',
+				examples: 'Docker · interchangeable hosts · tailnet',
 				icon: 'M4 4h16v6H4z M4 14h16v6H4z M7 7h.01 M7 17h.01',
 				links: []
 			}
