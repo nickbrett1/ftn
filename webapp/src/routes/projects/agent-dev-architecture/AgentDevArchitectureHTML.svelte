@@ -83,7 +83,7 @@
 						tagline: 'Find the right MCP tool',
 						summary: 'Defers big tool specs and embeds them to retrieve the right tool.',
 						description:
-							'OpenWebUI’s built-in tool search, switched on and ranked with embeddings. Tools over the 400-char defer threshold move out of the provider tools array into an available-tools manifest; OpenWebUI then gives the model two always-eager meta-tools, search_tools(query, count) and call_tool(calls), and search_tools returns the full schema. Ranking uses Cohere Embed v5 (pro) via LiteLLM rather than BM25, so paraphrases resolve correctly: “how much memory is the box using” → dozzle container stats, “search the web for a url” → fetch, “screenshot” → camera. A small always-loaded core (notes, fetch, a2a) stays eager. ~297 specs warm up in ~4.7 s, ~120 ms per query, cached in process.',
+							'OpenWebUI’s built-in tool search, switched on and ranked with embeddings. Tools over the 400-char defer threshold move out of the provider tools array into an available-tools manifest; OpenWebUI then gives the model two always-eager meta-tools, search_tools(query, count) and call_tool(calls), and search_tools returns the full schema. Ranking uses Cohere Embed v5 (pro) via LiteLLM rather than BM25, so paraphrases resolve correctly: “how much memory is the box using” → dozzle container stats, “search the web for a url” → fetch, “screenshot” → camera. A small always-loaded core (notes, fetch, a2a) stays eager. ~297 specs are embedded once at warm-up (~4.7 s) and cached in process; each search only embeds the query text (~120 ms).',
 						examples:
 							'deferred manifest · search_tools / call_tool · cohere/embed-v5.0 · always_loaded',
 						icon: 'M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16z M21 21l-4.35-4.35 M11 7v8 M7 11h8',
@@ -115,7 +115,7 @@
 						tagline: 'Unified gateway & registry',
 						summary: 'One gateway for chat, embeddings and the agent registry.',
 						description:
-							'Every LLM and embedding call goes through LiteLLM so I can track usage, attribute cost and switch models without changing clients. I lean on DeepSeek models for their cost-to-performance, and the same gateway serves Cohere Embed v5 for tool search (2048-dim, ~120 ms per query). LiteLLM is also the agent registry: each dev container agent registers its card URL here, and the a2a MCP proxies discovery and calls to that registry.',
+							'Every LLM and embedding call goes through LiteLLM so I can track usage, attribute cost and switch models without changing clients. I lean on DeepSeek models for their cost-to-performance, and the same gateway serves Cohere Embed v5 for tool search: the ~297 tool specs are embedded once at warm-up and cached, and only the search text is embedded per lookup (2048-dim, ~120 ms). LiteLLM is also the agent registry: each dev container agent registers its card URL here, and the a2a MCP proxies discovery and calls to that registry.',
 						examples: 'DeepSeek · Cohere Embed v5 · model routing · /v1/agents',
 						icon: 'M6 3v6a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3v6 M4 3h4 M16 21h4 M3 12h3 M18 12h3',
 						links: [
@@ -146,8 +146,8 @@
 						tagline: 'Semantic ranking',
 						summary: 'Embeds deferred tool specs so tool search understands paraphrases.',
 						description:
-							'Cohere Embed v5 (pro) via LiteLLM ranks the deferred MCP tool specs for OpenWebUI’s tool search. On the ~297-tool deferred set it beat BM25 on paraphrased requests, and the -fast model was noticeably noisier (generic “hub” tools surfaced for unrelated queries). 2048-dim; warm-up embeds ~297 specs (~103k tokens) in 4.7 s, then ~120 ms per query, with an in-process vector cache keyed on spec text.',
-						examples: 'cohere/embed-v5.0 · 2048-dim · via LiteLLM · ~120 ms/query',
+							'Cohere Embed v5 (pro) via LiteLLM ranks the deferred MCP tool specs for OpenWebUI’s tool search. On the ~297-tool deferred set it beat BM25 on paraphrased requests, and the -fast model was noticeably noisier (generic “hub” tools surfaced for unrelated queries). 2048-dim; warm-up embeds ~297 specs (~103k tokens) once in 4.7 s and caches them in process (keyed on spec text), then each search embeds only the query text (~120 ms).',
+						examples: 'cohere/embed-v5.0 · 2048-dim · via LiteLLM · ~120 ms/search',
 						icon: 'M5 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z M19 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4z M7 8l10 8 M19 8h.01 M5 16h.01',
 						links: []
 					}
