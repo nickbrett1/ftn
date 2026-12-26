@@ -28,7 +28,7 @@
 		{
 			kicker: 'A year in review',
 			big: String(data.year),
-			line: 'How the year worked: a step change in what got built, a wider spread of projects than ever, and the agent-driven tooling that made it all possible.',
+			line: 'The short version of 2026: a tenfold jump in new projects, the agent tooling and fleet that made that pace possible, and the range of things it was used to build.',
 			color: '#34d399'
 		},
 		{
