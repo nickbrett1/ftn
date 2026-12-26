@@ -134,8 +134,8 @@
 						tagline: 'Default reasoning engine',
 						summary: 'DeepSeek models chosen for cost-to-performance.',
 						description:
-							'DeepSeek models are my default chat model (base deepseek-v4-flash, 1M context), chosen for cost-to-performance. Phoenix traces and DeepSeek-balance keep an eye on what they cost, and LiteLLM makes switching presets or providers a configuration change. The model is deliberately behind a gateway so choosing a different one never changes the architecture above it. DeepSeek is text-only, so LiteLLM’s image router sends any request whose latest message contains an image to Gemini Flash (google/gemini-flash-latest) and strips images out of older history so text turns are not billed for vision. That route sits behind a kill-switch and is off at the moment while the Gemini credit is topped up.',
-						examples: 'deepseek-v4-flash · 1M context · gemini-flash for images',
+							'DeepSeek models are my default chat model (base deepseek-v4-flash, 1M context), chosen for cost-to-performance. Phoenix traces and DeepSeek-balance keep an eye on what they cost, and LiteLLM makes switching presets or providers a configuration change. The model is deliberately behind a gateway so choosing a different one never changes the architecture above it.',
+						examples: 'deepseek-v4-flash · 1M context · cost / performance',
 						icon: 'M9 3h6v3h3v3h3v6h-3v3h-3v3H9v-3H6v-3H3V9h3V6h3z M9 9h6v6H9z',
 						links: []
 					},
