@@ -76,8 +76,9 @@
 		},
 		{
 			kicker: 'Operating the fleet',
-			big: '26',
-			line: 'One call from an iPhone clones a repo, builds its devcontainer and opens VS Code, with the agent registering itself automatically. devreap shuts the idle ones down. 26 dev containers, one switchboard.',
+			big: 'one call',
+			word: true,
+			line: 'devopen turns a repo into a working project from my phone in one call — clone, build the dev container, open VS Code, and the agent registers itself. A first build takes a few minutes; reopening a cached one is near-instant. There is no setup to do, because genproj already wrote the container, tooling and agent. devreap shuts idle ones down; 26 sit behind one switchboard.',
 			links: [
 				{ href: gh('devopen'), label: 'devopen' },
 				{ href: gh('devreap'), label: 'devreap' }
