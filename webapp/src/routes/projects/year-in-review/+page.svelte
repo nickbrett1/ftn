@@ -113,7 +113,7 @@
 			kicker: 'A new language',
 			big: '27k',
 			word: true,
-			line: 'Rust was the one new language this year, about 27,000 lines across the A2A node agent and the replay engine. The compiler catches mistakes a reviewer would otherwise have to find, which is why it suits agent-written code. Before 2026, every repo was JavaScript or shell.',
+			line: 'Rust was the one new language this year, about 27,000 lines across the A2A node agent and the replay engine. The compiler catches mistakes a reviewer would otherwise have to find, which is why it suits agent-written code. Before 2026 the code was mostly JavaScript, with some Python; Rust was new.',
 			links: [
 				{ href: gh('replay-feed'), label: 'replay-feed' },
 				{ href: gh('a2a-goose'), label: 'a2a-goose' }
