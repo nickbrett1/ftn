@@ -50,7 +50,7 @@
 		{
 			kicker: 'The agent fleet',
 			big: '3',
-			line: `${totals.agents} agents, deliberately split into three classes. Project agents live one per repo in a sandboxed dev container with that project’s code, tests and tools. Host agents live one per home server and handle deployment and machine management. Workflow agents are the ones I start myself, like data-sourcing-agent and data-download, to go and do a job such as finding a dataset. Each class has its own role and permissions.`,
+			line: `${totals.agents} agents, in three deliberately different classes. A project agent lives in each repo’s sandboxed dev container, with the code, tests and tools. A host agent lives on each home server, for deploys and machine management. Workflow agents are ones I start myself, like data-sourcing-agent and data-download, to go and find a dataset. Same fleet, clearly separated roles.`,
 			links: [
 				{ href: gh('a2a-goose'), label: 'How the fleet is wired' },
 				{ href: '/projects/agent-dev-architecture', label: 'See the architecture' }
