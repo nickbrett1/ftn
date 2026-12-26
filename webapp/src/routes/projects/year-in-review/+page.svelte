@@ -123,8 +123,9 @@
 		{
 			kicker: 'Unstructured data',
 			big: '1,691',
-			line: '1,691 Stratechery emails from ten years, kept as raw MIME and made searchable by full text, company and person. It was the first pipeline that started from a pile of text rather than an API.',
+			line: '1,691 Stratechery emails from ten years, kept as raw MIME and turned into something searchable. The point was learning the techniques: BM25 keyword ranking, embeddings for vector search, and facets over companies and people. It was the first pipeline that started from a pile of text rather than an API — and the agent setup made new approaches quick to try.',
 			links: [
+				{ href: 'https://stratechery.com', label: 'stratechery.com' },
 				{ href: gh('stratechery-archive'), label: 'stratechery-archive' },
 				{ href: gh('stratechery-search'), label: 'stratechery-search' }
 			],
@@ -134,7 +135,7 @@
 			kicker: 'The cost loop',
 			big: '<$1 / day',
 			word: true,
-			line: 'Most days this costs less than a dollar. deepseek-balance checks the DeepSeek balance every five minutes and flags unusual spend, with Phoenix tracing to explain it. Three habits keep the bill down: tight context, off-peak hours, and DeepSeek’s price-to-quality. It caught a $44 runaway assistant once.',
+			line: 'Most days this costs less than a dollar. After an autonomous assistant ran up $44 in minutes, I built the cost loop so that could not happen quietly again: deepseek-balance checks the DeepSeek balance every five minutes and flags unusual spend, with Phoenix tracing to explain it. Three habits keep the bill down: tight context, off-peak hours, and DeepSeek’s price-to-quality.',
 			links: [
 				{ href: gh('deepseek-balance'), label: 'deepseek-balance' },
 				{ href: '/projects/agent-charges-surprise', label: 'The $44 post' }
@@ -144,7 +145,7 @@
 		{
 			kicker: 'See you in 2027',
 			big: '2027',
-			line: 'The point of 2026 was to make next year’s projects cheap to try — cheaper to start, cheaper to run, cheaper to keep running. So in 2027, keep building. Everything, as a list, is at /2026/all.',
+			line: 'There wasn’t really a plan. What there was, by the end, was a platform that helped me build more, learn more and have more fun. Here’s to more of that in 2027. Everything, as a list, is at /2026/all.',
 			links: [
 				{ href: '/2026', label: 'Open the deck' },
 				{ href: '/2026/all', label: 'All the numbers' }
