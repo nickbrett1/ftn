@@ -14,7 +14,7 @@
 				tagline: 'Main conversational surface',
 				summary: 'Presets over MCP groups, with embeddings-based tool search.',
 				description:
-					"My daily driver. Chat presets map to different MCP tool groups (core, dev, data, media, ops, design, llm-cost) plus an 'all' preset that can reach every group's tools (~400 in total). Native tool search moves large tool specs into an available-tools manifest and retrieves the right one with search_tools + call_tool, ranked by Cohere Embed v5 via LiteLLM. Every group also carries the a2a tools to list and call agents, so a chat can escalate into a deeper agent workflow. SearXNG gives the models structured web search and open-terminal gives them a code sandbox.",
+					"My daily driver. Chat presets map to different MCP tool groups (core, dev, data, media, ops, design, llm-cost) plus an 'all' preset that can reach every group's tools (~400 in total). OpenWebUI's built-in tool search moves large tool specs into an available-tools manifest and lets the model retrieve the right one through OpenWebUI's two always-loaded meta-tools, search_tools and call_tool, ranked by Cohere Embed v5 via LiteLLM. Every group also carries the a2a tools to list and call agents, so a chat can escalate into a deeper agent workflow. SearXNG gives the models structured web search and open-terminal gives them a code sandbox.",
 				examples: 'presets + all · tool search (embeddings) · SearXNG · open-terminal',
 				icon: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
 				links: [
@@ -83,7 +83,7 @@
 						tagline: 'Find the right MCP tool',
 						summary: 'Defers big tool specs and embeds them to retrieve the right tool.',
 						description:
-							'OpenWebUI native tool search, switched on and ranked with embeddings. Tools over the 400-char defer threshold move out of the provider tools array into an available-tools manifest; the model gets two always-eager meta-tools, search_tools(query, count) and call_tool(calls), and search_tools returns the full schema. Ranking uses Cohere Embed v5 (pro) via LiteLLM rather than BM25, so paraphrases resolve correctly: “how much memory is the box using” → dozzle container stats, “search the web for a url” → fetch, “screenshot” → camera. A small always-loaded core (notes, fetch, a2a) stays eager. ~297 specs warm up in ~4.7 s, ~120 ms per query, cached in process.',
+							'OpenWebUI’s built-in tool search, switched on and ranked with embeddings. Tools over the 400-char defer threshold move out of the provider tools array into an available-tools manifest; OpenWebUI then gives the model two always-eager meta-tools, search_tools(query, count) and call_tool(calls), and search_tools returns the full schema. Ranking uses Cohere Embed v5 (pro) via LiteLLM rather than BM25, so paraphrases resolve correctly: “how much memory is the box using” → dozzle container stats, “search the web for a url” → fetch, “screenshot” → camera. A small always-loaded core (notes, fetch, a2a) stays eager. ~297 specs warm up in ~4.7 s, ~120 ms per query, cached in process.',
 						examples:
 							'deferred manifest · search_tools / call_tool · cohere/embed-v5.0 · always_loaded',
 						icon: 'M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16z M21 21l-4.35-4.35 M11 7v8 M7 11h8',
