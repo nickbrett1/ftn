@@ -497,7 +497,7 @@
 	</div>
 
 	<!-- 03 Control loops -->
-	<section aria-label="Control loops">
+	<section id="control-loops" aria-label="Control loops" class="scroll-mt-24">
 		{@render sectionHeader('03', 'Control loops', 'What builds and maintains it')}
 		<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 			{#each data.loops as item (item.id)}

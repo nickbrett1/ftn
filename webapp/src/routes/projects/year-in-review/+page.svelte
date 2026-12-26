@@ -135,8 +135,9 @@
 			kicker: 'The cost loop',
 			big: '<$1 / day',
 			word: true,
-			line: 'Most days this costs less than a dollar. After an autonomous assistant ran up $44 in minutes, I built the cost loop so that could not happen quietly again: deepseek-balance checks the DeepSeek balance every five minutes and flags unusual spend, with Phoenix tracing to explain it. Three habits keep the bill down: tight context, off-peak hours, and DeepSeek’s price-to-quality.',
+			line: 'Most days this costs less than a dollar. After an autonomous assistant ran up $44 in minutes, I built the cost loop — a monitor plus the habits that keep spend low — so that could not happen quietly again: deepseek-balance checks the DeepSeek balance every five minutes, flags unusual spend and uses Phoenix traces to explain it. Three habits do the rest: tight context, off-peak hours, and DeepSeek’s price-to-quality.',
 			links: [
+				{ href: '/projects/agent-dev-architecture#control-loops', label: 'The control loops' },
 				{ href: gh('deepseek-balance'), label: 'deepseek-balance' },
 				{ href: '/projects/agent-charges-surprise', label: 'The $44 post' }
 			],
