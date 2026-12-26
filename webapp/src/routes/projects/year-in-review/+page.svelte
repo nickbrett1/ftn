@@ -50,7 +50,21 @@
 		{
 			kicker: 'The agent fleet',
 			big: '3',
-			line: `${totals.agents} agents, in three deliberately different classes. A project agent lives in each repo’s sandboxed dev container, with the code, tests and tools. A host agent lives on each home server, for deploys and machine management. Workflow agents are ones I start myself, like data-sourcing-agent and data-download, to go and find a dataset. Same fleet, clearly separated roles.`,
+			line: `${totals.agents} agents, in three deliberately different classes:`,
+			items: [
+				{
+					label: 'Project agent',
+					text: 'lives in each repo’s sandboxed dev container, with the code, tests and tools'
+				},
+				{
+					label: 'Host agent',
+					text: 'lives on each home server, for deploys and machine management'
+				},
+				{
+					label: 'Workflow agent',
+					text: 'started by hand for a job, like data-sourcing-agent and data-download to go and find a dataset'
+				}
+			],
 			links: [
 				{ href: gh('a2a-goose'), label: 'How the fleet is wired' },
 				{ href: '/projects/agent-dev-architecture', label: 'See the architecture' }
@@ -213,6 +227,16 @@
 				<p class="kicker rise" style="--d:0ms">{c.kicker}</p>
 				<p class="big rise" class:word={c.word} style="--d:60ms">{c.big}</p>
 				<p class="line rise" style="--d:180ms">{c.line}</p>
+				{#if c.items}
+					<ul class="classes rise" style="--d:230ms">
+						{#each c.items as it}
+							<li>
+								<strong>{it.label}</strong>
+								<span>{it.text}</span>
+							</li>
+						{/each}
+					</ul>
+				{/if}
 				{#if c.links}
 					<p class="links rise" style="--d:280ms">
 						{#each c.links as l}
@@ -336,6 +360,37 @@
 		max-width: 34rem;
 		font-size: clamp(1.05rem, 2.2vw, 1.5rem);
 		color: #e4e4e7;
+	}
+	.classes {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0.9rem 1.5rem;
+		max-width: 42rem;
+		margin: 0.5rem 0 0;
+		padding: 0;
+		list-style: none;
+		text-align: left;
+	}
+	.classes li {
+		padding-left: 0.65rem;
+		border-left: 2px solid var(--c, #38bdf8);
+		font-size: clamp(0.85rem, 1.4vw, 1rem);
+		line-height: 1.4;
+		color: #d4d4d8;
+	}
+	.classes strong {
+		display: block;
+		margin-bottom: 0.15rem;
+		font-size: 0.75rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--c, #38bdf8);
+	}
+	@media (max-width: 640px) {
+		.classes {
+			grid-template-columns: 1fr;
+			gap: 0.6rem;
+		}
 	}
 	.links {
 		margin: 0.75rem 0 0;
