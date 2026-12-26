@@ -52,8 +52,8 @@
 		},
 		{
 			kicker: 'The agent fleet',
-			big: String(totals.agents),
-			line: `One goose agent per devcontainer, plus four on the hosts and one app agent — ${totals.agents} in total, all reachable through one proxy. A container starts its own agent, and a restart reuses it instead of adding another. This is how the 10x was done.`,
+			big: '3',
+			line: `${totals.agents} agents, deliberately split into three classes. Project agents live one per repo in a sandboxed dev container with that project’s code, tests and tools. Host agents live one per home server and handle deployment and machine management. Workflow agents are the ones I start myself, like data-sourcing-agent and data-download, to go and do a job such as finding a dataset. Each class has its own role and permissions.`,
 			links: [
 				{ href: gh('a2a-goose'), label: 'How the fleet is wired' },
 				{ href: '/projects/agent-dev-architecture', label: 'See the architecture' }
