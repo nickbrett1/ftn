@@ -123,7 +123,7 @@
 		{
 			kicker: 'Unstructured data',
 			big: '1,691',
-			line: '1,691 Stratechery emails from ten years, kept as raw MIME and turned into something searchable. The point was learning the techniques: BM25 keyword ranking, embeddings for vector search, and facets over companies and people. It was the first pipeline that started from a pile of text rather than an API — and the agent setup made new approaches quick to try.',
+			line: '1,691 Stratechery emails from ten years, kept as raw MIME and turned into something searchable. The point was learning the techniques: BM25 keyword ranking, embeddings for vector search, and facets over companies and people. The agent setup made new approaches quick to try.',
 			links: [
 				{ href: 'https://stratechery.com', label: 'stratechery.com' },
 				{ href: gh('stratechery-archive'), label: 'stratechery-archive' },
