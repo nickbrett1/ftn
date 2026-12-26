@@ -145,7 +145,7 @@
 		{
 			kicker: 'See you in 2027',
 			big: '2027',
-			line: 'There wasn’t really a plan. What there was, by the end, was a platform that helped me build more, learn more and have more fun. Here’s to more of that in 2027. Everything, as a list, is at /2026/all.',
+			line: '2026 left me with a platform that helped me build more, learn more and have more fun. Here’s to more of that in 2027. Everything, as a list, is at /2026/all.',
 			links: [
 				{ href: '/2026', label: 'Open the deck' },
 				{ href: '/2026/all', label: 'All the numbers' }
