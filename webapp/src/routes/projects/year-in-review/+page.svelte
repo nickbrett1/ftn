@@ -76,9 +76,9 @@
 		},
 		{
 			kicker: 'Operating the fleet',
-			big: 'one call',
+			big: '2m 25s',
 			word: true,
-			line: 'devopen turns a repo into a working project from my phone in one call — clone, build the dev container, open VS Code, and the agent registers itself. A first build takes a few minutes; reopening a cached one is near-instant. There is no setup to do, because genproj already wrote the container, tooling and agent. devreap shuts idle ones down; 26 sit behind one switchboard.',
+			line: 'Measured end to end: from one call on my phone to a running project took 2 minutes 25 seconds on a first build, and 4.6 seconds to reopen a stopped one. devopen clones the repo, builds the dev container and opens VS Code, with the agent registering itself; genproj already wrote the container, tooling and agent, so there is no setup to do. devreap shuts idle ones down; 26 sit behind one switchboard.',
 			links: [
 				{ href: gh('devopen'), label: 'devopen' },
 				{ href: gh('devreap'), label: 'devreap' }
@@ -99,6 +99,7 @@
 			kicker: 'Hardware projects',
 			big: '3',
 			line: 'The same setup made three projects with hardware cheap to try: a 4K camera in the window, a webcam over the workbench and a card reader on an iPad.',
+			links: [{ href: '/projects/stripe-toddler', label: 'Read the toddler POS post' }],
 			color: '#34d399'
 		},
 		{
@@ -107,13 +108,6 @@
 			line: 'desk-camera-mcp puts a webcam over the workbench behind six tools, so an agent can look at the board it is wiring and remember what it saw.',
 			links: [{ href: gh('desk-camera-mcp'), label: 'See the code' }],
 			color: '#a78bfa'
-		},
-		{
-			kicker: 'The toddler POS',
-			big: '6',
-			line: 'stripe-toddler: a six-step point-of-sale for a three-year-old, with a Swift iPad app, barcode scanner and Stripe card reader, backed by a Rust worker. Hardware again — and a tour of Stripe.',
-			links: [{ href: '/projects/stripe-toddler', label: 'Read the post' }],
-			color: '#34d399'
 		},
 		{
 			kicker: 'A new language',
