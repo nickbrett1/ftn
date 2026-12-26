@@ -7,10 +7,6 @@
 
 	// Every number comes from 2026.json — the same file the full dashboard at /2026 reads.
 	const totals = data.totals;
-	const traffic = data.traffic.steps;
-	const accuracy = traffic.find((s) => s.value.includes('%'))?.value ?? '81%';
-	const carsPerMin = traffic.find((s) => s.value.includes('/ min'))?.value ?? '47 / min';
-	const byHand = traffic.find((s) => s.label === 'Hand count')?.value ?? '58 / min';
 
 	// The pace changed in August: repos created before it vs from it onwards.
 	const beforeAug = data.monthly
@@ -103,17 +99,6 @@
 			big: '3',
 			line: 'The same setup made three projects with hardware cheap to try: a 4K camera in the window, a webcam over the workbench and a card reader on an iPad.',
 			color: '#34d399'
-		},
-		{
-			kicker: 'Capturing traffic',
-			big: '4K',
-			word: true,
-			line: `Two projects watch the road outside the window. The camera streams 4K at 5 frames a second, keeps a rolling 90 days and guards against slipping; the counter gets ${carsPerMin.replace(' / min', '')} cars a minute at ${accuracy} accuracy, against ${byHand.replace(' / min', '')} counted by hand. The aim is a model that learns what normal looks like and predicts what comes next.`,
-			links: [
-				{ href: gh('brio-camera'), label: 'brio-camera' },
-				{ href: gh('traffic-capture'), label: 'traffic-capture' }
-			],
-			color: '#fb7185'
 		},
 		{
 			kicker: 'New sensors',
