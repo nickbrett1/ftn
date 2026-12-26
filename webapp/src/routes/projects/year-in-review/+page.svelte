@@ -35,7 +35,7 @@
 			kicker: 'The 10x year',
 			big: '10x',
 			word: true,
-			line: `From ${beforeAug} repos started in the first seven months to ${fromAug} in the last five — ten times as many, in half the time, ${totals.reposCreated} in all.`,
+			line: `From ${beforeAug} repos started in the first seven months to ${fromAug} in the last five — ten times as many in less time — ${totals.reposCreated} in all.`,
 			items: [
 				{ label: 'January–July', text: `${beforeAug} repos started in seven months` },
 				{ label: 'August–December', text: `${fromAug} repos started in five months` }
