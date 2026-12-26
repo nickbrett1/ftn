@@ -60,7 +60,10 @@
 					text: 'about 10 a day in January–May, about 30 since September'
 				}
 			],
-			links: [{ href: '/projects/agent-dev-architecture#control-loops', label: 'How it runs' }],
+			links: [
+				{ href: 'https://buildkite.com/', label: 'Buildkite' },
+				{ href: '/projects/agent-dev-architecture#control-loops', label: 'How it runs' }
+			],
 			color: '#38bdf8'
 		},
 		{
@@ -105,7 +108,12 @@
 					text: 'searches tool descriptions by meaning, so the model asks for a tool rather than receiving all 400 up front'
 				}
 			],
-			links: [{ href: '/projects/agent-dev-architecture#control-loops', label: 'How it runs' }],
+			links: [
+				{ href: 'https://github.com/samanhappy/mcphub', label: 'MCPHub' },
+				{ href: 'https://github.com/BerriAI/litellm', label: 'LiteLLM' },
+				{ href: 'https://openwebui.com/', label: 'OpenWebUI' },
+				{ href: '/projects/agent-dev-architecture#control-loops', label: 'How it runs' }
+			],
 			color: '#38bdf8'
 		},
 		{
@@ -135,6 +143,7 @@
 			],
 			outro: `${totals.genprojGenerated} of the ${totals.reposCreated} repos came from it.`,
 			links: [
+				{ href: 'https://github.com/block/goose', label: 'goose' },
 				{ href: gh('genproj'), label: 'See the code' },
 				{ href: '/projects/genproj', label: 'Read the post' }
 			],
@@ -244,6 +253,7 @@
 				}
 			],
 			links: [
+				{ href: 'https://www.deepseek.com/', label: 'DeepSeek' },
 				{ href: '/projects/agent-dev-architecture#control-loops', label: 'The control loops' },
 				{ href: gh('deepseek-balance'), label: 'deepseek-balance' },
 				{ href: '/projects/agent-charges-surprise', label: 'The $44 post' }
