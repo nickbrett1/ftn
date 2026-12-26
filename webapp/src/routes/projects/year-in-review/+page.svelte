@@ -98,7 +98,7 @@
 		{
 			kicker: 'Hardware projects',
 			big: '3',
-			line: 'The same setup made three projects with hardware cheap to try: a 4K camera in the window, a webcam over the workbench and a card reader on an iPad.',
+			line: 'The same setup made three projects with hardware cheap to try: a 4K camera in the window to capture traffic for a prediction model, a webcam over the workbench so an agent can help with soldering, and a card reader on an iPad for a three-year-old’s toy shop.',
 			links: [{ href: '/projects/stripe-toddler', label: 'Read the toddler POS post' }],
 			color: '#34d399'
 		},
