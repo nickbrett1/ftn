@@ -36,10 +36,7 @@
 			big: '10x',
 			word: true,
 			line: `From ${beforeAug} repos started in the first seven months to ${fromAug} in the last five — ten times as many, in half the time, ${totals.reposCreated} in all. The jump came in August, with the first working release of the agent fabric: a new project could spin up its own dev container with its tools and its own agent already wired in.`,
-			links: [
-				{ href: '/projects/agent-dev-architecture#agent-fabric', label: 'The agent fabric' },
-				{ href: '/2026/all', label: 'All the numbers' }
-			],
+			links: [{ href: '/projects/agent-dev-architecture#agent-fabric', label: 'The agent fabric' }],
 			color: '#34d399'
 		},
 		{
@@ -147,10 +144,6 @@
 			kicker: 'See you in 2027',
 			big: '2027',
 			line: '2026 left me with a platform that helped me build more, learn more and have more fun. Here’s to more of that in 2027.',
-			links: [
-				{ href: '/2026', label: 'Open the deck' },
-				{ href: '/2026/all', label: 'All the numbers' }
-			],
 			color: '#34d399'
 		}
 	];
@@ -249,8 +242,6 @@
 				<button class="ctl" onclick={() => go(index - 1)} disabled={index === 0}>←</button>
 				<button class="ctl" onclick={() => go(index + 1)} disabled={index === last}>→</button>
 				<span class="count">{index + 1} / {cards.length}</span>
-				<a class="ctl" href="/2026">Full deck</a>
-				<a class="ctl" href="/2026/all">All the numbers</a>
 			</div>
 		</div>
 
