@@ -5,7 +5,7 @@
 	import Fireworks from '$lib/components/Fireworks.svelte';
 	import data from '$lib/data/2026.json';
 
-	// Every number comes from 2026.json — the same file the full dashboard at /2026 reads.
+	// Every number comes from 2026.json.
 	const totals = data.totals;
 
 	// The pace changed in August: repos created before it vs from it onwards.
