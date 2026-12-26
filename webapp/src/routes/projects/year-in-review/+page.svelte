@@ -103,9 +103,9 @@
 			color: '#34d399'
 		},
 		{
-			kicker: 'New sensors',
-			big: '6',
-			line: 'desk-camera-mcp puts a webcam over the workbench behind six tools, so an agent can look at the board it is wiring and remember what it saw.',
+			kicker: 'A new interface',
+			big: '2',
+			line: 'A camera and a microphone pointed at the workbench give the setup two new senses. I can talk to an agent while soldering and it can see the circuit board I am working on — the camera is exposed as MCP tools an agent can call, and the voice runs through the same chat. It is a different way to work: hands on the board, agent in the room.',
 			links: [{ href: gh('desk-camera-mcp'), label: 'See the code' }],
 			color: '#a78bfa'
 		},
