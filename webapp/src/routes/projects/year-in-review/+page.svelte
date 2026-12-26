@@ -36,7 +36,7 @@
 			big: '10x',
 			word: true,
 			line: `From ${beforeAug} repos started in the first seven months to ${fromAug} in the last five — ten times as many, in half the time, ${totals.reposCreated} in all. The jump came in August, with the first working release of the agent fabric: a new project could spin up its own dev container with its tools and its own agent already wired in.`,
-			links: [{ href: '/projects/agent-dev-architecture#agent-fabric', label: 'The agent fabric' }],
+			links: [{ href: '/projects/agent-dev-architecture', label: 'The architecture' }],
 			color: '#34d399'
 		},
 		{
@@ -44,7 +44,7 @@
 			big: 'every 70 min',
 			word: true,
 			line: 'A main-branch build has run every 70 minutes, around the clock, since the first Buildkite pipeline went live on 11 September: 2,157 deploys in 105 days, out of 3,356 builds across 43 pipelines. Commits sped up too, from about 10 a day in January–May to about 30 since September. Every merge ships itself.',
-			links: [{ href: '/projects/agent-dev-architecture', label: 'See the architecture' }],
+			links: [{ href: '/projects/agent-dev-architecture#control-loops', label: 'How it runs' }],
 			color: '#38bdf8'
 		},
 		{
@@ -61,7 +61,7 @@
 			kicker: 'The tool & model fabric',
 			big: '400',
 			line: 'MCPHub puts 400 tools from 30 servers behind one endpoint, grouped so a chat only sees the tools it needs. LiteLLM routes every model call and keeps the list of agents. OpenWebUI searches tool descriptions by meaning, so the model asks for a tool instead of receiving all 400 up front.',
-			links: [{ href: '/projects/agent-dev-architecture', label: 'See the architecture' }],
+			links: [{ href: '/projects/agent-dev-architecture#control-loops', label: 'How it runs' }],
 			color: '#38bdf8'
 		},
 		{
