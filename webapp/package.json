@@ -99,7 +99,7 @@
 		"postcss": "^8.5.29",
 		"prettier": "^3.9.9",
 		"prettier-plugin-svelte": "^4.1.1",
-		"proxy-agent": "^8.0.2",
+		"proxy-agent": "^8.0.3",
 		"rehype-mermaid": "^3.0.0",
 		"remark-footnotes": "2.0",
 		"remark-gfm": "^4.0.1",
