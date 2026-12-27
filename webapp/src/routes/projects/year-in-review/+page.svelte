@@ -122,8 +122,9 @@
 		},
 		{
 			kicker: 'The shared state',
-			big: String(totals.notes),
-			line: `${totals.notes} notes in one Obsidian vault that agents read and write through nine tools. Agents record work as they go, and a note's path comes from its project and type, so after a timeout the next run finds the note and picks up where it left off. LiveSync copies the vault to my desktop and phone so the notes are available offline. It is the memory the whole setup shares.`,
+			big: '3 a day',
+			word: true,
+			line: `${totals.notes} notes in one Obsidian vault that agents read and write through nine tools — about three new notes a day since notes-mcp went live in October. Agents record work as they go, and a note's path comes from its project and type, so after a timeout the next run finds the note and picks up where it left off. LiveSync copies the vault to my desktop and phone so the notes are available offline. It is the memory the whole setup shares.`,
 			links: [
 				{ href: 'https://obsidian.md', label: 'Obsidian' },
 				{ href: gh('notes-mcp'), label: 'See the code' }
