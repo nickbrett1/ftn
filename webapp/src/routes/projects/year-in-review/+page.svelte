@@ -41,7 +41,7 @@
 				{ label: 'August–December', text: `${fromAug} repos started in five months` }
 			],
 			outro:
-				'The jump came in August, with the first working release of the agent fabric: a new project could spin up its own dev container with its tools and its own agent already wired in.',
+				'The jump came in August, with the first working release of my agent fabric: a new project could spin up its own dev container with its tools and its own agent already wired in.',
 			links: [{ href: '/projects/agent-dev-architecture', label: 'The architecture' }],
 			color: '#34d399'
 		},
@@ -88,10 +88,7 @@
 					text: 'started by hand for a job, like data-sourcing-agent and data-download to go and find a dataset'
 				}
 			],
-			links: [
-				{ href: gh('a2a-goose'), label: 'How the fleet is wired' },
-				{ href: '/projects/agent-dev-architecture', label: 'See the architecture' }
-			],
+			links: [{ href: '/projects/agent-dev-architecture', label: 'See the architecture' }],
 			color: '#38bdf8'
 		},
 		{
@@ -147,7 +144,6 @@
 			],
 			outro: `${totals.genprojGenerated} of the ${totals.reposCreated} repos came from it.`,
 			links: [
-				{ href: 'https://github.com/block/goose', label: 'goose' },
 				{ href: gh('genproj'), label: 'See the code' },
 				{ href: '/projects/genproj', label: 'Try the genproj demo' }
 			],
@@ -279,12 +275,22 @@
 
 	function go(i) {
 		index = Math.min(last, Math.max(0, i));
+		// Keep the current slide in the URL so browser back returns to it.
+		const url = new URL(window.location.href);
+		url.hash = index > 0 ? String(index) : '';
+		globalThis.history.replaceState(globalThis.history.state, '', url);
 	}
 
 	onMount(() => {
 		const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
 		// without JS (or with reduced motion) the cards are a plain stacked list
 		enhanced = !mq.matches;
+
+		// Restore the slide when returning from a linked page.
+		const hashIndex = Number.parseInt(window.location.hash.slice(1), 10);
+		if (Number.isInteger(hashIndex)) {
+			index = Math.min(last, Math.max(0, hashIndex));
+		}
 
 		const onKey = (e) => {
 			if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
