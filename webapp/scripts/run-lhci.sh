@@ -6,7 +6,8 @@ set -e
 if [ -f wrangler.jsonc ]; then
     echo "⚠️  Temporarily removing 'ai' binding from wrangler.jsonc for Lighthouse run..."
     cp wrangler.jsonc wrangler.jsonc.bak
-    jq 'del(.ai) | del(.env[].ai)' wrangler.jsonc.bak > wrangler.jsonc
+    # wrangler.jsonc is JSONC: strip whole-line // comments before jq (1.6 rejects them)
+    sed 's|^[[:space:]]*//.*$||' wrangler.jsonc.bak | jq 'del(.ai) | del(.env[].ai)' > wrangler.jsonc
 fi
 
 echo "🚀 Starting SvelteKit preview server..."
