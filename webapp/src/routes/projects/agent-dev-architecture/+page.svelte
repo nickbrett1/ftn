@@ -10,6 +10,18 @@
 		name="description"
 		content="How I leverage agents in my development environment: an interactive diagram of the human ↔ agent interface, the agent fabric (tools, models, agents, memory & protocol), control loops and substrate behind my agentic workflow."
 	/>
+	<meta property="og:title" content="Agent Development Architecture" />
+	<meta
+		property="og:description"
+		content="An interactive map of my agentic development environment: the human ↔ agent interface, the agent fabric, control loops and the substrate beneath."
+	/>
+	<meta
+		property="og:image"
+		content="https://fintechnick.com/projects/agent-dev-architecture/og.png"
+	/>
+	<meta property="og:url" content="https://fintechnick.com/projects/agent-dev-architecture" />
+	<meta property="og:type" content="article" />
+	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <div class="min-h-screen bg-zinc-900 flex flex-col">

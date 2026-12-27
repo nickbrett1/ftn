@@ -50,4 +50,21 @@ describe('Agent Dev Architecture Page', () => {
 		expect(screen.getByText(/current as of/i)).toBeInTheDocument();
 		expect(screen.getByText('27 December 2026')).toHaveAttribute('datetime', '2026-12-27');
 	});
+
+	it('advertises the page on social cards', () => {
+		render(Page);
+		const meta = (selector) => document.head.querySelector(selector)?.getAttribute('content');
+		expect(meta('meta[property="og:title"]')).toBe('Agent Development Architecture');
+		expect(meta('meta[property="og:description"]')).toBe(
+			'An interactive map of my agentic development environment: the human ↔ agent interface, the agent fabric, control loops and the substrate beneath.'
+		);
+		expect(meta('meta[property="og:image"]')).toBe(
+			'https://fintechnick.com/projects/agent-dev-architecture/og.png'
+		);
+		expect(meta('meta[property="og:url"]')).toBe(
+			'https://fintechnick.com/projects/agent-dev-architecture'
+		);
+		expect(meta('meta[property="og:type"]')).toBe('article');
+		expect(meta('meta[name="twitter:card"]')).toBe('summary_large_image');
+	});
 });
