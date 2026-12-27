@@ -52,8 +52,12 @@
 			line: 'On average, a main-branch build has run every 70 minutes, around the clock, since the first Buildkite pipeline went live on 11 September. Every merge ships itself.',
 			items: [
 				{
-					label: '2,157 deploys',
-					text: 'in 105 days, out of 3,356 builds across 43 pipelines'
+					label: '2,157 main-branch deploys',
+					text: 'in 105 days since 11 September'
+				},
+				{
+					label: '3,356 builds',
+					text: 'across 43 pipelines'
 				},
 				{
 					label: '10 → 30 commits a day',
