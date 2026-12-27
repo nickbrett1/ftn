@@ -194,8 +194,8 @@
 		},
 		{
 			kicker: 'A new interface',
-			big: '2',
-			line: 'A camera and a microphone pointed at the workbench give the setup two new senses — hands on the board, agent in the room:',
+			big: '3',
+			line: 'A camera, a microphone and a Stream Deck foot pedal pointed at the workbench add three new ways to work with the agent — hands on the board, the agent in the room:',
 			items: [
 				{
 					label: 'Microphone',
@@ -204,6 +204,10 @@
 				{
 					label: 'Camera',
 					text: 'the agent can see the circuit board I am working on; the camera is exposed as MCP tools an agent can call'
+				},
+				{
+					label: 'Foot pedal',
+					text: 'a Stream Deck pedal gives push-to-talk, so I can ask the agent for help with both hands busy at the bench'
 				}
 			],
 			links: [{ href: gh('desk-camera-mcp'), label: 'See the code' }],
@@ -213,7 +217,7 @@
 			kicker: 'A new language',
 			big: '27k',
 			word: true,
-			line: 'Rust was the one new language this year, about 27,000 lines across the A2A node agent and the replay engine. The compiler catches mistakes a reviewer would otherwise have to find, which is why it suits agent-written code. Before 2026 the code was mostly JavaScript, with some Python; Rust was new.',
+			line: 'Rust was the one new language this year, about 27,000 lines across the A2A node agent and the replay engine. Its compile-time checks are more comprehensive than in most other languages, giving agents a stronger way to validate their own work before it is reviewed. Before 2026 the code was mostly JavaScript, with some Python; Rust was new.',
 			links: [
 				{ href: gh('replay-feed'), label: 'replay-feed' },
 				{ href: gh('a2a-goose'), label: 'a2a-goose' }
