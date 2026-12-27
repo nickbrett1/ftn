@@ -210,7 +210,10 @@
 					text: 'a Stream Deck pedal gives push-to-talk, so I can ask the agent for help with both hands busy at the bench'
 				}
 			],
-			links: [{ href: gh('desk-camera-mcp'), label: 'See the code' }],
+			links: [
+				{ href: 'https://www.elgato.com/us/en/p/stream-deck-pedal', label: 'Stream Deck Pedal' },
+				{ href: gh('desk-camera-mcp'), label: 'See the code' }
+			],
 			color: '#a78bfa'
 		},
 		{
