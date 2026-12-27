@@ -339,6 +339,15 @@
 		name="description"
 		content="2026 in review: 46 public repos, a fleet of 31 dev agents, a deploy about every 70 minutes, and a wider spread of projects than ever."
 	/>
+	<meta property="og:title" content="2026 — A Year in Review" />
+	<meta
+		property="og:description"
+		content="A tenfold jump in side projects: the agent fabric, fleet and tooling that made it possible."
+	/>
+	<meta property="og:image" content="https://fintechnick.com/projects/year-in-review/og.png" />
+	<meta property="og:url" content="https://fintechnick.com/projects/year-in-review" />
+	<meta property="og:type" content="article" />
+	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <Header />
