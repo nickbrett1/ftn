@@ -60,7 +60,7 @@ describe('capability-template-utils', () => {
 			});
 			expect(data.mcphubDevGooseConfig).toContain('mcphub-dev');
 			expect(data.mcphubDevGooseConfig).toContain('type: streamable_http');
-			expect(data.mcphubDevGooseConfig).toContain('uri: http://nas:8781/mcp/dev');
+			expect(data.mcphubDevGooseConfig).toContain('uri: http://hub:8781/mcp/dev');
 			// AUTH-OFF end state: no headers / env_keys / envs / doppler wrapper.
 			expect(data.mcphubDevGooseConfig).not.toContain('cmd:');
 			expect(data.mcphubDevGooseConfig).not.toContain('doppler');
@@ -73,7 +73,7 @@ describe('capability-template-utils', () => {
 			// mcphub-dev is the project default toolset — not capability-gated.
 			const data = getGooseMcpConfig({ capabilities: ['devcontainer-python'] });
 			expect(data.mcphubDevGooseConfig).toContain('mcphub-dev');
-			expect(data.mcphubDevGooseConfig).toContain('http://nas:8781/mcp/dev');
+			expect(data.mcphubDevGooseConfig).toContain('http://hub:8781/mcp/dev');
 		});
 
 		it('should NOT emit the per-capability circleci stdio block (circleci arrives via dev / circleci-lite)', () => {

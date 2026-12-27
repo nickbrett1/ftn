@@ -39,13 +39,13 @@ extensions:
     type: streamable_http
     name: mcphub-dev
     enabled: true
-    uri: http://nas:8781/mcp/dev
+    uri: http://hub:8781/mcp/dev
     timeout: 300
   mcphub-dev-ui:
     type: streamable_http
     name: mcphub-dev-ui
     enabled: true
-    uri: http://nas:8781/mcp/dev-ui
+    uri: http://hub:8781/mcp/dev-ui
     timeout: 300
   chrome-devtools:
     type: stdio

@@ -174,7 +174,7 @@ function assertNoGooseEnvVarReferences(yamlFragment, key) {
  * MCPHub is now goose's single data plane. genproj no longer wires individual
  * per-capability hub-backed stdio servers — those arrive via the MCPHub `dev`
  * group, consumed as ONE auth-off `streamable_http` extension: `mcphub-dev`
- * (http://nas:8781/mcp/dev). `mcphub-dev` is ALWAYS emitted (default toolset).
+ * (http://hub:8781/mcp/dev). `mcphub-dev` is ALWAYS emitted (default toolset).
  *
  * EXCEPTIONS — capabilities whose tooling is NOT carried by the `dev` group
  * (live membership confirmed on the hub) must stay as per-capability blocks so
@@ -205,7 +205,7 @@ function getGooseMcpConfig(context) {
     type: streamable_http
     name: mcphub-dev
     enabled: true
-    uri: http://nas:8781/mcp/dev
+    uri: http://hub:8781/mcp/dev
     timeout: 300`;
 
 	// sonarqube is NOT in the `dev` group, so a sonarcloud project still gets
