@@ -31,6 +31,10 @@ describe('Agent Dev Architecture Page', () => {
 
 	it('links to related articles', () => {
 		render(Page);
+		expect(screen.getByRole('link', { name: '2026 — A Year in Review' })).toHaveAttribute(
+			'href',
+			'/projects/year-in-review'
+		);
 		expect(screen.getByRole('link', { name: 'Building with AI Agents' })).toHaveAttribute(
 			'href',
 			'/projects/building-with-ai'
@@ -39,5 +43,11 @@ describe('Agent Dev Architecture Page', () => {
 			'href',
 			'/projects/speckit-dev'
 		);
+	});
+
+	it('shows when the architecture was last reviewed', () => {
+		render(Page);
+		expect(screen.getByText(/current as of/i)).toBeInTheDocument();
+		expect(screen.getByText('27 December 2026')).toHaveAttribute('datetime', '2026-12-27');
 	});
 });

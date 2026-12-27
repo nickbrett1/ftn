@@ -26,6 +26,10 @@
 				and maintain it, on a <strong class="text-emerald-400">substrate</strong> of Tailscale and a small
 				Docker fleet.
 			</p>
+			<p class="text-sm text-gray-400">
+				Current as of <time datetime="2026-12-27">27 December 2026</time>. This is a living
+				description of the setup and will evolve as it changes.
+			</p>
 			<p class="text-sm text-gray-400 italic">
 				Click any box for details. Purple stars mark related projects.
 			</p>
@@ -42,6 +46,13 @@
 		<div class="max-w-4xl mx-auto mt-10 text-center text-gray-400 text-sm space-y-2">
 			<p>
 				Related reading:
+				<a
+					href="/projects/year-in-review"
+					class="text-emerald-400 hover:text-emerald-300 underline"
+				>
+					2026 — A Year in Review
+				</a>
+				·
 				<a
 					href="/projects/building-with-ai"
 					class="text-emerald-400 hover:text-emerald-300 underline"
