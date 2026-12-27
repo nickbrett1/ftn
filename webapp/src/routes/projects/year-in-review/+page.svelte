@@ -334,10 +334,10 @@
 </script>
 
 <svelte:head>
-	<title>2026 — swipe the year</title>
+	<title>2026 — the year in review</title>
 	<meta
 		name="description"
-		content="Swipe through 2026: 46 public repos, a fleet of 31 dev agents, a deploy about every 70 minutes, and a wider spread of projects than ever."
+		content="2026 in review: 46 public repos, a fleet of 31 dev agents, a deploy about every 70 minutes, and a wider spread of projects than ever."
 	/>
 </svelte:head>
 
