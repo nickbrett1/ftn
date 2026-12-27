@@ -42,9 +42,9 @@
 		<Card onclick={() => (globalThis.location.href = '/projects/stripe-toddler')}>
 			<div class="flex flex-col grow">
 				<div class="flex flex-row">
-					<span class="text-xl font-bold leading-none pt-2 grow"
-						>Toddler E-commerce with Stripe</span
-					>
+					<span class="text-xl font-bold leading-none pt-2 grow">
+						Toddler E-commerce with Stripe
+					</span>
 					<StoreSolid class="size-10" aria-label="Toddler E-commerce with Stripe Project" />
 				</div>
 				<p class="grow pt-5">
@@ -95,9 +95,9 @@
 		<Card onclick={() => (globalThis.location.href = '/projects/data-arch-diagram')}>
 			<div class="flex flex-col grow">
 				<div class="flex flex-row">
-					<span class="text-xl font-bold leading-none pt-2 grow"
-						>Gemini 3 Data Architecture Diagram</span
-					>
+					<span class="text-xl font-bold leading-none pt-2 grow">
+						Gemini 3 Data Architecture Diagram
+					</span>
 					<ProjectDiagramSolid class="size-10" aria-label="Data Architecture Diagram Project" />
 				</div>
 				<p class="grow pt-5">
@@ -106,26 +106,29 @@
 				</p>
 			</div>
 		</Card>
-		<Card onclick={() => (globalThis.location.href = '/projects/agent-dev-architecture')}>
-			<div class="flex flex-col grow">
-				<div class="flex flex-row">
-					<span class="text-xl font-bold leading-none pt-2 grow"
-						>Agent Development Architecture</span
-					>
-					<RobotSolid class="size-10" aria-label="Agent Development Architecture Project" />
+		<a href="/projects/agent-dev-architecture" class="flex grow">
+			<Card>
+				<div class="flex flex-col grow">
+					<div class="flex flex-row">
+						<span class="text-xl font-bold leading-none pt-2 grow">
+							Agent Development Architecture
+						</span>
+						<RobotSolid class="size-10" aria-label="Agent Development Architecture Project" />
+					</div>
+					<p class="grow pt-5">
+						An interactive map of my agentic development environment: the human ↔ agent interface,
+						the agent fabric (tools, models, agents, memory), control loops and the substrate
+						beneath.
+					</p>
 				</div>
-				<p class="grow pt-5">
-					An interactive map of my agentic development environment: the human ↔ agent interface, the
-					agent fabric (tools, models, agents, memory), control loops and the substrate beneath.
-				</p>
-			</div>
-		</Card>
+			</Card>
+		</a>
 		<Card onclick={() => (globalThis.location.href = '/projects/dbt-duckdb')}>
 			<div class="flex flex-col grow">
 				<div class="flex flex-row">
-					<span class="text-xl font-bold leading-none pt-2 grow"
-						>Modern ETL without a Data Warehouse</span
-					>
+					<span class="text-xl font-bold leading-none pt-2 grow">
+						Modern ETL without a Data Warehouse
+					</span>
 					<DatabaseSolid class="size-10" aria-label="ETL Project" />
 				</div>
 				<p class="grow pt-5">
@@ -153,9 +156,9 @@
 		>
 			<div class="flex flex-col grow">
 				<div class="flex flex-row">
-					<span class="text-xl font-bold leading-none pt-2 grow"
-						>Machine Learning for Flight Delays</span
-					>
+					<span class="text-xl font-bold leading-none pt-2 grow">
+						Machine Learning for Flight Delays
+					</span>
 					<PlaneDepartureSolid class="size-10 " aria-label="Machine Learning for Flight Delays" />
 				</div>
 				<p class="grow pt-5">
