@@ -48,6 +48,7 @@ webapp/src/routes/\+layout\.svelte run-lighthouse true
 webapp/src/routes/\+error\.svelte run-lighthouse true
 webapp/src/lib/components/(About|Contact|Experience|Footer|Header|Landing|Navbar|Projects)\.svelte run-lighthouse true
 webapp/src/app\.css run-lighthouse true
+webapp/scripts/run-lhci\.sh run-lighthouse true
 webapp/static/.* run-lighthouse true
 webapp/src/lib/icons/.* run-lighthouse true
 webapp/src/lib/images/.* run-lighthouse true

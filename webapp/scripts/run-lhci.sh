@@ -11,6 +11,16 @@ if [ -f wrangler.jsonc ]; then
 fi
 
 echo "🚀 Starting SvelteKit preview server..."
+# Disable Miniflare's dev registry. Wrangler's getPlatformProxy (used by
+# adapter-cloudflare during preview) points Miniflare at the shared dev registry
+# directory and starts a chokidar/inotify watcher on it. On a busy CI host the
+# inotify instance limit is exhausted, so the watcher throws
+# `EMFILE: too many open files, watch '.../.wrangler/registry'` and kills the
+# preview server before Lighthouse can run (build #654). An empty
+# WRANGLER_REGISTRY_PATH makes Miniflare treat the dev registry as disabled —
+# exactly what we want: preview serves a single Worker and has no need to
+# discover other wrangler dev sessions.
+export WRANGLER_REGISTRY_PATH=""
 # Start server in the background
 LIGHTHOUSE_ENABLED=true npx vite preview --host 127.0.0.1 --port 4173 &
 SERVER_PID=$!

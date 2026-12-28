@@ -57,6 +57,7 @@ check "image" $'webapp/src/lib/images/bg.png' true true
 # --- non-landing webapp change: heavy but no Lighthouse --------------------
 check "other webapp source" $'webapp/src/lib/utils/foo.js' true false
 check "other component" $'webapp/src/lib/components/Button.svelte' true false
+check "lighthouse runner" $'webapp/scripts/run-lhci.sh' true true
 
 # --- ordering: a later "true" rule beats an earlier "false" rule -----------
 check "docs + webapp" $'docs/a.md\nwebapp/src/lib/utils/foo.js' true false
