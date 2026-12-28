@@ -42,25 +42,6 @@
 		{ value: '20 years', label: 'in financial data' }
 	];
 
-	const platformPillars = [
-		{
-			title: 'Shared datasets',
-			body: 'One trusted place for the datasets, features and derived artifacts the whole group works from.'
-		},
-		{
-			title: 'Segmented compute, managed budget',
-			body: 'Teams get the compute they need, with budget ownership that stays visible.'
-		},
-		{
-			title: 'Fast iteration on small models',
-			body: 'Short experiment loops on small models before committing to scale.'
-		},
-		{
-			title: 'An engineered promotion path',
-			body: 'The models that work get a clear route to the largest models — and their results come back to the group.'
-		}
-	];
-
 	const projects = [
 		{
 			title: '2026 — A Year in Review',
@@ -303,44 +284,6 @@
 	</section>
 
 	<div class="mx-auto flex max-w-7xl flex-col gap-y-24 px-4 pb-16 md:px-6">
-		<!-- What I'm building now -->
-		<section id="work" class="section">
-			<div class="my-12 text-xl leading-none text-green-400 md:my-20">
-				&rarr; WHAT I'M BUILDING NOW
-			</div>
-
-			<p
-				class="mb-10 max-w-3xl text-pretty text-2xl font-medium leading-tight tracking-tight text-white md:text-3xl"
-			>
-				A collaborative research platform for ~30 quantitative researchers building large sequence
-				models — so they can spend their time on the work, not the plumbing.
-			</p>
-
-			<div
-				class="grid gap-4 items-stretch auto-rows-fr grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 text-white"
-			>
-				{#each platformPillars as pillar (pillar.title)}
-					<Card>
-						<div class="flex flex-col grow">
-							<h2 class="text-xl font-bold leading-tight">{pillar.title}</h2>
-							<p class="grow pt-4 text-white/75">{pillar.body}</p>
-						</div>
-					</Card>
-				{/each}
-			</div>
-
-			<Card class="mt-4">
-				<div class="flex flex-col gap-3 text-pretty md:flex-row md:items-baseline md:gap-8">
-					<p class="shrink-0 text-xl font-bold text-green-400">Built on the data layer</p>
-					<p class="text-white/80">
-						Code, configuration and experimentation results from the largest models flow back to the
-						whole group. The platform sits on Two Sigma's data systems — infrastructure my teams
-						built, behind more than $60B AUM.
-					</p>
-				</div>
-			</Card>
-		</section>
-
 		<!-- Selected projects -->
 		<section id="projects" class="section">
 			<div class="my-12 text-xl leading-none text-green-400 md:my-20">&rarr; SELECTED WORK</div>
