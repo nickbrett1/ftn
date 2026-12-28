@@ -169,7 +169,7 @@
 		{
 			from: 'Apr 2006',
 			to: 'Jan 2018',
-			heading: 'Engineering & Engineering Leadership',
+			heading: 'Engineering Leadership',
 			subheading: BLOOMBERG,
 			body: [
 				'Engineering manager and hands-on engineer across market analytics, equity sales applications and market data onboarding. Personally prototyped the tools that became a seven-figure programme deployed across ~6 exchanges.'
