@@ -2,25 +2,29 @@
 # Exit on error
 set -e
 
-# Temporarily remove "ai" binding to prevent Wrangler from requiring remote Cloudflare authentication during local preview
+# Temporarily remove "ai" and "services" bindings from wrangler.jsonc for the
+# local preview:
+#  - "ai" binds to a remote Cloudflare account, so Wrangler requires auth.
+#  - "services" (GENPROJ) makes Miniflare start its dev-registry chokidar
+#    watcher on the shared ~/.wrangler/registry directory. On a busy CI host the
+#    inotify instance limit is exhausted and the watcher throws
+#    `EMFILE: too many open files, watch '.../.wrangler/registry'`, killing the
+#    preview server before Lighthouse can run (build #654). With no service
+#    bindings Miniflare doesn't watch anything at all. The app falls back to the
+#    public origin (or doesn't need GENPROJ) when the binding is absent, and the
+#    page Lighthouse audits doesn't use it.
+# KNOWN LIMITATION: disabling the dev registry via WRANGLER_REGISTRY_PATH=""
+# instead fails at startup — without the registry Miniflare has no proxy for the
+# GENPROJ service binding ("refers to a service ... but no such service is
+# defined", build #656).
 if [ -f wrangler.jsonc ]; then
-    echo "⚠️  Temporarily removing 'ai' binding from wrangler.jsonc for Lighthouse run..."
+    echo "⚠️  Temporarily removing 'ai' and 'services' bindings from wrangler.jsonc for Lighthouse run..."
     cp wrangler.jsonc wrangler.jsonc.bak
     # wrangler.jsonc is JSONC: strip whole-line // comments before jq (1.6 rejects them)
-    sed 's|^[[:space:]]*//.*$||' wrangler.jsonc.bak | jq 'del(.ai) | del(.env[].ai)' > wrangler.jsonc
+    sed 's|^[[:space:]]*//.*$||' wrangler.jsonc.bak | jq 'del(.ai) | del(.env[].ai) | del(.services) | del(.env[].services)' > wrangler.jsonc
 fi
 
 echo "🚀 Starting SvelteKit preview server..."
-# Disable Miniflare's dev registry. Wrangler's getPlatformProxy (used by
-# adapter-cloudflare during preview) points Miniflare at the shared dev registry
-# directory and starts a chokidar/inotify watcher on it. On a busy CI host the
-# inotify instance limit is exhausted, so the watcher throws
-# `EMFILE: too many open files, watch '.../.wrangler/registry'` and kills the
-# preview server before Lighthouse can run (build #654). An empty
-# WRANGLER_REGISTRY_PATH makes Miniflare treat the dev registry as disabled —
-# exactly what we want: preview serves a single Worker and has no need to
-# discover other wrangler dev sessions.
-export WRANGLER_REGISTRY_PATH=""
 # Start server in the background
 LIGHTHOUSE_ENABLED=true npx vite preview --host 127.0.0.1 --port 4173 &
 SERVER_PID=$!
