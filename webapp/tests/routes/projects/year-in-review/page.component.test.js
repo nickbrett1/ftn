@@ -22,7 +22,13 @@ describe('2026 Year in Review Page', () => {
 			'https://fintechnick.com/projects/year-in-review/og.png'
 		);
 		expect(meta('meta[property="og:url"]')).toBe('https://fintechnick.com/projects/year-in-review');
+		expect(meta('meta[property="og:image:width"]')).toBe('1200');
+		expect(meta('meta[property="og:image:height"]')).toBe('630');
+		expect(meta('meta[property="og:image:type"]')).toBe('image/png');
 		expect(meta('meta[property="og:type"]')).toBe('article');
 		expect(meta('meta[name="twitter:card"]')).toBe('summary_large_image');
+		expect(meta('meta[name="twitter:image"]')).toBe(
+			'https://fintechnick.com/projects/year-in-review/og.png'
+		);
 	});
 });

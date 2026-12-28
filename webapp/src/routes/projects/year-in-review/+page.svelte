@@ -345,9 +345,20 @@
 		content="A tenfold jump in side projects: the agent fabric, fleet and tooling that made it possible."
 	/>
 	<meta property="og:image" content="https://fintechnick.com/projects/year-in-review/og.png" />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="2026 — A Year in Review" />
 	<meta property="og:url" content="https://fintechnick.com/projects/year-in-review" />
 	<meta property="og:type" content="article" />
+	<meta property="og:site_name" content="Fintech Nick" />
 	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="2026 — A Year in Review" />
+	<meta
+		name="twitter:description"
+		content="A tenfold jump in side projects: the agent fabric, fleet and tooling that made it possible."
+	/>
+	<meta name="twitter:image" content="https://fintechnick.com/projects/year-in-review/og.png" />
 </svelte:head>
 
 <Header />

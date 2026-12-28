@@ -19,9 +19,23 @@
 		property="og:image"
 		content="https://fintechnick.com/projects/agent-dev-architecture/og.png"
 	/>
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="Agent Development Architecture" />
 	<meta property="og:url" content="https://fintechnick.com/projects/agent-dev-architecture" />
 	<meta property="og:type" content="article" />
+	<meta property="og:site_name" content="Fintech Nick" />
 	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="Agent Development Architecture" />
+	<meta
+		name="twitter:description"
+		content="An interactive map of my agentic development environment: the human ↔ agent interface, the agent fabric, control loops and the substrate beneath."
+	/>
+	<meta
+		name="twitter:image"
+		content="https://fintechnick.com/projects/agent-dev-architecture/og.png"
+	/>
 </svelte:head>
 
 <div class="min-h-screen bg-zinc-900 flex flex-col">
