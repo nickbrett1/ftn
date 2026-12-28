@@ -344,12 +344,6 @@
 					/>
 				{/each}
 			</div>
-
-			<p class="mt-8 text-sm text-white/60">
-				<a class="link-yellow underline underline-offset-2" href="/#experience">
-					Full career history, including all Bloomberg roles and earlier work &rarr;
-				</a>
-			</p>
 		</section>
 
 		<!-- Contact -->
