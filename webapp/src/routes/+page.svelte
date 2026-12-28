@@ -350,38 +350,36 @@
 		<section id="contact" class="section">
 			<div class="my-12 text-xl leading-none text-green-400 md:my-20">&rarr; CONTACT</div>
 
-			<div
-				class="grid gap-4 items-stretch auto-rows-fr grid-cols-[repeat(auto-fill,minmax(312px,1fr))] text-white"
-			>
-				<div
-					class="text-pretty p-2 text-2xl leading-tight tracking-tight md:p-6 md:text-right md:text-3xl"
-				>
+			<div class="flex flex-col gap-6 text-white md:flex-row md:items-center md:justify-between">
+				<div class="text-pretty p-2 text-2xl leading-tight tracking-tight md:p-0 md:text-3xl">
 					Interested in research platforms, data infrastructure or building the team to do it? Drop
 					me a note.
 				</div>
 
-				<a href="mailto:nick@fintechnick.com" class="flex w-full grow text-white no-underline">
-					<Card class="w-full">
-						<div class="flex grow flex-row items-center justify-center gap-3 hover:text-green-400">
-							<EnvelopeRegular aria-hidden="true" class="size-6 shrink-0 md:size-8" />
-							<span class="text-base leading-none md:text-lg">Email</span>
-						</div>
-					</Card>
-				</a>
+				<div class="flex flex-wrap items-center gap-4 md:shrink-0">
+					<a href="mailto:nick@fintechnick.com" class="flex text-white no-underline">
+						<Card>
+							<div class="flex flex-row items-center justify-center gap-3 hover:text-green-400">
+								<EnvelopeRegular aria-hidden="true" class="size-5 shrink-0 md:size-6" />
+								<span class="text-base leading-none">Email</span>
+							</div>
+						</Card>
+					</a>
 
-				<a
-					href="https://www.linkedin.com/in/nick-brett/"
-					class="flex w-full grow text-white no-underline"
-					rel="noopener noreferrer"
-					target="_blank"
-				>
-					<Card class="w-full">
-						<div class="flex grow flex-row items-center justify-center gap-3 hover:text-sky-600">
-							<LinkedinInBrands aria-hidden="true" class="size-6 shrink-0 md:size-8" />
-							<span class="text-base leading-none md:text-lg">LinkedIn</span>
-						</div>
-					</Card>
-				</a>
+					<a
+						href="https://www.linkedin.com/in/nick-brett/"
+						class="flex text-white no-underline"
+						rel="noopener noreferrer"
+						target="_blank"
+					>
+						<Card>
+							<div class="flex flex-row items-center justify-center gap-3 hover:text-sky-600">
+								<LinkedinInBrands aria-hidden="true" class="size-5 shrink-0 md:size-6" />
+								<span class="text-base leading-none">LinkedIn</span>
+							</div>
+						</Card>
+					</a>
+				</div>
 			</div>
 		</section>
 	</div>
