@@ -35,13 +35,6 @@
 		BackgroundComponent = module.default;
 	});
 
-	const metrics = [
-		{ value: '~30', label: 'quantitative researchers served by the research platform' },
-		{ value: '$60B+', label: 'AUM behind the data systems my teams built' },
-		{ value: '4,000+', label: "data partners on Bloomberg's marketplace" },
-		{ value: '20 years', label: 'in financial data' }
-	];
-
 	const projects = [
 		{
 			title: '2026 — A Year in Review',
@@ -268,19 +261,6 @@
 				nick@fintechnick.com
 			</a>
 		</div>
-
-		<dl
-			class="mt-16 grid gap-px overflow-hidden rounded-lg border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4"
-		>
-			{#each metrics as metric (metric.label)}
-				<div class="bg-zinc-950/70 p-6 backdrop-blur-sm">
-					<dt class="text-sm leading-snug text-white/60">{metric.label}</dt>
-					<dd class="mt-3 text-3xl font-black tracking-tight text-green-400">
-						{metric.value}
-					</dd>
-				</div>
-			{/each}
-		</dl>
 	</section>
 
 	<div class="mx-auto flex max-w-7xl flex-col gap-y-24 px-4 pb-16 md:px-6">
