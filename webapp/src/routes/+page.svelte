@@ -360,8 +360,8 @@
 					me a note.
 				</div>
 
-				<a href="mailto:nick@fintechnick.com" class="flex grow text-white no-underline">
-					<Card>
+				<a href="mailto:nick@fintechnick.com" class="flex w-full grow text-white no-underline">
+					<Card class="w-full">
 						<div
 							class="flex grow flex-row items-center justify-center gap-4 hover:text-green-400 md:flex-col md:gap-0"
 						>
@@ -373,11 +373,11 @@
 
 				<a
 					href="https://www.linkedin.com/in/nick-brett/"
-					class="flex grow text-white no-underline"
+					class="flex w-full grow text-white no-underline"
 					rel="noopener noreferrer"
 					target="_blank"
 				>
-					<Card>
+					<Card class="w-full">
 						<div
 							class="flex grow flex-row items-center justify-center gap-4 hover:text-sky-600 md:flex-col md:gap-0"
 						>
