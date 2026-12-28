@@ -362,11 +362,9 @@
 
 				<a href="mailto:nick@fintechnick.com" class="flex w-full grow text-white no-underline">
 					<Card class="w-full">
-						<div
-							class="flex grow flex-row items-center justify-center gap-4 hover:text-green-400 md:flex-col md:gap-0"
-						>
-							<EnvelopeRegular aria-hidden="true" class="size-8 shrink-0 md:size-14" />
-							<span class="text-lg leading-none md:pt-2 md:text-xl">Email</span>
+						<div class="flex grow flex-row items-center justify-center gap-3 hover:text-green-400">
+							<EnvelopeRegular aria-hidden="true" class="size-6 shrink-0 md:size-8" />
+							<span class="text-base leading-none md:text-lg">Email</span>
 						</div>
 					</Card>
 				</a>
@@ -378,11 +376,9 @@
 					target="_blank"
 				>
 					<Card class="w-full">
-						<div
-							class="flex grow flex-row items-center justify-center gap-4 hover:text-sky-600 md:flex-col md:gap-0"
-						>
-							<LinkedinInBrands aria-hidden="true" class="size-8 shrink-0 md:size-14" />
-							<span class="text-lg leading-none md:pt-2 md:text-xl">LinkedIn</span>
+						<div class="flex grow flex-row items-center justify-center gap-3 hover:text-sky-600">
+							<LinkedinInBrands aria-hidden="true" class="size-6 shrink-0 md:size-8" />
+							<span class="text-base leading-none md:text-lg">LinkedIn</span>
 						</div>
 					</Card>
 				</a>
