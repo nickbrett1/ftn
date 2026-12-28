@@ -37,13 +37,6 @@
 
 	const projects = [
 		{
-			title: '2026 — A Year in Review',
-			description:
-				'The short version of 2026: a tenfold jump in new side projects, the agent tooling and fleet that made that pace possible, and the range of things it was used to build.',
-			href: '/projects/year-in-review',
-			icon: CalendarDaysSolid
-		},
-		{
 			title: 'Agent Development Architecture',
 			description:
 				'An interactive map of my agentic development environment: the human ↔ agent interface, the agent fabric (tools, models, agents, memory), control loops and the substrate beneath.',
@@ -273,6 +266,33 @@
 			>
 				Personal projects, tools and writing — things I've built to learn, and then used.
 			</p>
+
+			<a href="/projects/year-in-review" class="mb-4 flex grow text-white no-underline">
+				<Card>
+					<div class="flex flex-col gap-6 md:flex-row md:items-center md:gap-10">
+						<div class="shrink-0">
+							<p class="font-mono text-xs uppercase tracking-[0.2em] text-green-400">
+								Recent summary · 2026
+							</p>
+							<h2
+								class="mt-2 flex items-center gap-3 text-3xl font-black tracking-tight md:text-4xl"
+							>
+								A Year in Review
+								<CalendarDaysSolid class="size-8 shrink-0" aria-hidden="true" />
+							</h2>
+						</div>
+						<p class="grow text-pretty text-white/80">
+							The short version of 2026: a tenfold jump in new side projects, the agent tooling and
+							fleet that made that pace possible, and the range of things it was used to build.
+						</p>
+						<span
+							class="whitespace-nowrap text-sm font-bold uppercase tracking-wide text-green-400"
+						>
+							Read the review &rarr;
+						</span>
+					</div>
+				</Card>
+			</a>
 
 			<div
 				class="grid gap-4 items-stretch auto-rows-fr grid-cols-1 sm:grid-cols-[repeat(auto-fill,minmax(280px,1fr))] lg:grid-cols-[repeat(auto-fill,minmax(312px,1fr))] text-white"
