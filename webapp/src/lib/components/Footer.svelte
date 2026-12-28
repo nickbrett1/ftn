@@ -22,6 +22,10 @@
 	let isLoggedIn = $state(false);
 	let authCheckTimeout = $state(null);
 
+	// Build-time constants; guard so a non-Vite context doesn't crash on render.
+	const gitBranch = typeof __GIT_BRANCH__ === 'undefined' ? 'unknown' : __GIT_BRANCH__;
+	const gitCommit = typeof __GIT_COMMIT__ === 'undefined' ? 'unknown' : __GIT_COMMIT__;
+
 	// Check if this is a preview deployment
 	const isPreview = $derived(browser && globalThis.location.hostname.includes('preview'));
 
@@ -271,9 +275,7 @@
 
 		<!-- Git info at bottom of footer -->
 		<div class="mt-8 pt-4 border-t border-white/10 text-xs text-white/60 text-center">
-			Branch: {__GIT_BRANCH__} | Commit: {__GIT_COMMIT__} | Env: {isPreview
-				? 'preview'
-				: 'production'}
+			Branch: {gitBranch} | Commit: {gitCommit} | Env: {isPreview ? 'preview' : 'production'}
 		</div>
 
 		<!-- Build time info -->

@@ -54,6 +54,10 @@ steps:
             - DOPPLER_PROJECT
             - DOPPLER_ENVIRONMENT
             - LOCKFILE_DRIFT_CHECK
+            # Forwarded so the build-time stamp can resolve the real branch and
+            # commit even when the checkout is detached or git refuses ownership.
+            - BUILDKITE_BRANCH
+            - BUILDKITE_COMMIT
           volumes:
             - "ftn-npm-cache:/root/.npm"
     env:

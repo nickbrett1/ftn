@@ -5,27 +5,12 @@ import { defineConfig } from 'vitest/config';
 import { threeMinifier } from '@yushijinhun/three-minifier-rollup';
 import { cloudflare } from '@cloudflare/vite-plugin';
 import tailwindcss from '@tailwindcss/vite';
-import { execSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getGitInfo } from './scripts/git-info.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-
-// Get git info at build time
-function getGitInfo() {
-	try {
-		// eslint-disable-next-line sonarjs/no-os-command-from-path
-		const commitHash = execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim();
-		// eslint-disable-next-line sonarjs/no-os-command-from-path
-		const branchName = execSync('git branch --show-current', { encoding: 'utf8' }).trim();
-		const buildTime = new Date().toISOString();
-		return { commitHash, branchName, buildTime };
-	} catch (error) {
-		console.warn('Could not get git info:', error.message);
-		return { commitHash: 'unknown', branchName: 'unknown', buildTime: new Date().toISOString() };
-	}
-}
 
 const gitInfo = getGitInfo();
 
