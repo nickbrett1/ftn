@@ -250,21 +250,21 @@
 					class="hover:text-green-400 size-8 md:size-12 p-1 flex items-center justify-center"
 					aria-label="Email"
 				>
-					<EnvelopeRegular focusable="true" />
+					<EnvelopeRegular focusable="true" aria-hidden="true" />
 				</a>
 				<a
 					href="https://github.com/nickbrett1/ftn"
 					class="hover:text-green-400 size-8 md:size-12 p-1 flex items-center justify-center"
 					aria-label="GitHub"
 				>
-					<GithubBrands focusable="true" />
+					<GithubBrands focusable="true" aria-hidden="true" />
 				</a>
 				<a
 					href="https://www.linkedin.com/in/nick-brett/"
 					class="hover:text-sky-600 size-8 md:size-12 p-1 flex items-center justify-center"
 					aria-label="LinkedIn"
 				>
-					<LinkedinInBrands focusable="true" />
+					<LinkedinInBrands focusable="true" aria-hidden="true" />
 				</a>
 			</div>
 		</div>

@@ -22,21 +22,21 @@
 			rel="noopener noreferrer"
 			aria-label="LinkedIn"
 		>
-			<LinkedinInBrands focusable="true" />
+			<LinkedinInBrands focusable="true" aria-hidden="true" />
 		</a>
 		<a
 			href="https://github.com/nickbrett1/ftn"
 			class="p-1 text-white flex items-center size-[48px]"
 			aria-label="GitHub"
 		>
-			<GithubBrands focusable="true" />
+			<GithubBrands focusable="true" aria-hidden="true" />
 		</a>
 		<a
 			href="mailto:nick@fintechnick.com"
 			class="p-1 text-white hover:text-green-400 flex items-center size-[48px]"
 			aria-label="Email"
 		>
-			<EnvelopeRegular focusable="true" />
+			<EnvelopeRegular focusable="true" aria-hidden="true" />
 		</a>
 	</nav>
 </div>

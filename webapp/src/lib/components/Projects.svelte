@@ -26,12 +26,12 @@
 			These are some of my personal projects, tools, code and writings.
 		</div>
 
-		<a href="/projects/year-in-review" class="flex grow">
+		<a href="/projects/year-in-review" class="flex grow text-white">
 			<Card>
 				<div class="flex flex-col grow">
 					<div class="flex flex-row">
 						<span class="text-xl font-bold leading-none pt-2 grow">2026 — A Year in Review</span>
-						<CalendarDaysSolid class="size-10" aria-label="Year in Review" />
+						<CalendarDaysSolid class="size-10" aria-hidden="true" />
 					</div>
 					<p class="grow pt-5">
 						The short version of 2026: a tenfold jump in new side projects, the agent tooling and
@@ -41,14 +41,14 @@
 			</Card>
 		</a>
 
-		<a href="/projects/agent-dev-architecture" class="flex grow">
+		<a href="/projects/agent-dev-architecture" class="flex grow text-white">
 			<Card>
 				<div class="flex flex-col grow">
 					<div class="flex flex-row">
 						<span class="text-xl font-bold leading-none pt-2 grow">
 							Agent Development Architecture
 						</span>
-						<LayerGroupSolid class="size-10" aria-label="Agent Development Architecture Project" />
+						<LayerGroupSolid class="size-10" aria-hidden="true" />
 					</div>
 					<p class="grow pt-5">
 						An interactive map of my agentic development environment: the human ↔ agent interface,
@@ -65,7 +65,7 @@
 					<span class="text-xl font-bold leading-none pt-2 grow">
 						Toddler E-commerce with Stripe
 					</span>
-					<StoreSolid class="size-10" aria-label="Toddler E-commerce with Stripe Project" />
+					<StoreSolid class="size-10" aria-hidden="true" />
 				</div>
 				<p class="grow pt-5">
 					Building an iPad point-of-sale with a Stripe card reader and barcode scanner, driven by
@@ -78,7 +78,7 @@
 			<div class="flex flex-col grow">
 				<div class="flex flex-row">
 					<span class="text-xl font-bold leading-none pt-2 grow">Runaway AI Agents</span>
-					<FileInvoiceDollarSolid class="size-10" aria-label="Runaway AI Agents Project" />
+					<FileInvoiceDollarSolid class="size-10" aria-hidden="true" />
 				</div>
 				<p class="grow pt-5">
 					5 lessons learned when an autonomous assistant silently ran up a $44 API bill in minutes,
@@ -91,7 +91,7 @@
 			<div class="flex flex-col grow">
 				<div class="flex flex-row">
 					<span class="text-xl font-bold leading-none pt-2 grow">Vibe Coding with Spec Kit</span>
-					<ClipboardCheckSolid class="size-10" aria-label="Spec Kit Project" />
+					<ClipboardCheckSolid class="size-10" aria-hidden="true" />
 				</div>
 				<p class="grow pt-5">
 					Using 'Spec Kit' to define specifications for AI agents, aiming to turn 'vibe coding' into
@@ -104,7 +104,7 @@
 			<div class="flex flex-col grow">
 				<div class="flex flex-row">
 					<span class="text-xl font-bold leading-none pt-2 grow">Building with AI Agents</span>
-					<RobotSolid class="size-10" aria-label="AI Agents Project" />
+					<RobotSolid class="size-10" aria-hidden="true" />
 				</div>
 				<p class="grow pt-5">
 					10 thoughts on AI-assisted development from building a personal finance tool using
@@ -118,7 +118,7 @@
 					<span class="text-xl font-bold leading-none pt-2 grow">
 						Gemini 3 Data Architecture Diagram
 					</span>
-					<ProjectDiagramSolid class="size-10" aria-label="Data Architecture Diagram Project" />
+					<ProjectDiagramSolid class="size-10" aria-hidden="true" />
 				</div>
 				<p class="grow pt-5">
 					An experiment testing Gemini 3's multimodal capabilities by asking it to convert a photo
@@ -132,7 +132,7 @@
 					<span class="text-xl font-bold leading-none pt-2 grow">
 						Modern ETL without a Data Warehouse
 					</span>
-					<DatabaseSolid class="size-10" aria-label="ETL Project" />
+					<DatabaseSolid class="size-10" aria-hidden="true" />
 				</div>
 				<p class="grow pt-5">
 					A project using DuckDB and dbt to build a flexible, low-cost and manageable ETL solution
@@ -140,12 +140,12 @@
 				</p>
 			</div>
 		</Card>
-		<a href="/projects/genproj" class="flex grow">
+		<a href="/projects/genproj" class="flex grow text-white">
 			<Card>
 				<div class="flex flex-col grow">
 					<div class="flex flex-row">
 						<span class="text-xl font-bold leading-none pt-2 grow">Generate a Project</span>
-						<ToolboxSolid class="size-10 " aria-label="Tools" />
+						<ToolboxSolid class="size-10 " aria-hidden="true" />
 					</div>
 					<p class="grow pt-5">
 						A tool that generates a new repository with configuration for tools that I find are
@@ -162,7 +162,7 @@
 					<span class="text-xl font-bold leading-none pt-2 grow">
 						Machine Learning for Flight Delays
 					</span>
-					<PlaneDepartureSolid class="size-10 " aria-label="Machine Learning for Flight Delays" />
+					<PlaneDepartureSolid class="size-10 " aria-hidden="true" />
 				</div>
 				<p class="grow pt-5">
 					A machine learning system from work by Valliappa Lakshmana that uses USA flight data to
@@ -174,7 +174,7 @@
 			<div class="flex flex-col grow">
 				<div class="flex flex-row">
 					<span class="text-xl font-bold leading-none pt-2 grow">My Code</span>
-					<GithubBrands class="size-10" aria-label="Github" />
+					<GithubBrands class="size-10" aria-hidden="true" />
 				</div>
 				<p class="grow pt-5">Here you'll find all of my code. Feel free to embrace and extend.</p>
 			</div>
@@ -183,7 +183,7 @@
 			<div class="flex flex-col grow">
 				<div class="flex flex-row">
 					<span class="text-xl font-bold leading-none pt-2 grow">My Writings</span>
-					<PenToSquareRegular class="size-10" aria-label="Blog" />
+					<PenToSquareRegular class="size-10" aria-hidden="true" />
 				</div>
 				<p class="grow pt-5">
 					A collection of older articles focusing on things I've learned as a Software Engineering

@@ -17,13 +17,13 @@
 		<HoverFadeCard onclick={() => (globalThis.location.href = 'mailto:nick@fintechnick.com')}>
 			{#snippet initial()}
 				<div class="flex flex-col items-center grow">
-					<EnvelopeRegular aria-label="Email" class="size-20 grow" />
+					<EnvelopeRegular aria-hidden="true" class="size-20 grow" />
 					<span class="text-xl leading-none content-center pt-2 grow">Email</span>
 				</div>
 			{/snippet}
 			{#snippet onHover()}
 				<div class="flex flex-col items-center grow">
-					<EnvelopeOpenRegular aria-label="Email" class="size-20 grow" />
+					<EnvelopeOpenRegular aria-hidden="true" class="size-20 grow" />
 					<span class="text-xl leading-none content-center pt-2 grow">Email</span>
 				</div>
 			{/snippet}
@@ -31,7 +31,7 @@
 
 		<Card onclick={() => (globalThis.location = 'https://www.linkedin.com/in/nick-brett/')}>
 			<div class="flex flex-col items-center grow hover:text-sky-600">
-				<LinkedinInBrands aria-label="LinkedIn" class="size-20 grow" />
+				<LinkedinInBrands aria-hidden="true" class="size-20 grow" />
 				<span class="text-xl leading-none content-center pt-2 grow">LinkedIn</span>
 			</div>
 		</Card>
